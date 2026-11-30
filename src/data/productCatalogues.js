@@ -32,7 +32,7 @@ const PRODUCT_CATALOGUES = {
   "nanophotometer-np80": driveCatalogue("1-lmtkks0cfukyHbplk3Njkky02AU_xmy", "Implen_NanoPhotometer_Product_Family_Catalogue.pdf"),
   "nanophotometer-n60-n50": driveCatalogue("1-lmtkks0cfukyHbplk3Njkky02AU_xmy", "Implen_NanoPhotometer_Product_Family_Catalogue.pdf"),
   "nanophotometer-c40": driveCatalogue("1-lmtkks0cfukyHbplk3Njkky02AU_xmy", "Implen_NanoPhotometer_Product_Family_Catalogue.pdf"),
-  "nanophotometer-od600": driveCatalogue("1-lmtkks0cfukyHbplk3Njkky02AU_xmy", "Implen_NanoPhotometer_Product_Family_Catalogue.pdf"),
+  "implen-od600": driveCatalogue("1-lmtkks0cfukyHbplk3Njkky02AU_xmy", "Implen_NanoPhotometer_Product_Family_Catalogue.pdf"),
   driveafm: driveCatalogue("1MuPRLUqaHa04X8XGrNlq6wkNxpJc3-8i", "Nanosurf_DriveAFM_Brochure.pdf"),
   flexafm: driveCatalogue("1lOl1hBVUeb8hlafuu5AqNMLDtUbwIqbK", "Nanosurf_FlexAFM_Mount_Brochure.pdf"),
   naioafm: driveCatalogue("1wK1vVPrij40J7tzUSnvLWPLX7tmOXnBR", "Nanosurf_NaioAFM_NaioSTM_CoreAFM_Catalogue.pdf"),

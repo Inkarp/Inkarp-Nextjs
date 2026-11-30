@@ -294,7 +294,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -320,7 +320,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -455,7 +455,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -599,7 +599,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
         ],
       },
@@ -637,7 +637,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
         ],
       },
@@ -869,7 +869,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -1025,7 +1025,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
         ],
@@ -1051,7 +1051,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
         ],
@@ -1125,7 +1125,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
         ],
@@ -1511,7 +1511,7 @@ export const workflowChallenges = {
         products: [
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -1537,7 +1537,7 @@ export const workflowChallenges = {
         products: [
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -1854,7 +1854,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -1916,7 +1916,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -1997,7 +1997,7 @@ export const workflowChallenges = {
         solution: "Measure UV/absorbance with microvolume photometry.",
         products: [
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2023,7 +2023,7 @@ export const workflowChallenges = {
         solution: "Quantify with microvolume UV/Vis photometry.",
         products: [
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2098,7 +2098,7 @@ export const workflowChallenges = {
         products: [
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2482,7 +2482,7 @@ export const workflowChallenges = {
         challenge: "Concentration and purity checks accompany ID.",
         solution: "Measure UV/absorbance with microvolume photometry.",
         products: [
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2513,7 +2513,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -2827,7 +2827,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -2889,7 +2889,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -2940,7 +2940,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
         ],
       },
@@ -3272,7 +3272,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -3310,7 +3310,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -3372,7 +3372,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -3419,7 +3419,7 @@ export const workflowChallenges = {
         challenge: "Accurate concentration needs reliable optical measurement, at the nanoscale where tiny amounts matter.",
         solution: "Quantify with microvolume UV/Vis photometry.",
         products: [
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -3860,7 +3860,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -4178,7 +4178,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -4277,7 +4277,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {
@@ -4339,7 +4339,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "implen-od600", principal: "Implen" },
         ],
       },
       {

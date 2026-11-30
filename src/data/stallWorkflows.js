@@ -432,7 +432,7 @@ export const stallWorkflowStages = [
             principalName: "Implen",
             principalSlug: "implen",
             name: "OD600",
-            productSlugs: ["nanophotometer-od600"],
+            productSlugs: ["implen-od600"],
           },
         ],
       },

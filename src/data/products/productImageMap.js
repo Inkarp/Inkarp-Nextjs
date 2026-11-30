@@ -269,7 +269,7 @@ export const productImageMap = {
   "implen:nanophotometer-n120": "/assets/images/productImages/Implen/nanophotometer-n120.jpg",
   "implen:nanophotometer-np80": "/assets/images/productImages/Implen/nanophotometer-np80.jpg",
   "implen:nanophotometer-n60-n50": "/assets/images/productImages/Implen/nanophotometer-n60-n50.jpg",
-  "implen:nanophotometer-od600": "/assets/images/productImages/Implen/nanophotometer-od600.jpg",
+  "implen:implen-od600": "/assets/images/productImages/Implen/nanophotometer-od600.jpg",
   "implen:nanophotometer-c40": "/assets/images/productImages/Implen/nanophotometer-c40.jpg",
   "implen:nanophotometer-n30-touch": "/assets/images/productImages/Implen/nanophotometer-n30-touch.jpg",
   "nanosurf:driveafm": "/assets/images/productImages/Nanosurf/driveafm.jpg",

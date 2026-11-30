@@ -2933,7 +2933,7 @@ export const productWorkflows = {
     ],
     disclaimer: "This workflow explanation is illustrative. Actual steps and settings depend on your sample, method and configuration.",
   },
-  "nanophotometer-od600": {
+  "implen-od600": {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The uv-vis spectrophotometer workflow",

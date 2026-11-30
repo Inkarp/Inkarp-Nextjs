@@ -3,10 +3,21 @@ import { FiArrowRight } from "react-icons/fi";
 import WorkflowIcon from "@/components/home/WorkflowIcon";
 import { workflowIndustries } from "@/data/homeShowcase";
 import { workflowIntros, stagesWithSlugs } from "@/data/workflowWheel";
+import WorkflowIndustrySelect from "./WorkflowIndustrySelect";
 
 function IndustryTabs({ activeCat }) {
   return (
-    <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Industries">
+    <>
+      {/* Phones: one dropdown instead of nine stacked buttons. */}
+      <WorkflowIndustrySelect activeCat={activeCat} className="mb-8 sm:hidden" />
+      <IndustryButtons activeCat={activeCat} />
+    </>
+  );
+}
+
+function IndustryButtons({ activeCat }) {
+  return (
+    <div className="mb-8 hidden flex-wrap gap-2 sm:flex" role="tablist" aria-label="Industries">
       {workflowIndustries.map((item) => (
         <Link
           key={item.cat}

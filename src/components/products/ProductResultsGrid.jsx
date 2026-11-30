@@ -4,7 +4,7 @@ import Image from "next/image";
 import AddToQuoteButton from "./AddToQuoteButton";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuMicroscope } from "react-icons/lu";
 import EmptyStateIcon from "@/components/common/EmptyStateIcon";
 import AskDexterButton from "@/components/dexter/AskDexterButton";
@@ -16,7 +16,7 @@ import AnalyticaShowcaseBadge from "@/components/products/AnalyticaShowcaseBadge
 const INITIAL_VISIBLE_PRODUCTS = 24;
 const LOAD_MORE_COUNT = 24;
 const MAX_VISIBLE_PILLS = 3;
-// How many products "Load more" has revealed, kept in the address bar so that
+// How many products have been revealed (they load as the visitor scrolls), kept in the address bar so that
 // coming Back from a product page shows the same list instead of the first 24.
 export const SHOWN_PARAM = "show";
 
@@ -181,20 +181,37 @@ export default function ProductResultsGrid({
     setVisibleCount(countFor(shownParam));
   }
 
-  function loadMore() {
+  const loadMore = useCallback(() => {
     const nextCount = Math.min(visibleCount + LOAD_MORE_COUNT, products.length);
     setVisibleCount(nextCount);
     // replaceState updates the URL without a navigation or a new history entry.
     const params = new URLSearchParams(window.location.search);
     params.set(SHOWN_PARAM, String(nextCount));
     window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
-  }
+  }, [visibleCount, products.length]);
 
   const visibleProducts = useMemo(
     () => products.slice(0, visibleCount),
     [products, visibleCount]
   );
   const hasMoreProducts = visibleCount < products.length;
+
+  // The next batch loads by itself as the visitor scrolls near the end of the
+  // list (no button to press). A fresh observer after each batch also fills a
+  // tall screen: if the marker is still in view, the next batch follows.
+  const loadMoreMarker = useRef(null);
+  useEffect(() => {
+    const marker = loadMoreMarker.current;
+    if (!hasMoreProducts || !marker || typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) loadMore();
+      },
+      { rootMargin: "600px 0px" }
+    );
+    observer.observe(marker);
+    return () => observer.disconnect();
+  }, [hasMoreProducts, loadMore]);
 
   if (!products.length) {
     return (
@@ -235,7 +252,7 @@ export default function ProductResultsGrid({
           <span className="font-semibold text-ink">{products.length}</span> products
         </span>
         {hasMoreProducts ? (
-          <span className="font-mono uppercase tracking-wide">More products load on demand</span>
+          <span className="font-mono uppercase tracking-wide">More products load as you scroll</span>
         ) : null}
       </div>
 
@@ -246,14 +263,11 @@ export default function ProductResultsGrid({
       </div>
 
       {hasMoreProducts ? (
-        <div className="mt-8 flex justify-center">
-          <button
-            className="border border-rose-200 bg-rose-50 px-6 py-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
-            onClick={loadMore}
-            type="button"
-          >
-            Load more products
-          </button>
+        <div aria-live="polite" className="mt-8 flex justify-center" ref={loadMoreMarker}>
+          <div className="inline-flex items-center gap-3 border border-line-light bg-white px-5 py-3 text-sm font-medium text-ink-soft">
+            <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-line-light border-t-red" />
+            Loading more products
+          </div>
         </div>
       ) : null}
     </>

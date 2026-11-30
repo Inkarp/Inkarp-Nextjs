@@ -6,6 +6,7 @@ import StepIcon from "@/components/home/StepIcon";
 import WorkflowIcon from "@/components/home/WorkflowIcon";
 import { workflowIndustries } from "@/data/homeShowcase";
 import { stagesWithSlugs, workflowIntros } from "@/data/workflowWheel";
+import WorkflowIndustrySelect from "./WorkflowIndustrySelect";
 
 const TOP_H = 58;
 const DOT_H = 60;
@@ -102,7 +103,13 @@ export default function WorkflowJourneyExplorer() {
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
-      <div className="flex flex-row gap-2 overflow-x-auto pb-1 lg:sticky lg:top-24 lg:h-fit lg:flex-col lg:gap-0 lg:overflow-visible lg:border lg:border-line-light lg:bg-white">
+      {/* Phones: one dropdown instead of a sideways-scrolling row of nine. */}
+      <WorkflowIndustrySelect
+        activeCat={active.cat}
+        className="sm:hidden"
+        onSelect={(cat) => setActiveIndex(Math.max(0, workflowIndustries.findIndex((item) => item.cat === cat)))}
+      />
+      <div className="hidden flex-row gap-2 overflow-x-auto pb-1 sm:flex lg:sticky lg:top-24 lg:h-fit lg:flex-col lg:gap-0 lg:overflow-visible lg:border lg:border-line-light lg:bg-white">
         {workflowIndustries.map((item, i) => {
           const isActive = i === activeIndex;
           return (

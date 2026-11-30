@@ -36,8 +36,8 @@ export default function ProductsCatalogBody({
             <ProductResultsGrid
               key={`${filters.q}-${selectedBrands.join("|")}-${selectedIndustries.join("|")}-${selectedApplications.join("|")}`}
               // Picking a brand is a deliberate, narrow choice — show that
-              // principal's full range at once rather than making the user page
-              // through "Load more". Other filters keep the paged default.
+              // principal's full range at once rather than in scroll-loaded
+              // batches. Other filters keep the batched default.
               initialVisibleCount={selectedBrands.length ? productCards.length : undefined}
               products={productCards}
               query={filters.q}

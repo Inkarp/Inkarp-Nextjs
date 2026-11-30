@@ -321,7 +321,7 @@ export default function Header() {
           <div className="relative flex min-h-20 items-center gap-4">
             <Link
               aria-label={`${company.name} home`}
-              className="relative flex h-16 w-48 shrink-0 items-center rounded-lg p-1.5 sm:w-56 lg:w-40 xl:w-48 2xl:w-56"
+              className="relative flex h-14 w-40 shrink-0 items-center rounded-lg p-1.5 sm:h-16 sm:w-56 lg:w-40 xl:w-48 2xl:w-56"
               href="/"
               onClick={closeMenu}
             >

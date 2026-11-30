@@ -16,21 +16,6 @@ function absoluteUrl(path) {
   return `${SITE_URL}${path === "/" ? "" : path}`;
 }
 
-// Image entries must be absolute and URL-safe (a few product photos have spaces in their names).
-function safeEncode(value) {
-  try {
-    return encodeURI(decodeURI(value)); // decode first so an already-encoded "%20" is not encoded twice
-  } catch {
-    return encodeURI(value);
-  }
-}
-
-function imageUrl(src) {
-  if (!src || typeof src !== "string") return null;
-  if (/^https?:\/\//i.test(src)) return safeEncode(src);
-  return `${SITE_URL}${safeEncode(src.startsWith("/") ? src : `/${src}`)}`;
-}
-
 // A real date or nothing: a made-up "modified now" on every request teaches
 // search engines to ignore lastmod, so pages without a known date leave it out.
 function parseDate(value) {
@@ -44,11 +29,10 @@ function parseDate(value) {
   return Number.isNaN(parsed.getTime()) ? undefined : parsed;
 }
 
-function entry(path, { lastModified, changeFrequency = "weekly", priority = 0.7, images = [] } = {}) {
+// Page addresses only: no image entries (Google finds the photos on the pages).
+function entry(path, { lastModified, changeFrequency = "weekly", priority = 0.7 } = {}) {
   const item = { url: absoluteUrl(path), changeFrequency, priority };
   if (lastModified) item.lastModified = lastModified;
-  const imageUrls = [...new Set(images.map(imageUrl).filter(Boolean))];
-  if (imageUrls.length) item.images = imageUrls;
   return item;
 }
 
@@ -66,7 +50,6 @@ export default function sitemap() {
       entry(`/products/${product.slug}`, {
         changeFrequency: "weekly",
         priority: 0.8,
-        images: [product.image],
       })
     );
 
@@ -77,7 +60,6 @@ export default function sitemap() {
         lastModified: parseDate(post.date),
         changeFrequency: "monthly",
         priority: 0.6,
-        images: [post.image],
       })
     );
 
@@ -88,7 +70,6 @@ export default function sitemap() {
         lastModified: parseDate(card.Date),
         changeFrequency: "yearly",
         priority: 0.6,
-        images: [card.image],
       })
     );
 

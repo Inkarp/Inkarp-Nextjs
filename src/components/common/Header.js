@@ -248,9 +248,12 @@ export default function Header() {
 
   return (
     <>
+      {/* Archivo semi-condensed, the headings' face, for everything in the header
+          (top bar, navigation, dropdowns, buttons, phone menu). The search
+          window opens in a portal outside the header, so it keeps Roboto. */}
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 shadow-[0_14px_40px_rgba(15,23,42,0.08)] transition-transform duration-300 ease-out will-change-transform ${shouldShowHeader ? "translate-y-0" : "-translate-y-full"
+        className={`fixed inset-x-0 top-0 z-50 font-display [font-stretch:88%] shadow-[0_14px_40px_rgba(15,23,42,0.08)] transition-transform duration-300 ease-out will-change-transform ${shouldShowHeader ? "translate-y-0" : "-translate-y-full"
           }`}
       >
       {/* <AnnouncementBar collapsed={!(isAtTop || isMenuOpen || isSearchOpen)} /> */}

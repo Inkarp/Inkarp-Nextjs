@@ -198,7 +198,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, under GMP and ICH expectations.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -225,7 +225,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -244,7 +244,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -269,10 +269,7 @@ export const workflowChallenges = {
         solution: "Elucidate structure with benchtop NMR.",
         products: [
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
         ],
       },
@@ -297,7 +294,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -323,7 +320,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -458,7 +455,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -578,10 +575,7 @@ export const workflowChallenges = {
         challenge: "Structural confirmation needs orthogonal data.",
         solution: "Elucidate structure with benchtop NMR.",
         products: [
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
         ],
       },
@@ -605,7 +599,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
         ],
       },
@@ -643,7 +637,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
         ],
       },
@@ -812,7 +806,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, for sensitive biologics and live systems.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -839,7 +833,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -858,7 +852,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -875,7 +869,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -1008,8 +1002,6 @@ export const workflowChallenges = {
         solution: "Elucidate structure with benchtop NMR.",
         products: [
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
         ],
@@ -1033,7 +1025,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
         ],
@@ -1059,7 +1051,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
         ],
@@ -1133,7 +1125,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
         ],
@@ -1364,7 +1356,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, for food-safety and label compliance.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -1391,7 +1383,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -1410,7 +1402,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -1497,11 +1489,8 @@ export const workflowChallenges = {
         challenge: "Structural confirmation needs orthogonal data.",
         solution: "Elucidate structure with benchtop NMR.",
         products: [
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
         ],
       },
       {
@@ -1522,7 +1511,7 @@ export const workflowChallenges = {
         products: [
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -1548,7 +1537,7 @@ export const workflowChallenges = {
         products: [
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -1790,7 +1779,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, at trace levels against regulatory limits.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -1817,7 +1806,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -1836,7 +1825,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -1865,7 +1854,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -1927,7 +1916,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -1986,10 +1975,8 @@ export const workflowChallenges = {
         challenge: "Structural confirmation needs orthogonal data.",
         solution: "Elucidate structure with benchtop NMR.",
         products: [
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
         ],
       },
@@ -2010,7 +1997,7 @@ export const workflowChallenges = {
         solution: "Measure UV/absorbance with microvolume photometry.",
         products: [
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2036,7 +2023,7 @@ export const workflowChallenges = {
         solution: "Quantify with microvolume UV/Vis photometry.",
         products: [
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2111,7 +2098,7 @@ export const workflowChallenges = {
         products: [
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2341,7 +2328,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, for hazardous and volatile materials.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -2368,7 +2355,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -2387,7 +2374,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -2476,9 +2463,7 @@ export const workflowChallenges = {
         products: [
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
         ],
       },
       {
@@ -2497,7 +2482,7 @@ export const workflowChallenges = {
         challenge: "Concentration and purity checks accompany ID.",
         solution: "Measure UV/absorbance with microvolume photometry.",
         products: [
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -2528,7 +2513,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -2767,7 +2752,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, for patient samples under accreditation.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -2794,7 +2779,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -2813,7 +2798,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -2842,7 +2827,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -2904,7 +2889,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -2955,7 +2940,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
         ],
       },
@@ -3100,10 +3085,7 @@ export const workflowChallenges = {
         solution: "Monitor reactions with benchtop NMR.",
         products: [
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
         ],
       },
@@ -3111,7 +3093,7 @@ export const workflowChallenges = {
         challenge: "Separation methods must be developed.",
         solution: "Develop separations on HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -3124,7 +3106,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
     ],
@@ -3194,7 +3176,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, during method development on novel compounds.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -3221,7 +3203,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -3240,7 +3222,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -3265,10 +3247,7 @@ export const workflowChallenges = {
         solution: "Elucidate structure with benchtop NMR.",
         products: [
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
         ],
       },
@@ -3293,7 +3272,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -3331,7 +3310,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -3393,7 +3372,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -3440,7 +3419,7 @@ export const workflowChallenges = {
         challenge: "Accurate concentration needs reliable optical measurement, at the nanoscale where tiny amounts matter.",
         solution: "Quantify with microvolume UV/Vis photometry.",
         products: [
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
           { name: "NanoPhotometer® N120", slug: "nanophotometer-n120", principal: "Implen" },
           { name: "NanoPhotometer® NP80", slug: "nanophotometer-np80", principal: "Implen" },
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
@@ -3683,7 +3662,7 @@ export const workflowChallenges = {
         challenge: "Complex matrices co-elute and hide analytes, at the nanoscale where tiny amounts matter.",
         solution: "Resolve components with (U)HPLC and optimised columns.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -3710,7 +3689,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
       {
@@ -3729,7 +3708,7 @@ export const workflowChallenges = {
         challenge: "Throughput bottlenecks slow analysis.",
         solution: "Automate injection on efficient HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -3743,7 +3722,7 @@ export const workflowChallenges = {
         products: [
           { name: "SENTERRA II Raman Microscope", slug: "senterra-ii-raman-microscope", principal: "Bruker" },
           { name: "RAMANwalk Raman Microscope", slug: "ramanwalk-raman-microscope", principal: "Bruker" },
-          { name: "Hyperion FT-IR Microscope", slug: "hyperion-ft-ir-microscope", principal: "Bruker" },
+          { name: "HYPERION II FT-IR Microscope", slug: "hyperion-ft-ir-microscope", principal: "Bruker" },
           { name: "LUMOS II FT-IR Microscope", slug: "lumos-ii-ft-ir-microscope", principal: "Bruker" },
           { name: "Primostar 1 Upright Microscope", slug: "primostar-1-upright-microscope", principal: "Zeiss" },
           { name: "Primostar 3 Upright Microscope", slug: "primostar-3-upright-microscope", principal: "Zeiss" },
@@ -3755,7 +3734,7 @@ export const workflowChallenges = {
         products: [
           { name: "SENTERRA II Raman Microscope", slug: "senterra-ii-raman-microscope", principal: "Bruker" },
           { name: "RAMANwalk Raman Microscope", slug: "ramanwalk-raman-microscope", principal: "Bruker" },
-          { name: "Hyperion FT-IR Microscope", slug: "hyperion-ft-ir-microscope", principal: "Bruker" },
+          { name: "HYPERION II FT-IR Microscope", slug: "hyperion-ft-ir-microscope", principal: "Bruker" },
           { name: "LUMOS II FT-IR Microscope", slug: "lumos-ii-ft-ir-microscope", principal: "Bruker" },
           { name: "Primostar 1 Upright Microscope", slug: "primostar-1-upright-microscope", principal: "Zeiss" },
           { name: "Primostar 3 Upright Microscope", slug: "primostar-3-upright-microscope", principal: "Zeiss" },
@@ -3779,7 +3758,7 @@ export const workflowChallenges = {
         products: [
           { name: "SENTERRA II Raman Microscope", slug: "senterra-ii-raman-microscope", principal: "Bruker" },
           { name: "RAMANwalk Raman Microscope", slug: "ramanwalk-raman-microscope", principal: "Bruker" },
-          { name: "Hyperion FT-IR Microscope", slug: "hyperion-ft-ir-microscope", principal: "Bruker" },
+          { name: "HYPERION II FT-IR Microscope", slug: "hyperion-ft-ir-microscope", principal: "Bruker" },
           { name: "LUMOS II FT-IR Microscope", slug: "lumos-ii-ft-ir-microscope", principal: "Bruker" },
           { name: "Primostar 1 Upright Microscope", slug: "primostar-1-upright-microscope", principal: "Zeiss" },
           { name: "Primostar 3 Upright Microscope", slug: "primostar-3-upright-microscope", principal: "Zeiss" },
@@ -3881,7 +3860,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -4013,7 +3992,7 @@ export const workflowChallenges = {
         products: [
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
         ],
       },
@@ -4036,7 +4015,7 @@ export const workflowChallenges = {
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
         ],
       },
     ],
@@ -4070,10 +4049,7 @@ export const workflowChallenges = {
         solution: "Monitor reactions with benchtop NMR.",
         products: [
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
         ],
       },
@@ -4081,7 +4057,7 @@ export const workflowChallenges = {
         challenge: "Separation methods must be developed.",
         solution: "Develop separations on HPLC platforms.",
         products: [
-          { name: "AVANT™ (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
+          { name: "AVANT® (U)HPLC", slug: "avant-u-hplc", principal: "Advion Interchim Scientific" },
           { name: "Alliance HPLC System", slug: "alliance-hplc-system", principal: "Waters" },
           { name: "Alliance iS HPLC System", slug: "alliance-is-hplc-system", principal: "Waters" },
           { name: "Arc HPLC System", slug: "arc-hplc-system", principal: "Waters" },
@@ -4094,7 +4070,7 @@ export const workflowChallenges = {
           { name: "H-Cube® Mini Plus", slug: "h-cube-mini-plus", principal: "ThalesNano" },
           { name: "H-Cube® Advance", slug: "h-cube-advance", principal: "ThalesNano" },
           { name: "Phoenix™ II Flow Reactor", slug: "phoenix-ii-flow-reactor", principal: "ThalesNano" },
-          { name: "Phoenix – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
+          { name: "Phoenix™ – H-Genie® Platform Flow Reactor", slug: "phoenix-h-genie-platform-flow-reactor", principal: "ThalesNano" },
         ],
       },
     ],
@@ -4177,10 +4153,7 @@ export const workflowChallenges = {
         solution: "Elucidate structure with benchtop NMR.",
         products: [
           { name: "Nanalysis 100 – Benchtop NMR Spectrometer", slug: "nanalysis-100-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "100e – Single Nuclei Benchtop NMR", slug: "100e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
           { name: "Nanalysis 60 – Benchtop NMR Spectrometer", slug: "nanalysis-60-benchtop-nmr-spectrometer", principal: "Nanalysis" },
-          { name: "60e – Single Nuclei Benchtop NMR", slug: "60e-single-nuclei-benchtop-nmr", principal: "Nanalysis" },
-          { name: "NMReady-Flow", slug: "nmready-flow", principal: "Nanalysis" },
           { name: "NMReady-CONNECT", slug: "nmready-connect", principal: "Nanalysis" },
         ],
       },
@@ -4205,7 +4178,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -4304,7 +4277,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {
@@ -4366,7 +4339,7 @@ export const workflowChallenges = {
           { name: "NanoPhotometer® N60/N50", slug: "nanophotometer-n60-n50", principal: "Implen" },
           { name: "NanoPhotometer® C40", slug: "nanophotometer-c40", principal: "Implen" },
           { name: "NanoPhotometer® N30-Touch", slug: "nanophotometer-n30-touch", principal: "Implen" },
-          { name: "NanoPhotometer OD600®", slug: "nanophotometer-od600", principal: "Implen" },
+          { name: "Implen OD600®", slug: "nanophotometer-od600", principal: "Implen" },
         ],
       },
       {

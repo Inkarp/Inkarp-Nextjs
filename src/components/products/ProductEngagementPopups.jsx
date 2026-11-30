@@ -464,9 +464,12 @@ export default function ProductEngagementPopups({ productName, popups: popupOver
         <h2 id={`${popup.ovId}-title`} className="pr-8 text-2xl font-semibold leading-tight tracking-tight text-ink">
           {popup.title}
         </h2>
-        <p className="mt-3 text-sm leading-6 text-ink-soft">
-          {popup.body}
-        </p>
+        {/* A product can blank the sentence (body: "") to show the title and buttons only. */}
+        {popup.body ? (
+          <p className="mt-3 text-sm leading-6 text-ink-soft">
+            {popup.body}
+          </p>
+        ) : null}
 
         <div className="mt-6 flex flex-wrap gap-3">
           {popup.actions.map((action) => {

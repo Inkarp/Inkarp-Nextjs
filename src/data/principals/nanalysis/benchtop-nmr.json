@@ -61,7 +61,7 @@
             { "title": "Multinuclear 1D/2D Data", "description": "Beyond routine single-nucleus checks." },
             { "title": "Touchscreen with Onboard Processing", "description": "Straightforward day-to-day operation." },
             { "title": "AUTOsample-100 Compatible", "description": "Two 25-tube carousels, onboard queueing software, automatic sequential runs." },
-            { "title": "Flow Kit / NMReady-Flow Compatible", "description": "Converts the instrument into a real-time online NMR detector." },
+            { "title": "Flow Kit Compatible", "description": "Converts the instrument into a real-time online NMR detector." },
             { "title": "Onboard, NMReady-CONNECT, or Third-Party Software Control", "description": "Flexible experiment initiation for the Flow Kit." },
             { "title": "Low Maintenance Design", "description": "Stated as a core design goal, not an incidental benefit." }
           ],
@@ -75,8 +75,7 @@
             { "label": "Data Capability", "value": "Multinuclear 1D/2D" },
             { "label": "Interface", "value": "Touchscreen, onboard processing" },
             { "label": "AUTOsample-100 Capacity", "value": "2 carousels x 25 tubes (50 total)" },
-            { "label": "Flow Kit Control", "value": "Onboard, NMReady-CONNECT, or third-party software" },
-            { "label": "Confirmed Siblings", "value": "100e, 60Pro, 60e" }
+            { "label": "Flow Kit Control", "value": "Onboard, NMReady-CONNECT, or third-party software" }
           ],
 
           "applications": [
@@ -93,7 +92,7 @@
             "Permanent Magnet",
             "Multinuclear NMR",
             "AUTOsample-100",
-            "NMReady-Flow",
+            "Flow Kit",
             "Nanalysis",
             "Inkarp"
           ],
@@ -109,19 +108,15 @@
             },
             {
               "question": "How do I set up real-time reaction monitoring?",
-              "answer": "Add the Flow Kit (NMReady-Flow), which converts the instrument into an online NMR detector, controllable onboard, via NMReady-CONNECT, or through third-party software."
+              "answer": "Add the Flow Kit, which converts the instrument into an online NMR detector, controllable onboard, via NMReady-CONNECT, or through third-party software."
             },
             {
               "question": "How do I run a large batch of samples unattended?",
               "answer": "Add the AUTOsample-100, which holds 50 tubes across two carousels and runs assigned experiments automatically via onboard queueing software."
             },
             {
-              "question": "What's the difference between the Nanalysis-100 and the 100e?",
-              "answer": "The 100e is confirmed as a single-nuclei variant; full comparison detail is confirmed by Inkarp once both are built."
-            },
-            {
               "question": "What's the difference between the 100 MHz and 60 MHz models?",
-              "answer": "The 60 series (60Pro multinuclear, 60e single-nuclei) offers a lower field strength tier; full comparison detail is confirmed by Inkarp."
+              "answer": "The 60 series (60Pro multinuclear) offers a lower field strength tier; full comparison detail is confirmed by Inkarp."
             },
             {
               "question": "What sensitivity can the Nanalysis-100 achieve?",
@@ -180,10 +175,6 @@
                   {
                     "title": "The Flow Kit's claim has a real demonstrated example.",
                     "text": "A Wittig reaction monitored live, not just a generic \"works for flow chemistry\" statement."
-                  },
-                  {
-                    "title": "This connects to a genuine product family.",
-                    "text": "100e, 60Pro, and 60e siblings confirmed, spanning both field strength and multinuclear-vs-single-nuclei tiers."
                   }
                 ],
                 "cards": [
@@ -266,7 +257,7 @@
                   },
                   {
                     "title": "Autosampler and Real-Time Flow Monitoring",
-                    "summary": "AUTOsample-100 and the NMReady-Flow kit",
+                    "summary": "AUTOsample-100 and the Flow Kit",
                     "description": "(Section swapped. Replaces \"Configurations and Options\".)",
                     "body": [
                       "Two accessories extend the base instrument in genuinely different directions: unattended batch throughput, and real-time process visibility."
@@ -282,7 +273,7 @@
                       ],
                       [
                         "Monitoring a reaction as it happens",
-                        "Flow Kit (NMReady-Flow), online NMR detection"
+                        "Flow Kit, online NMR detection"
                       ],
                       [
                         "Automating repeated synthesis runs",
@@ -308,7 +299,7 @@
                   { "title": "Confirmed solution", "description": "Nanalysis Nanalysis-100 Benchtop NMR Spectrometer" },
                   { "title": "Field strength", "description": "100 MHz, permanent magnet, no cryogens" },
                   { "title": "Sensitivity", "description": "sub-millimolar, multinuclear 1D/2D" },
-                  { "title": "Confirmed accessories", "description": "AUTOsample-100, Flow Kit (NMReady-Flow)" }
+                  { "title": "Confirmed accessories", "description": "AUTOsample-100, Flow Kit" }
                 ],
                 "disclaimer": "Tell our team your primary application, routine analysis, reaction monitoring, or structure elucidation, and Inkarp will confirm the right Nanalysis-100 configuration."
               },
@@ -410,7 +401,7 @@
             "columns": [
               { "label": "Manual Operation" },
               { "label": "AUTOsample-100" },
-              { "label": "Flow Kit (NMReady-Flow)" }
+              { "label": "Flow Kit" }
             ],
             "rows": [
               {
@@ -1351,14 +1342,11 @@
           },
           "relatedProducts": [
             "Nanalysis 100",
-            "Nanalysis 100e",
-            "Nanalysis 60Pro",
-            "Nanalysis 60e"
+            "Nanalysis 60Pro"
           ],
           "relatedSlugs": [
             "nanalysis-100-benchtop-nmr-spectrometer",
-            "100e-single-nuclei-benchtop-nmr",
-            "60e-single-nuclei-benchtop-nmr"
+            "nanalysis-60-benchtop-nmr-spectrometer"
           ]
         }
       ]

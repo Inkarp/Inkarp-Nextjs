@@ -43,7 +43,6 @@ import advionInterchimPreparativePurificationSystemsCatalog from "./advion-inter
 import advionInterchimSolationIcpMsCatalog from "./advion-interchim-scientific/solation-icp-ms.json";
 import advionInterchimTriversaNanomateCatalog from "./advion-interchim-scientific/triversa-nanomate.json";
 import nanalysisAutomationSampleHandlingCatalog from "./nanalysis/automation-sample-handling.json";
-import nanalysisReactionMonitoringFlowNmrCatalog from "./nanalysis/reaction-monitoring-flow-nmr.json";
 import nanalysisBenchtopNmrCatalog from "./nanalysis/benchtop-nmr.json";
 import nanalysisNmrSpectroscopyAnalysisCatalog from "./nanalysis/nmr-spectroscopy-analysis.json";
 import nanalysisSoftwarePackagesCatalog from "./nanalysis/software-packages.json";
@@ -208,7 +207,6 @@ const principalCatalogs = [
   advionInterchimSolationIcpMsCatalog,
   advionInterchimTriversaNanomateCatalog,
   nanalysisAutomationSampleHandlingCatalog,
-  nanalysisReactionMonitoringFlowNmrCatalog,
   nanalysisBenchtopNmrCatalog,
   nanalysisNmrSpectroscopyAnalysisCatalog,
   nanalysisSoftwarePackagesCatalog,

@@ -1,16 +1,11 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import WorkflowIcon from "@/components/home/WorkflowIcon";
 import WorkflowStageDetail from "@/components/products/WorkflowStageDetail";
 import WorkflowOtherStages from "@/components/products/WorkflowOtherStages";
 import PageBreadcrumbs, { BreadcrumbJsonLd } from "@/components/common/PageBreadcrumbs";
-import { topicSlug, workflowIndustries, workflowTopics } from "@/data/homeShowcase";
-import {
-  findStage,
-  industriesWithStage,
-  stageSlugForLegacyTopic,
-  stagesWithSlugs,
-} from "@/data/workflowWheel";
+import { workflowIndustries } from "@/data/homeShowcase";
+import { findStage, industriesWithStage, stagesWithSlugs } from "@/data/workflowWheel";
 import { buildDynamicMetadata } from "@/data/pageSeo";
 import { workflowChallenges } from "@/data/workflowChallenges";
 import { getAllProducts, getProductBySlug } from "@/data/products/principals";
@@ -86,36 +81,19 @@ export async function generateMetadata({ params }) {
   });
 }
 
-// One page per workflow stage (nine industries x eight stages), plus the old
-// topic slugs so those URLs keep working and redirect to their stage.
+// One page per workflow stage (nine industries x eight stages). Old topic
+// addresses are not redirected (no redirects on this site; the SEO team
+// handles moved addresses).
 export function generateStaticParams() {
-  return workflowIndustries.flatMap((item) => {
-    const stages = stagesWithSlugs(item.cat).map((stage) => stage.slug);
-    const legacy = (workflowTopics[item.cat] ?? [])
-      .map((topic) => topicSlug(topic.tag))
-      .filter((slug) => !stages.includes(slug));
-
-    return [...stages, ...legacy].map((topic) => ({ industry: item.cat, topic }));
-  });
+  return workflowIndustries.flatMap((item) =>
+    stagesWithSlugs(item.cat).map((stage) => ({ industry: item.cat, topic: stage.slug }))
+  );
 }
 
 export default async function WorkflowStagePage({ params }) {
   const { industry, topic } = await params;
   const { activeIndustry, stage } = resolve(industry, topic);
-  if (!activeIndustry) notFound();
-
-  // Legacy /workflows/<industry>/<old-topic> URLs point at the stage that fed them.
-  if (!stage) {
-    const legacy = stageSlugForLegacyTopic(industry, topic);
-    if (legacy) redirect(`/workflows/${industry}/${legacy}`);
-    // A few old topics (e.g. chemical/corrosion-testing) never fed a stage;
-    // send those to the industry's workflow rather than a dead end.
-    const isOldTopic = (workflowTopics[industry] ?? []).some(
-      (item) => topicSlug(item.tag) === topic
-    );
-    if (isOldTopic) redirect(`/workflows/${industry}`);
-    notFound();
-  }
+  if (!activeIndustry || !stage) notFound();
 
   const stages = stagesWithSlugs(industry);
 

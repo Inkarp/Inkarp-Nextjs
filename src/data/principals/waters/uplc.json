@@ -74,7 +74,6 @@
             { "label": "Maximum Sample Capacity", "value": "Up to 21 plates (with Sample Organizer)" },
             { "label": "Detector Options", "value": "PDA Detector, TUV Detector, Mass Spectrometers" },
             { "label": "Optical Detection Column Range", "value": "300 µm to 1 mm I.D." },
-            { "label": "External Control", "value": "MassLynx Software (Empower and third-party driver packs also published — confirm at configuration)" },
             { "label": "Available Configurations", "value": "Standard, HDX Technology, 2D Technology" },
             { "label": "Width", "value": "34.3 cm (13.5 in.) — µBSM, µSM-FL, TVM configuration" },
             { "label": "Height", "value": "69.7 cm (27.4 in.)" },
@@ -869,8 +868,7 @@
                   { "title": "Flow path", "description": "Non-ferrous, non-reactive surfaces" },
                   { "title": "Injection volume", "description": "0.1 to 100.0 µL" },
                   { "title": "Column", "description": "Single column, 75 µm I.D. upward, up to 250 mm length" },
-                  { "title": "Configurations", "description": "Standard, HDX Technology, 2D Technology" },
-                  { "title": "Software", "description": "MassLynx (Empower and third-party driver packs also published — confirm at configuration)" }
+                  { "title": "Configurations", "description": "Standard, HDX Technology, 2D Technology" }
                 ],
                 "disclaimer": "Share the sample type and how much material is available per analysis, the mass spectrometer in use, and whether HDX or 2D work is planned, and the right M-Class configuration gets confirmed from there."
               },
@@ -1215,14 +1213,6 @@
                   "18,000 psi",
                   "15,000 psi",
                   "15,000 psi"
-                ]
-              },
-              {
-                "feature": "System Band Spread",
-                "values": [
-                  "4 µL",
-                  "Low dispersion, figure not stated",
-                  "Ultra-low dispersion"
                 ]
               },
               {
@@ -2772,10 +2762,6 @@
               "label": "Detector Options",
               "value": "TUV Detector, PDA eλ Detector, FLR Detector, Charged Aerosol Detector, RI Detector, ELS Detector, Mass Spectrometers"
             },
-            {
-              "label": "External Control",
-              "value": "Empower Software, MassLynx Software, waters_connect (UNIFI also listed by Waters — confirm at configuration)"
-            },
             { "label": "Sustainability Certification", "value": "ACT® label; 25–40% recycled content, renewable-powered manufacturing" },
             { "label": "Width", "value": "34.3 cm (13.5 in.) — QSM or BSM, SM-FTN, CH-A configuration" },
             { "label": "Height", "value": "71.1 cm (28.0 in.)" },
@@ -3485,8 +3471,7 @@
                   { "title": "Flow path", "description": "Inert, MaxPeak HPS Technology" },
                   { "title": "Injection", "description": "Flow-through needle or fixed loop" },
                   { "title": "Column capacity", "description": "Six columns, up to 150 mm length, up to 4.6 mm I.D." },
-                  { "title": "Sample capacity", "description": "Up to 8,064 with Sample Organizer" },
-                  { "title": "Software", "description": "Empower, MassLynx, waters_connect (UNIFI also listed by Waters — confirm at configuration)" }
+                  { "title": "Sample capacity", "description": "Up to 8,064 with Sample Organizer" }
                 ],
                 "disclaimer": "Share the analytes causing recovery or peak shape problems, the current passivation routine, and the mass spectrometry setup if there is one, and the right ACQUITY Premier configuration gets confirmed from there."
               },

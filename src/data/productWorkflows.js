@@ -3,34 +3,6 @@
 // product's longForm sections, so the product JSON files stay untouched.
 
 export const productWorkflows = {
-  "100e-single-nuclei-benchtop-nmr": {
-    key: "workflow",
-    eyebrow: "Workflow",
-    title: "The benchtop nmr spectrometer workflow",
-    description: "How the 100e – Single Nuclei Benchtop NMR works, in a continuous loop of prepare sample, insert, shim, acquire spectrum and process.",
-    steps: [
-      { title: "Prepare Sample", description: "The sample is dissolved in deuterated solvent and placed in a standard 5 mm NMR tube." },
-      { title: "Insert", description: "The tube is inserted into the cryogen-free permanent magnet operating at 100 MHz (¹H) — the highest field available for benchtop NMR." },
-      { title: "Shim", description: "The field is shimmed for a narrow, symmetric lineshape." },
-      { title: "Acquire Spectrum", description: "1H (and optional X-nuclei) free-induction decays are acquired and co-added." },
-      { title: "Process", description: "The spectrum is Fourier-transformed, phased and integrated for structure or purity." },
-    ],
-    disclaimer: "This workflow explanation is illustrative. Actual steps and settings depend on your sample, method and configuration.",
-  },
-  "60e-single-nuclei-benchtop-nmr": {
-    key: "workflow",
-    eyebrow: "Workflow",
-    title: "The benchtop nmr spectrometer workflow",
-    description: "How the 60e – Single Nuclei Benchtop NMR works, in a continuous loop of prepare sample, insert, shim, acquire spectrum and process.",
-    steps: [
-      { title: "Prepare Sample", description: "The sample is dissolved in deuterated solvent and placed in a standard 5 mm NMR tube." },
-      { title: "Insert", description: "The tube is inserted into the cryogen-free permanent magnet operating at 60 MHz (1.4 T, ¹H), multinuclear-capable." },
-      { title: "Shim", description: "The field is shimmed for a narrow, symmetric lineshape." },
-      { title: "Acquire Spectrum", description: "1H (and optional X-nuclei) free-induction decays are acquired and co-added." },
-      { title: "Process", description: "The spectrum is Fourier-transformed, phased and integrated for structure or purity." },
-    ],
-    disclaimer: "This workflow explanation is illustrative. Actual steps and settings depend on your sample, method and configuration.",
-  },
   "acquity-premier-system": {
     key: "workflow",
     eyebrow: "Workflow",
@@ -231,7 +203,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The water purification system workflow",
-    description: "How the Arium Advance EDI Lab Water Purification System works, in a continuous loop of feed water, pre-treat, purify, polish and dispense.",
+    description: "How the Arium® Advance EDI Lab Water Purification System works, in a continuous loop of feed water, pre-treat, purify, polish and dispense.",
     steps: [
       { title: "Feed Water", description: "Feed water enters the system." },
       { title: "Pre-Treat", description: "Pre-filtration and RO remove particulates and most ions." },
@@ -245,7 +217,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The water purification system workflow",
-    description: "How the Arium Advance RO Lab Water Purification System works, in a continuous loop of feed water, pre-treat, purify, polish and dispense.",
+    description: "How the Arium® Advance RO Lab Water Purification System works, in a continuous loop of feed water, pre-treat, purify, polish and dispense.",
     steps: [
       { title: "Feed Water", description: "Feed water enters the system." },
       { title: "Pre-Treat", description: "Pre-filtration and RO remove particulates and most ions." },
@@ -273,7 +245,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The water purification system workflow",
-    description: "How the Arium Comfort - II Lab Water Purification System works, in a continuous loop of feed water, pre-treat, purify, polish and dispense.",
+    description: "How the Arium® Comfort II Lab Water Purification System works, in a continuous loop of feed water, pre-treat, purify, polish and dispense.",
     steps: [
       { title: "Feed Water", description: "Feed water enters the system." },
       { title: "Pre-Treat", description: "Pre-filtration and RO remove particulates and most ions." },
@@ -343,7 +315,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The hplc / uhplc system workflow",
-    description: "How the AVANT™ (U)HPLC works, in a continuous loop of prepare sample, inject, separate, detect and report.",
+    description: "How the AVANT® (U)HPLC works, in a continuous loop of prepare sample, inject, separate, detect and report.",
     steps: [
       { title: "Prepare Sample", description: "The sample is filtered and loaded into a vial in the autosampler." },
       { title: "Inject", description: "A precise volume is injected on the modular AVANT (U)HPLC, configurable from manual-injection HPLC to automated UHPLC." },
@@ -1943,7 +1915,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The magnetic stirrer (heated) workflow",
-    description: "How the Hei-Plate Mix 'n' Heat Core Expert Magnetic Stirrer works, in a continuous loop of place vessel, add stir bar, set speed & temperature, stir and heat and monitor.",
+    description: "How the Hei-PLATE Mix 'n' Heat Expert Magnetic Stirrer works, in a continuous loop of place vessel, add stir bar, set speed & temperature, stir and heat and monitor.",
     steps: [
       { title: "Place Vessel", description: "The vessel is placed centrally on the heated Kera-Disk plate, which stirs up to 20 L of water." },
       { title: "Add Stir Bar", description: "A magnetic stir bar is placed in the liquid." },
@@ -1985,7 +1957,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The magnetic stirrer (heated) workflow",
-    description: "How the Hei-Plate Mix 'n' Heat Core Ultimate Magnetic Stirrer works, in a continuous loop of place vessel, add stir bar, set speed & temperature, stir and heat and monitor.",
+    description: "How the Hei-PLATE Mix 'n' Heat Ultimate Magnetic Stirrer works, in a continuous loop of place vessel, add stir bar, set speed & temperature, stir and heat and monitor.",
     steps: [
       { title: "Place Vessel", description: "The vessel is placed centrally on the heated Kera-Disk plate, which stirs up to 20 L of water." },
       { title: "Add Stir Bar", description: "A magnetic stir bar is placed in the liquid." },
@@ -2433,7 +2405,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The chemical imaging microscope workflow",
-    description: "How the Hyperion FT-IR Microscope works, in a continuous loop of mount sample, focus, irradiate & scan spectra, build chemical image and analyse.",
+    description: "How the HYPERION II FT-IR Microscope works, in a continuous loop of mount sample, focus, irradiate & scan spectra, build chemical image and analyse.",
     steps: [
       { title: "Mount Sample", description: "The sample is placed on the microscope stage." },
       { title: "Focus", description: "The region of interest is located and brought into focus." },
@@ -2965,7 +2937,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The uv-vis spectrophotometer workflow",
-    description: "How the NanoPhotometer OD600® works, in a continuous loop of blank, load sample, measure absorbance, calculate and report.",
+    description: "How the Implen OD600® works, in a continuous loop of blank, load sample, measure absorbance, calculate and report.",
     steps: [
       { title: "Blank", description: "A blank (solvent or buffer) is measured to zero the baseline." },
       { title: "Load Sample", description: "The sample cuvette is placed in the beam path." },
@@ -3077,7 +3049,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The flow chemistry system workflow",
-    description: "How the Phoenix – H-Genie® Platform Flow Reactor works, in a continuous loop of prime, set pressure & temperature, flow reagents, react and collect.",
+    description: "How the Phoenix™ – H-Genie® Platform Flow Reactor works, in a continuous loop of prime, set pressure & temperature, flow reagents, react and collect.",
     steps: [
       { title: "Prime", description: "Pumps and lines are primed with solvent." },
       { title: "Set Pressure & Temperature", description: "High-temperature/high-pressure conditions are set (up to ~450 °C and ~200 bar) for demanding flow reactions." },

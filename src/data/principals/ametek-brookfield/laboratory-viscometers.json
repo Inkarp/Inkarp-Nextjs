@@ -4416,7 +4416,6 @@
                 "key": "calibrationStandard",
                 "label": "Calibration standard",
                 "question": "Calibration standard",
-                "hint": "NIST traceable required, or not specified",
                 "options": [
                   { "val": "nist-required", "label": "NIST traceable required" },
                   { "val": "not-specified", "label": "" }
@@ -4861,7 +4860,7 @@
               "title": "Pre-Set Speed Selection",
               "description": "10 speeds selected directly via a control knob (8 on LVT models), rather than a 740-speed digital range."
             },
-            { "title": "Direct Drive for Quiet Operation", "description": "Brookfield states this specifically as a benefit of the electronic drive design." },
+            { "title": "Direct Drive for Quiet Operation" },
             {
               "title": "Full Brookfield Accessory Compatibility",
               "description": "Works across the same accessory range as Brookfield's other viscometers, without being tied to a specific software ecosystem."

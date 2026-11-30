@@ -389,7 +389,7 @@ export const workflowChallenges = {
         challenge: "Light-sensitive products degrade under exposure.",
         solution: "Test photostability under controlled light.",
         products: [
-          { name: "Led Illuminator", slug: "led-illuminator", principal: "Luzchem" },
+          { name: "LED Illuminator", slug: "led-illuminator", principal: "Luzchem" },
           { name: "Well Plate Illuminator", slug: "well-plate-illuminator", principal: "Luzchem" },
           { name: "Photoreactors & Exposure", slug: null, principal: "Luzchem" },
           { name: "Extra Large Photoreactor with Heating", slug: null, principal: "Luzchem" },
@@ -938,7 +938,7 @@ export const workflowChallenges = {
         challenge: "Light-sensitive products degrade under exposure.",
         solution: "Test photostability under controlled light.",
         products: [
-          { name: "Led Illuminator", slug: "led-illuminator", principal: "Luzchem" },
+          { name: "LED Illuminator", slug: "led-illuminator", principal: "Luzchem" },
           { name: "Well Plate Illuminator", slug: "well-plate-illuminator", principal: "Luzchem" },
           { name: "Photoreactors & Exposure", slug: null, principal: "Luzchem" },
           { name: "Extra Large Photoreactor with Heating", slug: null, principal: "Luzchem" },
@@ -1426,7 +1426,7 @@ export const workflowChallenges = {
         challenge: "Light-sensitive products degrade under exposure.",
         solution: "Test photostability under controlled light.",
         products: [
-          { name: "Led Illuminator", slug: "led-illuminator", principal: "Luzchem" },
+          { name: "LED Illuminator", slug: "led-illuminator", principal: "Luzchem" },
           { name: "Well Plate Illuminator", slug: "well-plate-illuminator", principal: "Luzchem" },
           { name: "Photoreactors & Exposure", slug: null, principal: "Luzchem" },
           { name: "Extra Large Photoreactor with Heating", slug: null, principal: "Luzchem" },
@@ -2398,7 +2398,7 @@ export const workflowChallenges = {
         challenge: "Light-sensitive products degrade under exposure.",
         solution: "Test photostability under controlled light.",
         products: [
-          { name: "Led Illuminator", slug: "led-illuminator", principal: "Luzchem" },
+          { name: "LED Illuminator", slug: "led-illuminator", principal: "Luzchem" },
           { name: "Well Plate Illuminator", slug: "well-plate-illuminator", principal: "Luzchem" },
           { name: "Photoreactors & Exposure", slug: null, principal: "Luzchem" },
           { name: "Extra Large Photoreactor with Heating", slug: null, principal: "Luzchem" },
@@ -3794,7 +3794,7 @@ export const workflowChallenges = {
         challenge: "Light-sensitive products degrade under exposure.",
         solution: "Test photostability under controlled light.",
         products: [
-          { name: "Led Illuminator", slug: "led-illuminator", principal: "Luzchem" },
+          { name: "LED Illuminator", slug: "led-illuminator", principal: "Luzchem" },
           { name: "Well Plate Illuminator", slug: "well-plate-illuminator", principal: "Luzchem" },
           { name: "Photoreactors & Exposure", slug: null, principal: "Luzchem" },
           { name: "Extra Large Photoreactor with Heating", slug: null, principal: "Luzchem" },

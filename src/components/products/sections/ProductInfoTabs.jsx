@@ -25,6 +25,11 @@ const TABS = [
   { key: 'docs',         label: 'Documentation & Resources', Icon: FiFileText   },
 ];
 
+// The "Documentation & Resources" tab is hidden on every product page for now
+// (30 Nov 2026). Its content stays in the product data; set to true to bring
+// the tab back.
+const SHOW_DOCS_TAB = false;
+
 /* ════════════════════════════════════════════════════════
    ICON RESOLUTION
    ════════════════════════════════════════════════════════ */
@@ -362,7 +367,7 @@ export default function ProductInfoTabs({ product }) {
       case 'performance':  return !!perfSec;
       case 'compliance':   return !!complianceSec?.cards?.length;
       case 'config':       return configCards.length > 0 || configSec?.groups?.length > 0;
-      case 'docs':         return docsCards.length > 0;
+      case 'docs':         return SHOW_DOCS_TAB && docsCards.length > 0;
       default:             return true;
     }
   });

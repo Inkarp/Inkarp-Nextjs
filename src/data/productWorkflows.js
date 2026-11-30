@@ -2574,7 +2574,7 @@ export const productWorkflows = {
     key: "workflow",
     eyebrow: "Workflow",
     title: "The photochemistry system workflow",
-    description: "How the Led Illuminator works, in a continuous loop of load sample, set wavelength, irradiate, react and analyse.",
+    description: "How the LED Illuminator works, in a continuous loop of load sample, set wavelength, irradiate, react and analyse.",
     steps: [
       { title: "Load Sample", description: "The sample is loaded into the irradiation vessel." },
       { title: "Set Wavelength", description: "The LED wavelength/intensity is selected (common bands include 365, 405, 450 nm)." },

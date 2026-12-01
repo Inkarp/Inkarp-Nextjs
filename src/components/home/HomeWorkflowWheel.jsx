@@ -6,6 +6,7 @@ import FlaskDock from "./FlaskDock";
 import RecTag from "./RecTag";
 import StepIcon from "./StepIcon";
 import WorkflowIcon from "./WorkflowIcon";
+import WorkflowIndustrySelect from "@/components/products/WorkflowIndustrySelect";
 import { workflowIndustries } from "@/data/homeShowcase";
 import { stagesWithSlugs, workflowWheelSteps } from "@/data/workflowWheel";
 
@@ -216,7 +217,7 @@ export default function HomeWorkflowWheel({ flask = false }) {
 
           <div
             aria-label="Industries"
-            className="flex w-full shrink-0 flex-row gap-1 overflow-x-auto pb-1 lg:w-[300px] lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-line-light lg:pb-0"
+            className="hidden w-full shrink-0 flex-row gap-1 overflow-x-auto pb-1 sm:flex lg:w-[300px] lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-line-light lg:pb-0"
           >
             {industries.map((ind, i) => (
               // Clicking selects the industry; the wheel's centre link opens its
@@ -241,6 +242,18 @@ export default function HomeWorkflowWheel({ flask = false }) {
               </button>
             ))}
           </div>
+
+          {/* Phones: one dropdown instead of a sideways-scrolling row of nine.
+              Last in this reversed column, so it sits above the wheel. */}
+          <WorkflowIndustrySelect
+            activeCat={active.cat}
+            className="w-full sm:hidden"
+            id="home-workflow-industry"
+            onSelect={(cat) => {
+              const index = industries.findIndex((item) => item.cat === cat);
+              if (index !== -1) selectIndustry(index);
+            }}
+          />
         </div>
 
         <div className="mt-10 text-center">

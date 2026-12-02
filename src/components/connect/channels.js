@@ -1,6 +1,6 @@
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { FiGlobe, FiMail } from "react-icons/fi";
+import { FiGlobe } from "react-icons/fi";
 import { siteConfig } from "@/data/siteConfig";
 
 // Inkarp's X (Twitter) profile, e.g. "https://x.com/<handle>". Kept here, not in
@@ -8,8 +8,8 @@ import { siteConfig } from "@/data/siteConfig";
 // socials. While it is empty the channel is simply not shown.
 const X_PROFILE_URL = "https://x.com/inkarpindia";
 
-// Inkarp's channels for the diary QR page, all from siteConfig so a corrected
-// link changes every variation at once. Handles are read from the links.
+// Inkarp's channels for the diary QR page (/follow), from siteConfig so a
+// corrected link there changes this page too. Handles are read from the links.
 const { socials, contact } = siteConfig;
 
 function handleFrom(url, fallback) {
@@ -48,7 +48,6 @@ export const SOCIAL_CHANNELS = [
     href: socials.instagram,
     handle: handleFrom(socials.instagram, "Inkarp"),
     color: "#DD2A7B",
-    gradient: "linear-gradient(45deg, #F58529 0%, #DD2A7B 45%, #8134AF 75%, #515BD4 100%)",
     Icon: FaInstagram,
   },
   {
@@ -63,15 +62,12 @@ export const SOCIAL_CHANNELS = [
   {
     key: "x",
     name: "X (Twitter)",
-    shortName: "X",
     // Shown instead of the name where "X (Twitter)" does not fit.
     alias: "Twitter",
     action: "Follow",
     href: X_PROFILE_URL,
     handle: handleFrom(X_PROFILE_URL, "Inkarp"),
     color: "#0F1419",
-    // X's black disappears on a dark page: designs on dark use this instead.
-    glow: "#E7E9EA",
     Icon: FaXTwitter,
   },
 ].filter((channel) => channel.href);
@@ -79,15 +75,17 @@ export const SOCIAL_CHANNELS = [
 const phoneDigits = contact.phone.replace(/\D/g, "");
 
 export const WHATSAPP = {
-  name: "WhatsApp",
   label: "Chat with us on WhatsApp",
   href: `https://wa.me/${phoneDigits}?text=${encodeURIComponent("Hi Inkarp, I found you through the Inkarp diary.")}`,
-  number: contact.phone,
-  color: "#25D366",
   Icon: FaWhatsapp,
 };
 
-export const WEBSITE = { label: "inkarp.co.in", href: "https://inkarp.co.in", Icon: FiGlobe };
-export const EMAIL = { label: contact.email, href: `mailto:${contact.email}`, Icon: FiMail };
+export const WEBSITE = { label: "inkarp.co.in", href: "https://inkarp.co.in" };
+// The website's home page, opened in the same tab ("Visit our website").
+export const HOME = { name: "Website", label: "Visit our website", href: "/", color: "#BE0010", Icon: FiGlobe };
+export const EMAIL = { label: contact.email, href: `mailto:${contact.email}` };
+// Head office: opens Inkarp's Google Business Profile (same link as the
+// footer's "See us on Google").
+export const HQ = { label: "Hyderabad", href: siteConfig.googleBusinessUrl };
 
 export const LOGO = siteConfig.company.originalLogo;

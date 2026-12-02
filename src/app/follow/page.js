@@ -1,4 +1,4 @@
-import ConnectOneScreen from "@/components/connect/ConnectOneScreen";
+import FollowBlueprint from "@/components/connect/FollowBlueprint";
 import { buildDynamicMetadata } from "@/data/pageSeo";
 
 // The page the QR code in the Inkarp diary opens: Inkarp's channels on one
@@ -8,13 +8,13 @@ import { buildDynamicMetadata } from "@/data/pageSeo";
 export const metadata = {
   ...buildDynamicMetadata({
     path: "/follow",
-    title: "Follow Inkarp | LinkedIn, YouTube, Instagram and Facebook",
+    title: "Follow Inkarp | LinkedIn, YouTube, Instagram, Facebook and X",
     description:
-      "Follow Inkarp Instruments on LinkedIn, YouTube, Instagram and Facebook, or chat with us on WhatsApp.",
+      "Follow Inkarp Instruments on LinkedIn, YouTube, Instagram, Facebook and X, or chat with us on WhatsApp.",
   }),
   robots: { index: false, follow: true },
 };
 
 export default function FollowPage() {
-  return <ConnectOneScreen />;
+  return <FollowBlueprint />;
 }

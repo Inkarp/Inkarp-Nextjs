@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { EMAIL, LOGO, SOCIAL_CHANNELS, WEBSITE, WHATSAPP } from "../channels";
+import Link from "next/link";
+import { EMAIL, HOME, HQ, LOGO, SOCIAL_CHANNELS, WEBSITE, WHATSAPP } from "./channels";
 import styles from "./FollowBlueprint.module.css";
 
-const LETTERS = ["A", "B", "C", "D", "E"];
 // The drawing is a fixed 340 x 400 box, so the flask, the callout lines and the
 // labels always line up. Where each callout leaves the flask (x, y):
 const FLASK_POINTS_BY_COUNT = {
@@ -22,11 +22,19 @@ const FLASK_POINTS_BY_COUNT = {
 };
 const FLASK_POINTS = FLASK_POINTS_BY_COUNT[SOCIAL_CHANNELS.length] ?? FLASK_POINTS_BY_COUNT[4];
 const LABEL_X = 186;
+// Every callout runs level from the flask first, then angles to its label, so
+// the website card (top left, above the flask) stays clear of the lines.
+const LEADER_BEND_X = LABEL_X - 28;
+const SITE_CARD_W = 150;
+// The dimension line up the left side runs from y 78 to y 342; "Est. 1985"
+// sits in its middle, where a drawing puts the dimension's value.
+const DIM_MID_Y = 210;
+const DIM_X = 12;
 
 /**
- * Design 3 · Blueprint. A technical drawing of a lab flask draws itself on
- * blueprint paper; callout lines run from it to the four channels, each
- * labelled like a part on a drawing. One screen.
+ * The diary QR page (/follow), Blueprint design. A technical drawing of a lab
+ * flask draws itself on blueprint paper; callout lines run from it to each
+ * social channel, labelled like parts on a drawing. One screen.
  */
 export default function FollowBlueprint() {
   return (
@@ -35,13 +43,12 @@ export default function FollowBlueprint() {
 
       <header className={styles.top}>
         <span className={styles.logo}>
-          <Image alt="Inkarp" fill priority sizes="130px" src={LOGO} />
+          <Image alt="Inkarp" fill priority sizes="140px" src={LOGO} />
         </span>
         <span className={styles.sheet}>Sheet 01 / 01</span>
       </header>
 
       <div className={styles.intro}>
-        <p className={styles.kicker}>Drawing · Inkarp channels</p>
         <h1 className={styles.title}>Engineered to connect.</h1>
       </div>
 
@@ -65,21 +72,43 @@ export default function FollowBlueprint() {
             </g>
             {/* dimension line up the left side */}
             <path className={`${styles.draw} ${styles.dim}`} d="M12 78 V342 M6 78 H18 M6 342 H18" pathLength="1" />
-            <text className={styles.dimText} transform="rotate(-90 26 210)" x="26" y="210">EST. 1985</text>
             {SOCIAL_CHANNELS.map(({ key }, i) => {
               const [x, y] = FLASK_POINTS[i] ?? [140, 200];
               const ty = ((i + 0.5) / SOCIAL_CHANNELS.length) * 400;
               return (
                 <g key={key} style={{ "--i": i }}>
                   <circle className={styles.node} cx={x} cy={y} r="3" />
-                  <path className={styles.leader} d={`M${x} ${y} L${LABEL_X - 10} ${ty} H${LABEL_X}`} pathLength="1" />
+                  <path
+                    className={styles.leader}
+                    d={`M${x} ${y} H${Math.max(x, LEADER_BEND_X)} L${LABEL_X - 10} ${ty} H${LABEL_X}`}
+                    pathLength="1"
+                  />
                 </g>
               );
             })}
           </svg>
 
+          <span className={styles.estChip} style={{ left: `${(DIM_X / 340) * 100}%`, top: `${(DIM_MID_Y / 400) * 100}%` }}>
+            Est. 1985
+          </span>
+
+          <div
+            className={styles.siteCard}
+            style={{ width: `${(SITE_CARD_W / 340) * 100}%`, height: `${100 / SOCIAL_CHANNELS.length}%`, "--i": -1 }}
+          >
+            <Link aria-label={`${HOME.label} (Inkarp home page)`} className={styles.label} href={HOME.href}>
+              <span className={styles.badge} style={{ "--brand": HOME.color }}>
+                <HOME.Icon aria-hidden="true" />
+              </span>
+              <span className={styles.labelText}>
+                <span className={styles.labelName}>{HOME.name}</span>
+                <span className={styles.labelHandle}>{HOME.label}</span>
+              </span>
+            </Link>
+          </div>
+
           <ul className={styles.labels} style={{ left: `${(LABEL_X / 340) * 100}%`, "--count": SOCIAL_CHANNELS.length }}>
-            {SOCIAL_CHANNELS.map(({ key, name, alias, action, href, handle, Icon }, i) => (
+            {SOCIAL_CHANNELS.map(({ key, name, alias, action, href, handle, color, Icon }, i) => (
               <li key={key} style={{ "--i": i }}>
                 <a
                   aria-label={`${action} Inkarp on ${name} (opens in a new tab)`}
@@ -88,11 +117,11 @@ export default function FollowBlueprint() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <span className={styles.letter}>{LETTERS[i]}</span>
+                  <span className={styles.badge} style={{ "--brand": color }}>
+                    <Icon aria-hidden="true" />
+                  </span>
                   <span className={styles.labelText}>
-                    <span className={styles.labelName}>
-                      <Icon aria-hidden="true" /> {alias ?? name}
-                    </span>
+                    <span className={styles.labelName}>{alias ?? name}</span>
                     <span className={styles.labelHandle}>{handle}</span>
                   </span>
                 </a>
@@ -124,7 +153,16 @@ export default function FollowBlueprint() {
           </div>
           <div>
             <dt>HQ</dt>
-            <dd>Hyderabad</dd>
+            <dd>
+              <a
+                aria-label={`${HQ.label} head office on Google (opens in a new tab)`}
+                href={HQ.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {HQ.label}
+              </a>
+            </dd>
           </div>
         </dl>
       </footer>

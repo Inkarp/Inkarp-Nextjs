@@ -1,4 +1,4 @@
-/* Design 3 · Blueprint: one screen of blueprint paper. The drawing frame
+/* /follow, Blueprint design: one screen of blueprint paper. The drawing frame
    appears, the flask is drawn line by line, then each callout line runs out
    to its channel label and the label is written in. */
 
@@ -47,19 +47,23 @@
   animation: fade 0.8s 0.8s ease both;
 }
 
+/* The logo keeps its own colours (logo rules): it sits on a white plate,
+   like a maker's plate fixed to the drawing, instead of being recoloured. */
 .logo {
   position: relative;
-  width: 110px;
+  width: 132px;
   aspect-ratio: 2.1 / 1;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
 }
 
 .logo img {
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  padding: 5px 8px;
 }
 
-.sheet,
-.kicker {
+.sheet {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
   letter-spacing: 0.2em;
@@ -72,12 +76,8 @@
   animation: fade 0.8s 1s ease both;
 }
 
-.kicker {
-  margin: 0;
-}
-
 .title {
-  margin: 6px 0 0;
+  margin: 0;
   font-size: clamp(28px, 8.4vw, 36px);
   line-height: 1.05;
   color: #fff;
@@ -140,16 +140,6 @@
   animation-duration: 0.9s;
 }
 
-.dimText {
-  fill: rgb(234 244 255 / 0.85);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  text-anchor: middle;
-  opacity: 0;
-  animation: fade 0.6s 2.4s ease forwards;
-}
-
 .bubble {
   fill: none;
   stroke: rgb(255 255 255 / 0.8);
@@ -173,6 +163,40 @@
   animation: draw 0.6s calc(0.5s + 2.25s + var(--i) * 0.25s) cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
+/* "Est. 1985", highlighted: a white chip in the middle of the dimension line
+   on the left, where a drawing puts the dimension's value. Reads bottom to top. */
+.estChip {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  rotate: -90deg;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.22), 0 4px 12px rgb(3 22 44 / 0.35);
+  padding: 5px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #be0010;
+  animation: chipIn 0.55s 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* "Visit our website": a card like the channel cards, top left, level with
+   the first channel. Opens the home page. */
+.siteCard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  animation: labelIn 0.5s calc(0.5s + 2.65s + var(--i) * 0.25s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .labels {
   position: absolute;
   top: 0;
@@ -189,6 +213,7 @@
 
 .labels li {
   min-width: 0;
+  container-type: inline-size;
   display: flex;
   align-items: center;
   opacity: 0;
@@ -214,18 +239,28 @@
   outline: none;
 }
 
-.letter {
+/* Each channel's icon, in its own colour on a white disc. It pops in as its
+   label lands, then bobs gently. */
+.badge {
   display: flex;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex: none;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid currentColor;
   border-radius: 999px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 700;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.22), 0 4px 10px rgb(3 22 44 / 0.35);
+  color: var(--brand);
+  font-size: 17px;
+  animation:
+    badgePop 0.55s calc(0.5s + 2.85s + var(--i) * 0.25s) cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    badgeBob 3.2s calc(4.8s + var(--i) * 0.35s) ease-in-out infinite;
+}
+
+.label:hover .badge,
+.label:focus-visible .badge {
+  box-shadow: 0 0 0 1.5px rgb(14 74 126 / 0.35);
 }
 
 .labelText {
@@ -235,18 +270,14 @@
 }
 
 .labelName {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  overflow: hidden;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
+  text-overflow: ellipsis;
   text-transform: uppercase;
-}
-
-.labelName svg {
-  flex: none;
+  white-space: nowrap;
 }
 
 .labelHandle {
@@ -255,6 +286,51 @@
   opacity: 0.75;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Small phones (narrow labels): tighter labels so whole handles fit. */
+@container (max-width: 160px) {
+  .label {
+    gap: 6px;
+    padding: 8px 7px;
+  }
+
+  .badge {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+
+  .labelName {
+    font-size: 12px;
+  }
+
+  .labelHandle {
+    font-size: 10px;
+  }
+}
+
+/* Very small phones: smaller icons make room for the text. */
+@container (max-width: 120px) {
+  .label {
+    gap: 5px;
+    padding: 7px 5px;
+  }
+
+  .badge {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .labelName {
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+
+  .labelHandle {
+    font-size: 9.5px;
+  }
 }
 
 /* Title block, like the corner block of an engineering drawing. */
@@ -347,6 +423,21 @@
 @keyframes labelIn {
   from { opacity: 0; transform: translateX(-10px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes chipIn {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes badgePop {
+  from { opacity: 0; scale: 0.3; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes badgeBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
 }
 
 @keyframes blockIn {

@@ -14,7 +14,9 @@
 //
 // Dates are calendar days in India (IST) and both ends are inclusive, so every
 // visitor sees the same window whatever their own timezone. An entry with a
-// `mark` also puts that ornament beside the header logo while it runs.
+// `mark` also puts that ornament beside the header logo while it runs, and one
+// with `edges` turns the left and right 5% margins of every page into festive
+// stripes (FestiveEdges) while it runs.
 //
 // To see an entry before its dates, open the homepage with a preview link:
 //   /?campaign=diwali-2026            that entry, whatever today's date is
@@ -192,6 +194,24 @@ export const campaigns = [
     exclusive: true,
     start: "2026-11-06",
     end: "2026-11-10",
+    priority: 8,
+  },
+  {
+    // Christmas season, 1–26 Dec 2026 (fixed date; user-chosen window). The
+    // homepage strip shows the Christmas design, and every page gets snowy
+    // stripes with lights in its left and right margins (`edges`).
+    id: "christmas-2026",
+    type: "festival",
+    variant: "christmas",
+    edges: "christmas",
+    icon: "🎄",
+    accent: "red",
+    title: "Merry Christmas",
+    message: "Wishing you and your loved ones a joyful Christmas filled with peace, warmth and happiness, and a bright New Year ahead.",
+    cta: null,
+    exclusive: true,
+    start: "2026-12-01",
+    end: "2026-12-26",
     priority: 8,
   },
   {

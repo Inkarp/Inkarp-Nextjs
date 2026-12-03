@@ -407,7 +407,7 @@ export default function FlaskJourney() {
   }, []);
 
   return (
-    <div aria-hidden="true" className={styles.traveller} ref={travellerRef}>
+    <div aria-hidden="true" className={styles.traveller} data-flask-traveller="" ref={travellerRef}>
       <span className={styles.flight} ref={flightRef} />
       <span className={styles.burst} ref={burstRef} />
       <span className={styles.tilt} ref={tiltRef}>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FiArrowUpRight } from "react-icons/fi";
 import { EMAIL, HOME, HQ, LOGO, SOCIAL_CHANNELS, WEBSITE, WHATSAPP } from "./channels";
 import styles from "./FollowBlueprint.module.css";
 
@@ -95,33 +96,39 @@ export default function FollowBlueprint() {
             className={styles.siteCard}
             style={{ width: `${(SITE_CARD_W / 340) * 100}%`, height: `${100 / SOCIAL_CHANNELS.length}%`, "--i": -1 }}
           >
-            <Link aria-label={`${HOME.label} (Inkarp home page)`} className={styles.label} href={HOME.href}>
-              <span className={styles.badge} style={{ "--brand": HOME.color }}>
+            <Link
+              aria-label={`${HOME.label} (Inkarp home page)`}
+              className={styles.label}
+              href={HOME.href}
+              style={{ "--brand": HOME.color }}
+            >
+              <span className={styles.badge}>
                 <HOME.Icon aria-hidden="true" />
               </span>
-              <span className={styles.labelText}>
-                <span className={styles.labelName}>{HOME.name}</span>
-                <span className={styles.labelHandle}>{HOME.label}</span>
+              <span className={styles.name}>{HOME.name}</span>
+              <span aria-hidden="true" className={styles.go}>
+                <FiArrowUpRight />
               </span>
             </Link>
           </div>
 
           <ul className={styles.labels} style={{ left: `${(LABEL_X / 340) * 100}%`, "--count": SOCIAL_CHANNELS.length }}>
-            {SOCIAL_CHANNELS.map(({ key, name, alias, action, href, handle, color, Icon }, i) => (
+            {SOCIAL_CHANNELS.map(({ key, name, href, color, fill, Icon }, i) => (
               <li key={key} style={{ "--i": i }}>
                 <a
-                  aria-label={`${action} Inkarp on ${name} (opens in a new tab)`}
+                  aria-label={`Inkarp on ${name} (opens in a new tab)`}
                   className={styles.label}
                   href={href}
                   rel="noopener noreferrer"
+                  style={{ "--brand": color, ...(fill ? { "--brand-fill": fill } : {}) }}
                   target="_blank"
                 >
-                  <span className={styles.badge} style={{ "--brand": color }}>
+                  <span className={styles.badge}>
                     <Icon aria-hidden="true" />
                   </span>
-                  <span className={styles.labelText}>
-                    <span className={styles.labelName}>{alias ?? name}</span>
-                    <span className={styles.labelHandle}>{handle}</span>
+                  <span className={styles.name}>{name}</span>
+                  <span aria-hidden="true" className={styles.go}>
+                    <FiArrowUpRight />
                   </span>
                 </a>
               </li>

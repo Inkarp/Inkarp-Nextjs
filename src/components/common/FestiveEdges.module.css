@@ -1,0 +1,138 @@
+/* Two festive stripes filling the left and right 5% of the screen (the page
+   column is 90% wide). Above page content, below the header (z-50), floating
+   buttons (z-40+) and popups; never takes a click. */
+.edges {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* Christmas: a frosted band with heavy snowfall, deliberately unlike the
+   night-blue festival strip on the homepage. Starts just under the header. */
+.stripe {
+  position: absolute;
+  top: var(--header-offset, 0px);
+  bottom: 0;
+  width: 5%;
+  overflow: hidden;
+  container-type: inline-size;
+  transition: top 0.3s ease;
+}
+
+.left { left: 0; background: linear-gradient(90deg, #8fbde9 0%, #b3d3f2 55%, #d4e7f9 100%); }
+.right { right: 0; background: linear-gradient(270deg, #8fbde9 0%, #b3d3f2 55%, #d4e7f9 100%); }
+
+/* Deeper frost towards the bottom. */
+.stripe::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(98, 152, 214, 0.35) 100%);
+  content: "";
+}
+
+/* A thin line of ice on the side facing the page. */
+.stripe::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #ffffff, #9fcdf3 50%, #ffffff);
+  box-shadow: 0 0 8px rgba(120, 180, 240, 0.7);
+  content: "";
+}
+.left::after { right: 0; }
+.right::after { left: 0; }
+
+/* Icicles hanging from the top edge */
+.icicles {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(16px, 3.2vh, 30px);
+  filter: drop-shadow(0 2px 2px rgba(90, 150, 210, 0.35));
+}
+
+/* Falling snow, three depths */
+.flake {
+  position: absolute;
+  top: -24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(40, 95, 160, 0.45);
+  will-change: transform;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.far { opacity: 0.75; }
+.mid { opacity: 1; }
+.near {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 0 2px #3f86c8, 0 0 8px rgba(255, 255, 255, 0.9);
+  animation-name: fall, spin;
+  animation-timing-function: linear, linear;
+}
+
+/* Frost glints */
+.sparkle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: glint 2.6s ease-in-out infinite;
+}
+.sparkle::before {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-size: 10px;
+  font-style: normal;
+  text-shadow: 0 0 6px #7fb9ec;
+  content: "✦";
+}
+
+/* Snow piled at the bottom */
+.drift {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(26px, 10vh, 90px);
+  background:
+    radial-gradient(ellipse 70% 26px at 30% 0, #ffffff 98%, transparent 100%) 0 0 / 100% 30px no-repeat,
+    radial-gradient(ellipse 60% 22px at 85% 6px, #f6fbff 98%, transparent 100%) 0 0 / 100% 30px no-repeat,
+    linear-gradient(180deg, transparent 0 14px, #fdfeff 14px, #dcebfa 100%);
+  filter: drop-shadow(0 -2px 3px rgba(90, 150, 210, 0.3));
+}
+
+/* Narrow stripes (phones, tablets): smaller crystals. */
+@container (max-width: 47px) {
+  .near { scale: 0.62; }
+  .sparkle::before { font-size: 8px; }
+  .stripe::after { width: 1.5px; }
+}
+
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(var(--sway), 28vh, 0); }
+  50% { transform: translate3d(calc(var(--sway) * -0.7), 56vh, 0); }
+  75% { transform: translate3d(calc(var(--sway) * 0.8), 84vh, 0); }
+  100% { transform: translate3d(0, 112vh, 0); }
+}
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes glint {
+  0%, 100% { opacity: 0.15; scale: 0.6; }
+  50% { opacity: 1; scale: 1.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripe { transition: none; }
+  .flake { display: none; }
+  .sparkle { animation: none; opacity: 0.8; }
+}
+
+@media print {
+  .edges { display: none; }
+}

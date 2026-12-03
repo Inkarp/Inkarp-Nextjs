@@ -309,7 +309,7 @@ function SlideAbout({ flask = false }) {
           </div>
 
           <div className="relative w-full border border-line-light bg-parchment-alt p-3 before:absolute before:left-[-1px] before:top-[-1px] before:h-4 before:w-4 before:border-l-[1.5px] before:border-t-[1.5px] before:border-red before:content-[''] after:absolute after:bottom-[-1px] after:right-[-1px] after:h-4 after:w-4 after:border-b-[1.5px] after:border-r-[1.5px] after:border-red after:content-[''] sm:p-4">
-            <div className="relative aspect-video w-full overflow-hidden border border-line-light bg-black">
+            <div className="relative aspect-video w-full overflow-hidden border border-line-light bg-black" data-hero-media="">
               <HeroMediaCarousel />
             </div>
           </div>

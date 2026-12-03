@@ -2,6 +2,7 @@
    appears, the flask is drawn line by line, then each callout line runs out
    to its channel label and the label is written in. */
 
+/* Exactly one screen (see the short-screen rule at the end). */
 .page {
   position: relative;
   display: flex;
@@ -43,7 +44,7 @@
 .top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   animation: fade 0.8s 0.8s ease both;
 }
 
@@ -65,6 +66,7 @@
 
 .intro {
   margin-top: clamp(6px, 1.6svh, 16px);
+  text-align: center;
   animation: fade 0.8s 1s ease both;
 }
 
@@ -212,31 +214,65 @@
   animation: labelIn 0.5s calc(0.5s + 2.65s + var(--i) * 0.25s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* A card: the channel's icon, its name, and an arrow on the right. */
 .label {
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: 12px;
   background: rgb(10 52 96 / 0.55);
-  padding: 9px 10px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  padding: 10px 10px 10px 9px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.label:hover,
+/* On hover (and while tapped) the card fills with the channel's own colour;
+   Instagram uses its gradient. Hover only where there is a mouse, so a tapped
+   card on a phone does not stay coloured. */
+.label:focus-visible,
+.label:active {
+  border-color: #fff;
+  background: var(--brand-fill, var(--brand));
+}
+
+@media (hover: hover) {
+  .label:hover {
+    border-color: #fff;
+    background: var(--brand-fill, var(--brand));
+  }
+
+  .label:hover .badge {
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6);
+  }
+
+  .label:hover .go {
+    border-color: #fff;
+    background: #fff;
+    color: var(--brand);
+  }
+
+  .cells a:hover {
+    text-decoration: underline;
+  }
+
+  .whatsapp:hover {
+    filter: brightness(1.08);
+  }
+}
+
 .label:focus-visible {
-  background: #fff;
-  color: #0e4a7e;
-  outline: none;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 /* Each channel's icon, in its own colour on a white disc. It pops in as its
    label lands, then bobs gently. */
 .badge {
   display: flex;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -244,69 +280,92 @@
   background: #fff;
   box-shadow: 0 0 0 3px rgb(255 255 255 / 0.22), 0 4px 10px rgb(3 22 44 / 0.35);
   color: var(--brand);
-  font-size: 17px;
+  font-size: 16px;
   animation:
     badgePop 0.55s calc(0.5s + 2.85s + var(--i) * 0.25s) cubic-bezier(0.34, 1.56, 0.64, 1) both,
     badgeBob 3.2s calc(4.8s + var(--i) * 0.35s) ease-in-out infinite;
 }
 
-.label:hover .badge,
-.label:focus-visible .badge {
-  box-shadow: 0 0 0 1.5px rgb(14 74 126 / 0.35);
+.label:focus-visible .badge,
+.label:active .badge {
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.6);
 }
 
-.labelText {
-  display: flex;
+.label:focus-visible .go,
+.label:active .go {
+  border-color: #fff;
+  background: #fff;
+  color: var(--brand);
+}
+
+/* The channel's name. Never wider than the card: it would end in "…" first. */
+.name {
   min-width: 0;
-  flex-direction: column;
-}
-
-.labelName {
   overflow: hidden;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
   text-overflow: ellipsis;
+  white-space: nowrap;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
-.labelHandle {
-  overflow: hidden;
-  font-size: 11px;
-  opacity: 0.75;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* The arrow on the right of every card, in a circle. The arrow nudges now and
+   then to invite a tap; on hover the circle fills white, arrow in the brand colour. */
+.go {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: 999px;
+  font-size: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Small phones (narrow labels): tighter labels so whole handles fit. */
+.go svg {
+  flex: none;
+  animation: arrowNudge 2.6s calc(5.2s + var(--i) * 0.3s) ease-in-out infinite;
+}
+
+/* Small phones (narrow cards). */
 @container (max-width: 160px) {
   .label {
-    gap: 6px;
-    padding: 8px 7px;
+    gap: 5px;
+    border-radius: 10px;
+    padding: 9px 7px;
   }
 
   .badge {
-    width: 24px;
-    height: 24px;
+    width: 25px;
+    height: 25px;
     font-size: 13px;
   }
 
-  .labelName {
-    font-size: 12px;
+  .name {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
   }
 
-  .labelHandle {
-    font-size: 10px;
+  .go {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
   }
 }
 
-/* Very small phones: smaller icons make room for the text. */
-@container (max-width: 120px) {
+/* Very small phones (and the sideways layout): "INSTAGRAM" needs these sizes
+   below about 140px. */
+@container (max-width: 138px) {
   .label {
-    gap: 5px;
-    padding: 7px 5px;
+    gap: 3px;
+    border-radius: 9px;
+    padding: 7px 4px;
   }
 
   .badge {
@@ -315,13 +374,16 @@
     font-size: 11px;
   }
 
-  .labelName {
-    font-size: 11px;
-    letter-spacing: 0.03em;
+  .name {
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
   }
 
-  .labelHandle {
-    font-size: 9.5px;
+  .go {
+    width: 15px;
+    height: 15px;
+    border-width: 1px;
+    font-size: 9px;
   }
 }
 
@@ -330,7 +392,9 @@
   display: flex;
   margin-top: clamp(10px, 2.2svh, 20px);
   flex-direction: column;
+  overflow: hidden;
   border: 1.5px solid rgb(255 255 255 / 0.8);
+  border-radius: 14px;
   animation: popFirst 0.65s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
@@ -352,10 +416,14 @@
   font-size: 20px;
 }
 
-.whatsapp:hover,
-.whatsapp:focus-visible {
+.whatsapp:active {
   filter: brightness(1.08);
-  outline: none;
+}
+
+/* Inside the edge: the rounded block clips anything outside it. */
+.whatsapp:focus-visible {
+  outline: 2px solid #053b1c;
+  outline-offset: -5px;
 }
 
 .cells {
@@ -389,8 +457,9 @@
   white-space: nowrap;
 }
 
-.cells a:hover {
-  text-decoration: underline;
+.cells a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 @keyframes frame {
@@ -427,14 +496,14 @@
   to { opacity: 1; scale: 1; }
 }
 
+@keyframes arrowNudge {
+  0%, 70%, 100% { translate: 0 0; }
+  82% { translate: 2px -2px; }
+}
+
 @keyframes badgeBob {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -3px; }
-}
-
-@keyframes blockIn {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
 }
 
 /* The contact block arrives first, like a popup; everything else follows. */
@@ -442,6 +511,20 @@
   0% { opacity: 0; translate: 0 26px; scale: 0.82; }
   60% { opacity: 1; translate: 0 -4px; scale: 1.04; }
   100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* Very short screens (a phone turned sideways, a short window): one screen
+   would squash the drawing, so it keeps a fixed size and the page scrolls. */
+@media (max-height: 540px) {
+  .page {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .drawingWrap {
+    height: 340px;
+    flex: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

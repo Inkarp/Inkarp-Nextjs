@@ -11,6 +11,7 @@ import {
 } from "@/data/campaigns";
 import { webinars } from "@/data/webinars";
 import { pushEvent } from "@/lib/analytics";
+import ChristmasCelebration from "./ChristmasCelebration";
 import DiwaliCelebration from "./DiwaliCelebration";
 import DussehraCelebration from "./DussehraCelebration";
 import GaneshCelebration from "./GaneshCelebration";
@@ -520,6 +521,9 @@ function ImageSlide({ campaign }) {
 }
 
 function CampaignSlide({ campaign, today }) {
+  if (campaign.variant === "christmas") {
+    return <ChristmasCelebration campaign={campaign} />;
+  }
   if (campaign.variant === "diwali") {
     return <DiwaliCelebration campaign={campaign} />;
   }

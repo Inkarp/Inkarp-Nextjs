@@ -1,0 +1,241 @@
+/* Christmas hero scene (preview). JavaScript sets, from the scroll position:
+   --hero-out  0 → 1  the hero shrinking back and fading
+   --night     0 → 1  the snowy night sky taking over
+   --bubble    1 → 0  Dexter's speech bubble
+   --greet     0 → 1  the big greeting
+   --sticky-top        where the stage pins (negative when the hero is taller
+                       than the screen, so it pins once its bottom is in view)
+   and moves/scales Dexter directly. */
+
+.scene {
+  position: relative;
+  --hero-out: 0;
+  --night: 0;
+  --bubble: 1;
+  --greet: 0;
+  --sticky-top: 0px;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* The real homepage hero, shrinking back as the scene plays. */
+.hero {
+  position: relative;
+  transform: scale(calc(1 - 0.22 * var(--hero-out)));
+  transform-origin: 50% 35%;
+  opacity: calc(1 - var(--hero-out));
+  will-change: transform, opacity;
+}
+
+/* The snowy night the scene turns into. */
+.night {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: var(--night);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(255, 209, 102, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 0%, rgba(200, 16, 46, 0.28) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 0%, rgba(31, 122, 70, 0.32) 0%, transparent 45%),
+    linear-gradient(180deg, #081428 0%, #0f2a4f 60%, #173f6b 100%);
+}
+
+/* The part of the stage that is on screen while it is pinned. */
+.view,
+.greetingView {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--sticky-top));
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.view i {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  opacity: 0.9;
+  will-change: transform;
+  animation: snow 9s linear infinite;
+}
+.view i:nth-child(3n) { opacity: 0.55; }
+
+/* Dexter in his Santa hat. Positioned by transform from JavaScript. */
+.santa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 200px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+  animation: santaIn 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;
+}
+
+/* A gentle side-to-side sway, as if waving. */
+.wave {
+  position: relative;
+  transform-origin: 50% 100%;
+  animation: wave 2.4s ease-in-out 1.6s infinite;
+}
+
+.bust {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  filter: drop-shadow(0 10px 18px rgba(8, 20, 40, 0.35));
+}
+
+.hat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Speech bubble to the left of his head, pointing at him. */
+.bubble {
+  position: absolute;
+  top: 6%;
+  right: 68%;
+  width: max-content;
+  max-width: calc(var(--santa-size, 200px) * 0.95);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(8, 20, 40, 0.28), 0 0 0 2px #c8102e;
+  padding: 0.55em 0.8em;
+  font-size: clamp(10px, calc(var(--santa-size, 200px) * 0.06), 15px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1d2433;
+  text-align: center;
+  opacity: var(--bubble);
+  transform-origin: 100% 45%;
+  animation: bubbleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s both;
+}
+.bubble span {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25em;
+  font-weight: 600;
+  color: #c8102e;
+}
+.bubble::after {
+  position: absolute;
+  top: 40%;
+  right: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 2px -2px 0 0 #c8102e;
+  transform: rotate(45deg);
+  content: "";
+}
+
+/* The big greeting once Dexter fills the screen, over a soft shade. */
+.greetingView {
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 7vh;
+}
+.greetingView::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 20, 40, 0.9) 0%, rgba(8, 20, 40, 0.55) 18%, transparent 38%);
+  opacity: var(--greet);
+  content: "";
+}
+.greeting {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  opacity: var(--greet);
+  transform: translateY(calc((1 - var(--greet)) * 40px));
+}
+.greetingMain {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 8vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+  color: #ffe3a3;
+  background: linear-gradient(90deg, #ffd166, #ffffff 50%, #ffd166);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(8, 20, 40, 0.75));
+}
+.greetingFrom {
+  font-size: clamp(15px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(8, 20, 40, 0.9);
+}
+
+.runway {
+  pointer-events: none;
+}
+
+/* The rest of the page slides up over the scene's last screen. */
+.next {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  background: var(--background, #ffffff);
+  box-shadow: 0 -24px 48px rgba(8, 20, 40, 0.18);
+}
+
+@keyframes snow {
+  from { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, 55vh, 0); }
+  to { transform: translate3d(-6px, 110vh, 0); }
+}
+@keyframes santaIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg) translateY(-2%); }
+}
+@keyframes bubbleIn {
+  from { scale: 0; }
+  to { scale: 1; }
+}
+
+/* No scroll show for reduced motion: Dexter just waves from the video. */
+@media (prefers-reduced-motion: reduce) {
+  .stage { position: relative; min-height: 0; }
+  .runway, .night { display: none; }
+  .greetingView { display: none; }
+  .next { margin-top: 0; box-shadow: none; }
+  .santa, .wave, .bubble, .view i { animation: none; }
+}

@@ -12,6 +12,7 @@ import {
   LuScale,
   LuTestTubes,
 } from "react-icons/lu";
+import { DexterSanta } from "./DexterSanta";
 import { INKARP_LOGO_PATHS, INKARP_LOGO_VIEWBOX } from "./inkarpLogoPaths";
 import { LAB_INTRO_STORAGE_KEY } from "./labIntroSession";
 import styles from "./LabIntro.module.css";
@@ -53,6 +54,45 @@ const PARTICLES = [
 ];
 
 const FALLBACK_END_MS = 6000;
+// The Christmas intro holds 1.65s longer so the greeting can be read.
+const CHRISTMAS_FALLBACK_END_MS = 7700;
+
+/** Repeatable scatter (mulberry32): integers only, so server and browser agree. */
+function scatter(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Snow for the Christmas intro: across (%), size (px), delay (s), speed (s).
+const SNOW = (() => {
+  const rand = scatter(2026);
+  return Array.from({ length: 56 }, () => ({
+    left: `${(rand() * 100).toFixed(1)}%`,
+    size: Number((2 + rand() * 5).toFixed(1)),
+    delay: `${(-rand() * 8).toFixed(2)}s`,
+    duration: `${(5 + rand() * 6).toFixed(2)}s`,
+  }));
+})();
+
+/** Christmas intro: Dr. Dexter in his Santa hat rises out of the snow with the season's greetings. */
+function ChristmasGreeting() {
+  return (
+    <div aria-hidden="true" className={styles.greet}>
+      <div className={styles.card}>
+        <p className={styles.from}>Dr. Dexter wishes you a</p>
+        <p className={styles.merry}>Merry Christmas</p>
+        <p className={styles.newYear}>&amp; a Happy New Year 2027</p>
+      </div>
+      <DexterSanta className={styles.dexter} hatClassName={styles.dexterHat} imageClassName={styles.dexterImage} priority />
+    </div>
+  );
+}
 const FLOATS_HIDDEN_CSS = `body[data-lab-intro="playing"] [data-floating-widget]{visibility:hidden!important}`;
 
 function Molecule({ className }) {
@@ -72,27 +112,33 @@ function Molecule({ className }) {
 // Opening animation on the homepage: a flask fills while lab instruments swing
 // into orbit around it, the Inkarp logo writes itself in, and an aperture opens
 // from the flask onto the page. Once per browser session, only when the visit
-// starts on the homepage, never with reduced motion, and skippable at any time.
-// Everything is CSS-timed (LabIntro.module.css), so it ends even without JS.
-export default function LabIntro() {
+// starts on `path` (the homepage), never with reduced motion, and skippable at
+// any time. Everything is CSS-timed (LabIntro.module.css), so it ends even
+// without JS. `theme="christmas"` plays the same animation on a snowy night,
+// with Dr. Dexter in a Santa hat and the season's greetings beside it.
+export default function LabIntro({ path = "/", theme } = {}) {
   const rootRef = useRef(null);
   const [phase, setPhase] = useState("playing");
+  const christmas = theme === "christmas";
 
   const skip = useCallback(() => {
     setPhase((current) => (current === "playing" ? "skipping" : current));
   }, []);
 
   useLayoutEffect(() => {
+    // A themed intro has its own once-per-session flag, so it still plays for
+    // someone who already saw the everyday one in this session.
+    const storageKey = theme ? `${LAB_INTRO_STORAGE_KEY}:${theme}` : LAB_INTRO_STORAGE_KEY;
     let seen = false;
     try {
-      seen = Boolean(window.sessionStorage.getItem(LAB_INTRO_STORAGE_KEY));
+      seen = Boolean(window.sessionStorage.getItem(storageKey));
     } catch {
       seen = false;
     }
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const landing = performance.getEntriesByType?.("navigation")?.[0];
-    // A client-side navigation back to "/" is not "opening the website".
-    const landedOnHome = !landing || new URL(landing.name).pathname === "/";
+    // A client-side navigation back to the page is not "opening the website".
+    const landedOnHome = !landing || new URL(landing.name).pathname === path;
 
     if (seen || reducedMotion || !landedOnHome) {
       if (rootRef.current) rootRef.current.style.display = "none";
@@ -100,9 +146,19 @@ export default function LabIntro() {
     }
 
     try {
-      window.sessionStorage.setItem(LAB_INTRO_STORAGE_KEY, "1");
+      window.sessionStorage.setItem(storageKey, "1");
     } catch {
       // Private mode: the intro simply plays again on the next homepage load.
+    }
+
+    // In the Christmas layout the flask sits off-centre: open the aperture
+    // from wherever it actually is.
+    const root = rootRef.current;
+    const flask = root?.querySelector("[data-intro-flask]");
+    if (theme && root && flask) {
+      const box = flask.getBoundingClientRect();
+      root.style.setProperty("--iris-x", `${Math.round(box.left + box.width / 2)}px`);
+      root.style.setProperty("--iris-y", `${Math.round(box.top + box.height * 0.6)}px`);
     }
 
     // The chat launcher sits at the maximum z-index, above any overlay, so the
@@ -112,13 +168,13 @@ export default function LabIntro() {
       if (event.key === "Escape") skip();
     };
     window.addEventListener("keydown", onKeyDown);
-    const fallback = window.setTimeout(() => setPhase("done"), FALLBACK_END_MS);
+    const fallback = window.setTimeout(() => setPhase("done"), theme === "christmas" ? CHRISTMAS_FALLBACK_END_MS : FALLBACK_END_MS);
     return () => {
       delete document.body.dataset.labIntro;
       window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(fallback);
     };
-  }, [skip]);
+  }, [path, skip, theme]);
 
   useEffect(() => {
     if (phase === "done") delete document.body.dataset.labIntro;
@@ -144,7 +200,7 @@ export default function LabIntro() {
     <>
       {floatsHidden}
       <div
-        className={`${styles.root} ${phase === "skipping" ? styles.skipping : ""}`}
+        className={`${styles.root} ${christmas ? styles.christmas : ""} ${phase === "skipping" ? styles.skipping : ""}`}
         data-lab-intro=""
         onAnimationEnd={handleAnimationEnd}
         onClick={skip}
@@ -169,7 +225,18 @@ export default function LabIntro() {
             }}
           />
         ))}
+        {christmas ? (
+          <div aria-hidden="true" className={styles.snow}>
+            {SNOW.map((flake, index) => (
+              <i
+                key={index}
+                style={{ left: flake.left, width: flake.size, height: flake.size, animationDelay: flake.delay, animationDuration: flake.duration }}
+              />
+            ))}
+          </div>
+        ) : null}
 
+        <div className={christmas ? styles.duo : styles.solo}>
         <div aria-hidden="true" className={styles.content}>
           <div className={styles.stage}>
             <svg className={styles.dial} fill="none" viewBox="0 0 400 400">
@@ -202,7 +269,7 @@ export default function LabIntro() {
               ))}
             </div>
 
-            <svg className={styles.flask} fill="none" viewBox="0 -24 120 164">
+            <svg className={styles.flask} data-intro-flask="" fill="none" viewBox="0 -24 120 164">
               <defs>
                 <clipPath id="lab-intro-flask-inside">
                   <path d="M47 12V50L15 110Q10 124 25 126H95Q110 124 105 110L73 50V12Z" />
@@ -236,9 +303,18 @@ export default function LabIntro() {
               <path className={styles.outline} d="M47 12V50L15 110Q10 124 25 126H95Q110 124 105 110L73 50V12" pathLength="1" />
               <path className={styles.outline} d="M41 12H79" pathLength="1" />
               <path className={styles.glint} d="M43 64 26 96" pathLength="1" />
+              {christmas ? (
+                <g className={styles.flaskHat}>
+                  <path d="M44 9C46-6 58-16 72-15 84-14 94-6 98 6L92 9C88 2 82-2 77 0 78 4 79 7 79 9Z" fill="#c8102e" />
+                  <rect fill="#ffffff" height="8" rx="4" width="44" x="39" y="6" />
+                  <circle cx="96" cy="9" fill="#ffffff" r="5" />
+                </g>
+              ) : null}
             </svg>
           </div>
 
+          {/* Christmas: the logo keeps its own colours on a white plate. */}
+          <div className={christmas ? styles.plate : styles.brand}>
           <svg className={styles.logo} viewBox={INKARP_LOGO_VIEWBOX}>
             {INKARP_LOGO_PATHS.map((path, index) => (
               <path
@@ -252,10 +328,14 @@ export default function LabIntro() {
             ))}
           </svg>
           <p className={styles.tagline}>Your Knowledge... Our Solution...!</p>
+          </div>
           <span className={styles.progress}>
             <span />
           </span>
         </div>
+        {christmas ? <ChristmasGreeting /> : null}
+        </div>
+        {christmas ? <div aria-hidden="true" className={styles.drift} /> : null}
 
         <button className={styles.skip} onClick={skip} type="button">
           Skip intro <LuArrowRight aria-hidden="true" />

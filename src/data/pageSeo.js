@@ -30,8 +30,8 @@ export const pageSeo = {
     keywords:
       "laboratory instruments india, lab equipment catalogue, analytical instruments catalogue, scientific equipment india, inkarp products",
   },
-  "/magazine": {
-    label: "Magazine",
+  "/catalystcue": {
+    label: "CATALYSTCue",
     title: "CATALYSTCue — Inkarp Magazine for Lab Insights & Trends",
     description:
       "CATALYSTCue, the Inkarp magazine: laboratory technology insights, application stories, product launches and trends in scientific instrumentation in India.",

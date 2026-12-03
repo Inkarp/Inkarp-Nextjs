@@ -7,22 +7,22 @@ import { getMagazineIssues } from"@/components/catalystcue/magazineIssues";
 import PageBreadcrumbs, { BreadcrumbJsonLd } from"@/components/common/PageBreadcrumbs";
 import { buildPageMetadata } from"@/data/pageSeo";
 
-export const metadata = buildPageMetadata("/magazine");
+export const metadata = buildPageMetadata("/catalystcue");
 
 export default function CatalystCue() {
   const issues = getMagazineIssues();
 
   return (
     <>
-      <BreadcrumbJsonLd path="/magazine" />
+      <BreadcrumbJsonLd path="/catalystcue" />
       <div className="mx-auto flex w-[90%] shrink-0 flex-col gap-3 pb-3 pt-6 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4">
-        <Link aria-label="CATALYSTCue" className="inline-block sm:justify-self-start" href="/magazine">
+        <Link aria-label="CATALYSTCue" className="inline-block sm:justify-self-start" href="/catalystcue">
           <Image alt="CATALYSTCue" className="h-10 w-auto sm:h-12" height={82} priority src="/CatalystNew.svg" width={324} />
         </Link>
 
         <PageBreadcrumbs
           className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-soft sm:justify-self-center"
-          path="/magazine"
+          path="/catalystcue"
         />
 
         <Link

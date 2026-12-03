@@ -1,4 +1,4 @@
-// CATALYSTCue issue data for /magazine and the redesign previews:
+// CATALYSTCue issue data for /catalystcue and the redesign previews:
 // every issue, newest first, with its cover, theme and the application notes
 // published in it. Built on the server and passed to the previews as props, so
 // the client bundles don't carry the full catalogue data.
@@ -51,7 +51,7 @@ export function getMagazineIssues() {
         date: card.Date,
         theme: themeFromSlug(card.slug),
         slug: card.slug,
-        href: `/magazine/${encodeURIComponent(card.slug)}`,
+        href: `/catalystcue/${encodeURIComponent(card.slug)}`,
         cover: card.image,
         coverAlt: card.altText || `CATALYSTCue Volume ${volume} Issue ${issue} cover, ${card.Date}`,
         notes,

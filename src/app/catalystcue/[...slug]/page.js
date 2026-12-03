@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   if (!card) return { title:"Page not found - Inkarp Instruments" };
 
   return buildDynamicMetadata({
-    path: `/magazine/${slug}`,
+    path: `/catalystcue/${slug}`,
     title: card.metaTitle || card.title,
     description: issueDescription(card),
     keywords: card.keywords ||"CATALYSTCue, Inkarp, Scientific Magazine",

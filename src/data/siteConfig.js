@@ -56,7 +56,7 @@ export const siteConfig = {
       children: [
         {
           label: "CATALYSTCue",
-          href: "/magazine",
+          href: "/catalystcue",
           logo: "/CatalystNew.svg",
         },
         {

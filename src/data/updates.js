@@ -71,7 +71,7 @@ export function getPulseUpdates(limit = 6, now = new Date()) {
       type: "magazine",
       title: card.title,
       date: card.Date,
-      href: `/magazine/${encodeURIComponent(card.slug)}`,
+      href: `/catalystcue/${encodeURIComponent(card.slug)}`,
     }));
 
   return [...blogItems, ...webinarItems, ...magazineItems]

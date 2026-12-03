@@ -21,14 +21,18 @@ export const revalidate = 3600;
 
 export default function Home() {
   const today = todayInIndia();
+  const stripCampaigns = getStripCampaigns(today);
+  // While a campaign asks for it (Christmas), the opening animation plays in
+  // its festive look. Decided here, so it is in the hourly-rebuilt HTML.
+  const introTheme = stripCampaigns.find((campaign) => campaign.intro)?.intro;
 
   return (
     <>
-      <LabIntro />
+      <LabIntro theme={introTheme} />
       <main>
         <BreadcrumbJsonLd path="/" />
         <OrganizationJsonLd />
-        <HomeCampaignSlider initialSlides={getStripCampaigns(today)} initialToday={today} />
+        <HomeCampaignSlider initialSlides={stripCampaigns} initialToday={today} />
         {/* `flask`: each section's landing spot for the sample that travels
             down the page (FlaskJourney). */}
         <HomeAboutHero flask />

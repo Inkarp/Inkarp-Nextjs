@@ -510,7 +510,7 @@ export default function FlipbookPage({ file, title }) {
       <div className="relative z-20 grid min-h-[60px] grid-cols-[auto_1fr] items-center gap-3 border-b border-white/10 bg-navy/70 px-3 py-2 backdrop-blur sm:grid-cols-[auto_1fr_auto] sm:px-6">
         <Link
           className="inline-flex h-10 shrink-0 items-center justify-center border border-line-light bg-parchment/10 px-3 text-sm font-semibold text-parchment transition hover:bg-parchment hover:text-ink-soft sm:px-4"
-          href="/magazine"
+          href="/catalystcue"
         >
           Back
         </Link>

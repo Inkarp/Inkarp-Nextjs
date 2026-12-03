@@ -11,7 +11,7 @@ import MagazineShelf from "@/components/catalystcue/MagazineShelf";
 const AUTO_OPEN_PHYSICAL_COPY = false;
 
 /**
- * The body of /magazine: the archive as a full-width shelf in one <main>,
+ * The body of /catalystcue: the archive as a full-width shelf in one <main>,
  * plus the physical-copy form.
  */
 export default function CatalystPage({ issues }) {

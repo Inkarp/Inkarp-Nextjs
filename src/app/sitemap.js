@@ -66,7 +66,7 @@ export default function sitemap() {
   const magazineEntries = catalystCards
     .filter((card) => card?.slug)
     .map((card) =>
-      entry(`/magazine/${card.slug}`, {
+      entry(`/catalystcue/${card.slug}`, {
         lastModified: parseDate(card.Date),
         changeFrequency: "yearly",
         priority: 0.6,

@@ -126,9 +126,10 @@ export default function LabIntro({ path = "/", theme } = {}) {
   }, []);
 
   useLayoutEffect(() => {
-    // A themed intro has its own once-per-session flag, so it still plays for
-    // someone who already saw the everyday one in this session.
-    const storageKey = theme ? `${LAB_INTRO_STORAGE_KEY}:${theme}` : LAB_INTRO_STORAGE_KEY;
+    // One flag for every look (everyday or festive): the <head> script
+    // (LAB_INTRO_SEEN_SCRIPT) reads this same flag to hide the intro before
+    // first paint on reloads, so a separate themed flag would let it flash.
+    const storageKey = LAB_INTRO_STORAGE_KEY;
     let seen = false;
     try {
       seen = Boolean(window.sessionStorage.getItem(storageKey));

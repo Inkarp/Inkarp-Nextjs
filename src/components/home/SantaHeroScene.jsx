@@ -52,7 +52,8 @@ const SNOW = (() => {
 })();
 
 /**
- * Christmas homepage hero (preview): Dexter in a Santa hat waves from the
+ * Christmas homepage hero (on /christmas-preview only): Dexter in a Santa hat
+ * waves from the
  * corner of the hero video and greets the visitor. On scroll the hero shrinks
  * back and fades into a snowy night while Dexter grows towards the visitor
  * until his face fills the screen, "Merry Christmas from Team Inkarp" appears,

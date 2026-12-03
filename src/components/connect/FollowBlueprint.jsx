@@ -45,7 +45,6 @@ export default function FollowBlueprint() {
         <span className={styles.logo}>
           <Image alt="Inkarp" fill priority sizes="140px" src={LOGO} />
         </span>
-        <span className={styles.sheet}>Sheet 01 / 01</span>
       </header>
 
       <div className={styles.intro}>

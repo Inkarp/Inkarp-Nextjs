@@ -42,7 +42,7 @@
           "technicalSpecs": [
             { "label": "Product Name", "value": "BWB Technologies BWB XP Flame Photometer" },
             { "label": "Category", "value": "Flame Photometers" },
-            { "label": "Elements Measured", "value": "Sodium (Na), Potassium (K), Lithium (Li), Calcium (Ca), Caesium (Cs)" },
+            { "label": "Elements Measured", "value": "Sodium (Na), Potassium (K), Lithium (Li), Calcium (Ca), Barium (Ba)" },
             { "label": "Detection Mode", "value": "Simultaneous detection and display, all 5 channels" },
             { "label": "Sample Preparation", "value": "Single dilution for all five elements" },
             { "label": "Fuel Gas", "value": "Propane, LPG, or butane" },
@@ -93,13 +93,13 @@
               {
                 "key": "elementsRequired",
                 "label": "Elements required",
-                "hint": "Any combination of Na, K, Li, Ca, Cs",
+                "hint": "Any combination of Na, K, Li, Ca, Ba",
                 "options": [
                   { "val": "sodium", "label": "Sodium (Na)" },
                   { "val": "potassium", "label": "Potassium (K)" },
                   { "val": "lithium", "label": "Lithium (Li)" },
                   { "val": "calcium", "label": "Calcium (Ca)" },
-                  { "val": "caesium", "label": "Caesium (Cs)" },
+                  { "val": "barium", "label": "Barium (Ba)" },
                   { "val": "combination", "label": "Combination of these" }
                 ]
               },
@@ -144,7 +144,7 @@
               {
                 "condition": { "elementsRequired": "combination" },
                 "title": "The Full 5-Channel Panel Covers This",
-                "body": "All five elements — sodium, potassium, lithium, calcium, and caesium — are detected and displayed simultaneously from a single dilution.",
+                "body": "All five elements — sodium, potassium, lithium, calcium, and barium — are detected and displayed simultaneously from a single dilution.",
                 "tags": [
                   "5-Channel Simultaneous Panel"
                 ]
@@ -435,7 +435,7 @@
           "faqs": [
             {
               "question": "What is the BWB XP used for?",
-              "answer": "It's a 5-channel flame photometer used for simultaneous measurement of sodium, potassium, lithium, calcium, and caesium, applied across clinical, pharmaceutical, environmental, and industrial elemental analysis."
+              "answer": "It's a 5-channel flame photometer used for simultaneous measurement of sodium, potassium, lithium, calcium, and barium, applied across clinical, pharmaceutical, environmental, and industrial elemental analysis."
             },
             {
               "question": "How is BWB XP different from other flame photometers?",
@@ -519,9 +519,9 @@
 
           "longForm": {
             "heroHook": "Five elements, one flame, one result. No filter changes between them.",
-            "heroLead": "Every flame photometer built between 1951 and the BWB XP shared the same limitation: measure sodium, then stop, swap the filter, recalibrate, measure potassium. Multiply that across five elements and a single sample burns through the better part of an analyst's morning. BWB XP was designed from the ground up to remove that step entirely. It's the first and only 5-channel flame photometer with simultaneous detection and display of sodium, potassium, lithium, calcium, and caesium — all five, from a single dilution, in one flame, with one calibration. Everything needed to run it ships in the box: solutions, labware, a built-in air compressor. Connect a gas line — propane, LPG, or butane — and the instrument is ready. BWB has been building this platform since 2006, and it remains their flagship for a reason: unsurpassed accuracy and reliability with analysis time cut to a fraction of a sequential instrument's.",
+            "heroLead": "Every flame photometer built between 1951 and the BWB XP shared the same limitation: measure sodium, then stop, swap the filter, recalibrate, measure potassium. Multiply that across five elements and a single sample burns through the better part of an analyst's morning. BWB XP was designed from the ground up to remove that step entirely. It's the first and only 5-channel flame photometer with simultaneous detection and display of sodium, potassium, lithium, calcium, and barium — all five, from a single dilution, in one flame, with one calibration. Everything needed to run it ships in the box: solutions, labware, a built-in air compressor. Connect a gas line — propane, LPG, or butane — and the instrument is ready. BWB has been building this platform since 2006, and it remains their flagship for a reason: unsurpassed accuracy and reliability with analysis time cut to a fraction of a sequential instrument's.",
             "stats": [
-              { "value": "5 channels", "label": "Na, K, Li, Ca, Cs — simultaneous" },
+              { "value": "5 channels", "label": "Na, K, Li, Ca, Ba — simultaneous" },
               { "value": "1 dilution", "label": "Single sample prep for all five elements" },
               { "value": "No filter changes", "label": "Recalibration between elements eliminated" },
               { "value": "Built-in", "label": "Air compressor, no separate gas supply for air" },
@@ -541,7 +541,7 @@
                 "body": [
                   {
                     "title": "Simultaneous 5-channel detection",
-                    "text": "Na, K, Li, Ca, and Cs detected and displayed together from one sample, one flame, one calibration."
+                    "text": "Na, K, Li, Ca, and Ba detected and displayed together from one sample, one flame, one calibration."
                   },
                   {
                     "title": "The first and only instrument of its kind",
@@ -604,7 +604,7 @@
                 "title": "Configuration note",
                 "cards": [
                   { "title": "Solution", "description": "BWB Technologies BWB XP Flame Photometer" },
-                  { "title": "Elements", "description": "Sodium, potassium, lithium, calcium, caesium — simultaneous" },
+                  { "title": "Elements", "description": "Sodium, potassium, lithium, calcium, barium — simultaneous" },
                   { "title": "Fuel gas", "description": "Propane, LPG, or butane" },
                   { "title": "Air supply", "description": "Built-in compressor, no external air line needed" },
                   { "title": "Connectivity", "description": "USB data output to PC" },
@@ -652,7 +652,7 @@
                   { "title": "Accurate calcium in sodium-heavy samples", "description": "Automatic correction for sodium interference" }
                 ],
                 "paragraphs": [
-                  "Every flame photometer design from 1951 onward has shared the same workflow: measure one element, change the filter, recalibrate, measure the next. Across five elements, that's five setups per sample. BWB XP was built from the ground up specifically to remove that repetition, detecting and displaying all five elements — sodium, potassium, lithium, calcium, and caesium — from one dilution and one flame simultaneously.",
+                  "Every flame photometer design from 1951 onward has shared the same workflow: measure one element, change the filter, recalibrate, measure the next. Across five elements, that's five setups per sample. BWB XP was built from the ground up specifically to remove that repetition, detecting and displaying all five elements — sodium, potassium, lithium, calcium, and barium — from one dilution and one flame simultaneously.",
                   "The practical effect compounds across a batch. A lab running fifty samples for a five-element panel isn't running two hundred and fifty sequential measurements; it's running fifty. Operator-independent result determination means the output doesn't drift with who's running the instrument that day, and the step-by-step interface keeps a less experienced analyst on the correct procedure without hand-holding."
                 ],
                 "body": [],
@@ -732,7 +732,7 @@
             },
             "heroParagraphs": [
               "Every flame photometer built between 1951 and the BWB XP shared the same limitation: measure sodium, then stop, swap the filter, recalibrate, measure potassium. Multiply that across five elements and a single sample burns through the better part of an analyst's morning.",
-              "BWB XP was designed from the ground up to remove that step entirely. It's the first and only 5-channel flame photometer with simultaneous detection and display of sodium, potassium, lithium, calcium, and caesium — all five, from a single dilution, in one flame, with one calibration.",
+              "BWB XP was designed from the ground up to remove that step entirely. It's the first and only 5-channel flame photometer with simultaneous detection and display of sodium, potassium, lithium, calcium, and barium — all five, from a single dilution, in one flame, with one calibration.",
               "Everything needed to run it ships in the box: solutions, labware, a built-in air compressor. Connect a gas line — propane, LPG, or butane — and the instrument is ready. BWB has been building this platform since 2006, and it remains their flagship for a reason: unsurpassed accuracy and reliability with analysis time cut to a fraction of a sequential instrument's."
             ],
             "statsIntro": "BWB XP at a glance: elements measured, workflow, and what ships in the box."

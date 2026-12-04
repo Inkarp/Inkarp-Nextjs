@@ -451,7 +451,8 @@ export default function ProductInfoTabs({ product }) {
               <p className="mt-6 text-sm leading-6 text-ink-soft">{overviewSec.cardsIntro}</p>
             ) : null}
             {overviewSec?.cards?.length > 0 && (
-              <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              // Three cards sit in one row of three, so no empty fourth slot.
+              <div className={`mt-5 grid gap-2.5 ${Math.min(overviewSec.cards.length, overviewSec.cardLimit ?? 4) === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
                 {overviewSec.cards.slice(0, overviewSec.cardLimit ?? 4).map((c) => (
                   <IconCard
                     key={c.title}

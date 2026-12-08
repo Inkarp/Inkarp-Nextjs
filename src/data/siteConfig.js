@@ -71,7 +71,7 @@ export const siteConfig = {
       children: [
         {
           label: "Blogs",
-          href: "/blog",
+          href: "/blogs",
         },
         {
           label: "Events",

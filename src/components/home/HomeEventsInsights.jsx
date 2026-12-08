@@ -122,7 +122,7 @@ function EventCard({ event, highlight }) {
 function BlogCard({ post }) {
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={`/blogs/${post.slug}`}
       className="group flex gap-4 rounded-xl border border-line-light bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-lg"
     >
       <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-parchment-alt">
@@ -178,7 +178,7 @@ export default function HomeEventsInsights({ flask = false }) {
           <div>
             <div className="mb-6 flex items-center justify-between gap-3">
               <h3 className="text-lg font-semibold text-ink">From the blogs</h3>
-              <Link href="/blog" className="text-sm font-semibold text-red">
+              <Link href="/blogs" className="text-sm font-semibold text-red">
                 View all posts →
               </Link>
             </div>

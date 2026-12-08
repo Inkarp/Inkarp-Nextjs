@@ -46,8 +46,8 @@ export const pageSeo = {
     keywords:
       "application notes, lab instrument guides, technical resources, analytical applications, inkarp resources",
   },
-  "/blog": {
-    label: "Blog",
+  "/blogs": {
+    label: "Blogs",
     title: "Lab Equipment Blog — Guides & Buying Advice | Inkarp",
     description:
       "Expert blogs on choosing, using and maintaining laboratory instruments. Buying guides, comparisons and how-tos from Inkarp's product specialists.",

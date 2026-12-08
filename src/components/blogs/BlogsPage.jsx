@@ -78,7 +78,7 @@ function BlogCard({ post, index }) {
         <div className="border-t border-slate-100 pt-4">
           <Link
             className="group inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-            href={`/blog/${post.slug}`}
+            href={`/blogs/${post.slug}`}
           >
             Read article <FiArrowRight className="size-4 transition group-hover:translate-x-1" />
           </Link>

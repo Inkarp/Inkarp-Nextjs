@@ -42,7 +42,7 @@ export function getPulseUpdates(limit = 6, now = new Date()) {
     type: "blog",
     title: post.title,
     date: post.date,
-    href: `/blog/${post.slug}`,
+    href: `/blogs/${post.slug}`,
   }));
 
   const webinarItems = [...webinars]

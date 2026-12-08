@@ -13,7 +13,7 @@ import { finderObjectives } from "@/data/solutionFinder";
  */
 export function finderPlacement(pathname = "/") {
   if (pathname === "/" || pathname === "/products" || pathname === "/application-resources") return "stripe";
-  if (/^\/(workflows|blog)(\/|$)/.test(pathname)) return "stripe";
+  if (/^\/(workflows|blogs)(\/|$)/.test(pathname)) return "stripe";
   if (/^\/(quote|contactUs|service|thank-you|careers|privacy-policy|terms-and-conditions)(\/|$)/.test(pathname)) return "none";
   if (/^\/products\/./.test(pathname)) return "none";
   if (/^\/solution-finder(\/analyze)?$/.test(pathname)) return "none";
@@ -63,6 +63,6 @@ export function inferFinderObjective(...texts) {
 
 /** Pre-fill from the URL: workflow stages and blog posts name their topic in the slug. */
 export function finderPrefillForPath(pathname = "/") {
-  const match = pathname.match(/^\/(?:workflows\/[^/]+|blog)\/([^/]+)/);
+  const match = pathname.match(/^\/(?:workflows\/[^/]+|blogs)\/([^/]+)/);
   return match ? inferFinderObjective(match[1]) : null;
 }

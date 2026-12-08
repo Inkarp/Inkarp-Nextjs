@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   }
 
   return buildDynamicMetadata({
-    path: `/blog/${post.slug}`,
+    path: `/blogs/${post.slug}`,
     title: `${post.title} - Inkarp Instruments`,
     description: post.excerpt,
     keywords: post.tags?.join(", "),
@@ -37,7 +37,7 @@ function blogPostingJsonLd(post) {
     datePublished: post.date,
     author: { "@type":"Organization", name: post.author || SITE_PUBLISHER },
     publisher: { "@type":"Organization", name: SITE_PUBLISHER, url: SITE_URL },
-    mainEntityOfPage: getCanonicalUrl(`/blog/${post.slug}`),
+    mainEntityOfPage: getCanonicalUrl(`/blogs/${post.slug}`),
   };
 }
 
@@ -53,8 +53,8 @@ export default async function BlogDetails({ params }) {
     <>
       <BreadcrumbJsonLd
         trail={[
-          { label:"Blog", href:"/blog" },
-          { label: post.title, href: `/blog/${post.slug}` },
+          { label:"Blogs", href:"/blogs" },
+          { label: post.title, href: `/blogs/${post.slug}` },
         ]}
       />
       <script

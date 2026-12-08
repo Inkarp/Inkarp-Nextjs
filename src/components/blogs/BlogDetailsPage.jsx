@@ -239,7 +239,7 @@ function RelatedCard({ post }) {
         <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-slate-900">{post.title}</h3>
         <Link
           className="group mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-          href={`/blog/${post.slug}`}
+          href={`/blogs/${post.slug}`}
         >
           Read article <FiArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
         </Link>
@@ -312,8 +312,8 @@ export default function BlogDetailsPage({ post }) {
               Home
             </Link>
             <span aria-hidden>/</span>
-            <Link className="transition hover:text-slate-950" href="/blog">
-              Blog
+            <Link className="transition hover:text-slate-950" href="/blogs">
+              Blogs
             </Link>
           </nav>
           <h1 className="mt-5 text-balance text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-[44px] lg:leading-[1.12]">

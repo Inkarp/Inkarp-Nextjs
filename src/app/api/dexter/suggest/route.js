@@ -17,7 +17,7 @@ async function getCandidates() {
   if (candidates) return candidates;
   const titles = new Map();
   getAllProducts().forEach((product) => titles.set(`/products/${product.slug}`, product.name));
-  posts.forEach((post) => titles.set(`/blog/${post.slug}`, post.title));
+  posts.forEach((post) => titles.set(`/blogs/${post.slug}`, post.title));
 
   const entries = await sitemap();
   candidates = entries

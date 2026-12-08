@@ -56,7 +56,7 @@ export default function sitemap() {
   const blogEntries = posts
     .filter((post) => post?.slug)
     .map((post) =>
-      entry(`/blog/${post.slug}`, {
+      entry(`/blogs/${post.slug}`, {
         lastModified: parseDate(post.date),
         changeFrequency: "monthly",
         priority: 0.6,

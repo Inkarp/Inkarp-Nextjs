@@ -5,7 +5,7 @@ const importDesk = directoryEntry("import");
 const accounts = directoryEntry("accounts");
 const hr = directoryEntry("hr");
 
-// FAQ on /contact, also emitted as FAQPage structured data. Answers are
+// FAQ on /contactUs, also emitted as FAQPage structured data. Answers are
 // plain text (that's what the schema needs); `link` renders after the answer.
 export const CONTACT_FAQS = [
   {

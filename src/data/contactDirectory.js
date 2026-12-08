@@ -6,7 +6,7 @@ export const SERVICE_DESK = {
   phone: "7330731315",
 };
 
-// Department contacts for /contact. The "Who should I contact?" cards, the
+// Department contacts for /contactUs. The "Who should I contact?" cards, the
 // contact form's direct-line hints, the FAQ and the page's structured data
 // all read from here, so a changed number only needs changing once.
 // Phones are stored without +91. `primary` cards render wider.

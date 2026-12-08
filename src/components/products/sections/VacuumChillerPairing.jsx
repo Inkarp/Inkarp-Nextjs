@@ -109,7 +109,7 @@ export default function VacuumChillerPairing({ data }) {
                   )}
                 </div>
 
-                <a href="/contact" className="mt-5 inline-flex items-center bg-rose-50 px-5 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100 transition">
+                <a href="/contactUs" className="mt-5 inline-flex items-center bg-rose-50 px-5 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100 transition">
                   Request this pairing quote →
                 </a>
               </div>

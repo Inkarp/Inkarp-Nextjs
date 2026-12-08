@@ -1,4 +1,4 @@
-// Head office working hours, shown on /contact and used for its "Open now"
+// Head office working hours, shown on /contactUs and used for its "Open now"
 // badge. All times are IST, whatever the visitor's own timezone.
 export const OFFICE_HOURS_LINES = [
   "Mon-Fri · 09:30am - 05:30pm",

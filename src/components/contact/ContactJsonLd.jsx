@@ -57,8 +57,8 @@ function buildContactJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    url: `${SITE_URL}/contact`,
-    name: pageSeo["/contact"].title,
+    url: `${SITE_URL}/contactUs`,
+    name: pageSeo["/contactUs"].title,
     mainEntity: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,

@@ -2,7 +2,7 @@ import { SITE_NAME, SITE_URL } from "@/data/pageSeo";
 import { siteConfig } from "@/data/siteConfig";
 
 // Company and site details for search engines (knowledge panel, sitelinks
-// search box). Shares its @id with the fuller Organization on /contact, so
+// search box). Shares its @id with the fuller Organization on /contactUs, so
 // Google treats both as the same company.
 export default function OrganizationJsonLd() {
   const { contact, company, socials } = siteConfig;

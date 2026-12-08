@@ -14,7 +14,7 @@ function getPopupConfig(pathname) {
     return {
       id: "products-quote",
       threshold: 14,
-      href: "/contact?interest=quote",
+      href: "/contactUs?interest=quote",
     };
   }
 
@@ -22,7 +22,7 @@ function getPopupConfig(pathname) {
     return {
       id: "product-detail-interest",
       threshold: 15,
-      href: `/contact?interest=quote&product=${encodeURIComponent(pathname.split("/").pop() ?? "")}`,
+      href: `/contactUs?interest=quote&product=${encodeURIComponent(pathname.split("/").pop() ?? "")}`,
     };
   }
 

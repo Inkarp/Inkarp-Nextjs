@@ -8,14 +8,14 @@ import SupportSection from"@/components/contact/SupportSection";
 import PageBreadcrumbs, { BreadcrumbJsonLd } from"@/components/common/PageBreadcrumbs";
 import { buildPageMetadata } from"@/data/pageSeo";
 
-export const metadata = buildPageMetadata("/contact");
+export const metadata = buildPageMetadata("/contactUs");
 
 export default function ContactUs() {
   return (
     <main className="overflow-hidden bg-white">
-      <BreadcrumbJsonLd path="/contact" />
+      <BreadcrumbJsonLd path="/contactUs" />
       <ContactJsonLd />
-      <PageBreadcrumbs path="/contact" />
+      <PageBreadcrumbs path="/contactUs" />
       {/* Ways to reach us and the form come first; it carries the page's h1. */}
       <ContactHero />
       <SupportSection />

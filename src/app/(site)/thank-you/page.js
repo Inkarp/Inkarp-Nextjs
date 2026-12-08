@@ -20,7 +20,7 @@ const thankYouContent = {
     title: "Thank you for contacting us",
     message:
       "We have received your enquiry. Our team will review it and get back to you shortly.",
-    href: "/contact",
+    href: "/contactUs",
     cta: "Back to Contact",
   },
   default: {

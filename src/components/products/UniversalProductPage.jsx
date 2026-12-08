@@ -215,7 +215,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href={lf.cta.href ?? '/contact'}
+              href={lf.cta.href ?? '/contactUs'}
               className="inline-flex w-full items-center justify-center border border-rose-200 bg-rose-50 px-5 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 sm:w-auto sm:px-6"
             >
               {lf.cta.label}
@@ -226,7 +226,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
             {lf.cta.secondaryLabel && (
               <a
                 className="inline-flex w-full items-center justify-center border border-line-light bg-white px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-rose-300 hover:text-rose-700 sm:w-auto sm:px-6"
-                href={lf.cta.secondaryHref ?? '/contact'}
+                href={lf.cta.secondaryHref ?? '/contactUs'}
               >
                 {lf.cta.secondaryLabel}
               </a>
@@ -234,7 +234,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
             {lf.cta.tertiaryLabel && (
               <a
                 className="inline-flex w-full items-center justify-center border border-line-light bg-white px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-rose-300 hover:text-rose-700 sm:w-auto sm:px-6"
-                href={lf.cta.tertiaryHref ?? '/contact'}
+                href={lf.cta.tertiaryHref ?? '/contactUs'}
               >
                 {lf.cta.tertiaryLabel}
               </a>

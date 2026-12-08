@@ -22,7 +22,7 @@ export default function AskDexterButton({ question, place, children = "Ask Dexte
       onClick={() => {
         const detail = { question, place, handled: false };
         window.dispatchEvent(new CustomEvent("dexter:ask", { detail }));
-        if (!detail.handled) window.location.assign("/contact");
+        if (!detail.handled) window.location.assign("/contactUs");
       }}
       type="button"
     >

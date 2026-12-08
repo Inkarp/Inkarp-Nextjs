@@ -73,7 +73,7 @@ export default function WorkflowStageDetail({ challenges = [], industry }) {
 
       <p className="mt-6 text-sm text-ink-soft">
         Not sure which instrument fits?{' '}
-        <Link className="font-semibold text-red hover:underline" href="/contact">
+        <Link className="font-semibold text-red hover:underline" href="/contactUs">
           Talk to an {industry.toLowerCase()} specialist
         </Link>
         .

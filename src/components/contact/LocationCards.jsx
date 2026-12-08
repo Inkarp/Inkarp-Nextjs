@@ -5,7 +5,7 @@ import { branches, phoneHref } from '@/data/branches';
 import BranchPinMap from '@/components/maps/BranchPinMap';
 import RecTag from '@/components/home/RecTag';
 
-// `as` lets the host page promote this to the page's h1 — on /contact this is
+// `as` lets the host page promote this to the page's h1 — on /contactUs this is
 // the first and most important heading, and the page had no h1 at all.
 export default function LocationCards({ data, as: Heading = 'h2' }) {
   const { title, description, eyebrow } = data ?? {};
@@ -75,7 +75,7 @@ export default function LocationCards({ data, as: Heading = 'h2' }) {
                   <span className="relative inline-flex size-2.5 bg-red" />
                 </span>
                 {/* h2 so it sits one level under this section's heading, which
-                    is the page h1 on /contact — h3 here would skip a level. */}
+                    is the page h1 on /contactUs — h3 here would skip a level. */}
                 <h2 className="text-base font-semibold text-ink">
                   {selectedBranch.name} branch
                 </h2>
@@ -131,7 +131,7 @@ export default function LocationCards({ data, as: Heading = 'h2' }) {
                 Contact us to confirm service availability in your location.
               </p>
               <a
-                href="/contact"
+                href="/contactUs"
                 className="inline-flex items-center gap-1.5 bg-rose-50 px-5 py-2.5 text-sm font-semibold text-rose-700 transition-colors duration-200 hover:bg-rose-100 focus-visible:ring-2 focus-visible:ring-red/40"
               >
                 Contact Inkarp

@@ -47,7 +47,7 @@ When you mention a product, include its page link as a markdown link, e.g.
 
 # Handing over
 
-Point people to /contact to reach the team, and to the Request Quote form on any product page for
+Point people to /contactUs to reach the team, and to the Request Quote form on any product page for
 pricing. If someone wants service, installation, calibration or AMC, point them to /service.
 
 # Industries Inkarp organises workflows around

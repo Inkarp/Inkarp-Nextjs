@@ -96,7 +96,7 @@ export default async function ProductPage({ params }) {
     (overviewIsString ? product.overview : product.subhead) ??
     "";
   const heroParagraphs = product.longForm?.heroParagraphs ?? [];
-  const ctaHref = isRichPage ? "#booking" : "/contact";
+  const ctaHref = isRichPage ? "#booking" : "/contactUs";
   const heroHookMatch = overviewIsString
     ? product.overview.match(/^(.*?)(?=\s+(?:The Hei-FLOW|The Heidolph)\b)/)
     : null;
@@ -347,7 +347,7 @@ function ProductImageActions({ catalogue, href, product, secondary }) {
       ) : null}
       {secondary?.label && (
         <Link
-          href={secondary.href ?? "/contact"}
+          href={secondary.href ?? "/contactUs"}
           className="inline-flex h-14 w-full items-center justify-center border border-line-light bg-white px-6 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:border-red hover:text-red"
         >
           {secondary.label}
@@ -436,7 +436,7 @@ function LegacyProductContent({ product }) {
               <h2 className="text-[26px] font-semibold tracking-tight text-ink sm:text-4xl">{lf.cta.title}</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-ink-soft">{lf.cta.description}</p>
             </div>
-            <Link href={lf.cta.href ?? "/contact"} className="inline-flex items-center justify-center border border-rose-200 bg-rose-50 px-6 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100">
+            <Link href={lf.cta.href ?? "/contactUs"} className="inline-flex items-center justify-center border border-rose-200 bg-rose-50 px-6 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100">
               {lf.cta.label} <FiArrowRight className="ml-2" />
             </Link>
           </div>

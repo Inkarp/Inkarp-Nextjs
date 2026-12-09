@@ -281,7 +281,11 @@
   to { transform: scaleX(0); }
 }
 
-/* A short curtain (small laptop screens): the logo gives way. */
+/*
+ * A short curtain (small laptop screens): the logo gives way. Container
+ * queries measure the content box, inside the padding: 560px here is a
+ * curtain of about 650px.
+ */
 @container (max-height: 560px) {
   .logo {
     display: none;
@@ -330,7 +334,8 @@
   }
 }
 
-@container (max-width: 640px) and (max-height: 640px) {
+/* A curtain of about 600px or less on a phone (content box 520px). */
+@container (max-width: 640px) and (max-height: 520px) {
   .copy {
     display: none;
   }

@@ -26,6 +26,8 @@
 .frame {
   /* From the strip's top edge to the bottom of the screen. */
   --curtain-full: calc(100svh - var(--curtain-st, 200px));
+  /* The wavy bottom edge: small waves this wide, 8px deep in a 12px band. */
+  --wave-w: clamp(36px, 3.2vw, 56px);
   position: absolute;
   top: 0;
   left: 50%;
@@ -65,22 +67,40 @@
   100% { --curtain: 0; opacity: 0; visibility: hidden; }
 }
 
-/* Candy-cane hem along the curtain's bottom edge: it lands on the strip's own
-   bottom border. */
+/*
+ * The scene on the curtain (the opening animation or "what we do", the
+ * frame's only <div>) ends in small waves: everything down to the last 12px,
+ * then a row of gentle waves whose crests are 8px higher. One wave's lowest
+ * point is in the centre, under the tab.
+ */
+.frame > div {
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 4C7 4 13 12 20 12S33 4 40 4V0H0Z'/%3E%3C/svg%3E") center bottom / var(--wave-w) 12px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 4C7 4 13 12 20 12S33 4 40 4V0H0Z'/%3E%3C/svg%3E") center bottom / var(--wave-w) 12px repeat-x;
+}
+
+/* Candy-cane hem along the waves (the same curve, 1px lower in this taller
+   box, drawn 4px thick). Rolled up, it lands on the strip's border. */
 .hem {
   position: absolute;
-  inset: auto 0 0;
+  inset: auto 0 -3px;
   z-index: 2;
-  height: 4px;
+  height: 16px;
   background: repeating-linear-gradient(-45deg, #c8102e 0 7px, #ffffff 7px 14px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16' preserveAspectRatio='none'%3E%3Cpath d='M0 5C7 5 13 13 20 13S33 5 40 5' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom / var(--wave-w) 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16' preserveAspectRatio='none'%3E%3Cpath d='M0 5C7 5 13 13 20 13S33 5 40 5' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom / var(--wave-w) 100% repeat-x;
   pointer-events: none;
 }
 
 /* The pull tab, drawn on the curtain's hem (decoration: the real button sits
-   under the strip, HomeCurtainPull). */
+   under the strip, HomeCurtainPull). It hangs from the lowest point of the
+   middle wave, tucked up over the hem. */
 .frameTab {
   position: absolute;
-  top: 100%;
+  top: calc(100% - 8px);
   left: 50%;
   z-index: 2;
   translate: -50% 0;

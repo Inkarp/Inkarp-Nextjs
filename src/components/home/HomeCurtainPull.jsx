@@ -84,7 +84,8 @@ export default function HomeCurtainPull({ theme }) {
     window.cancelAnimationFrame(frameIdRef.current);
     const start = performance.now();
     const tick = (now) => {
-      const t = Math.min(1, (now - start) / ms);
+      // A frame's timestamp can be a little before `start`.
+      const t = Math.min(1, Math.max(0, (now - start) / ms));
       step(t);
       if (t < 1) frameIdRef.current = window.requestAnimationFrame(tick);
       else done?.();

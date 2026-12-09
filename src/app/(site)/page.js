@@ -9,7 +9,6 @@ import HomeEventsInsights from "@/components/home/HomeEventsInsights";
 import HomeWorkflowWheel from "@/components/home/HomeWorkflowWheel";
 import OrganizationJsonLd from "@/components/home/OrganizationJsonLd";
 import Principles from "@/components/home/Principles";
-import PrincipalsTable from "@/components/home/PrincipalsTable";
 import { BreadcrumbJsonLd } from "@/components/common/PageBreadcrumbs";
 import { getStripCampaigns, todayInIndia } from "@/data/campaigns";
 import { buildPageMetadata } from "@/data/pageSeo";
@@ -57,8 +56,8 @@ export default function Home() {
           <Principles flask />
         </div>
         <div className="relative">
-          <p className={OPTION_TAG}>Option 2 · Logo grid</p>
-          <PrincipalsTable />
+          <p className={OPTION_TAG}>Option 2 · Without globe</p>
+          <Principles globe={false} id="principals-by-region" />
         </div>
         <HomeEventsInsights flask />
         <HomeClientReviews flask />

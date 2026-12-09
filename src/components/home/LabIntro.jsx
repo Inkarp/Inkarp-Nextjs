@@ -15,7 +15,6 @@ import {
 } from "react-icons/lu";
 import curtain from "./Curtain.module.css";
 import CurtainTab from "./CurtainTab";
-import { setStageTop } from "./curtainStage";
 import { DexterSanta } from "./DexterSanta";
 import { INKARP_LOGO_PATHS, INKARP_LOGO_VIEWBOX } from "./inkarpLogoPaths";
 import { LAB_INTRO_STORAGE_KEY } from "./labIntroSession";
@@ -177,6 +176,13 @@ export default function LabIntro({ path = "/", theme, exit = "iris", replay = fa
       // Private mode: the intro simply plays again on the next homepage load.
     }
 
+    // The curtain rises on a CSS timer, so on a slow connection it may
+    // already be up (and hidden) by the time this runs: then it is over.
+    if (curtainExit && frameRef.current && window.getComputedStyle(frameRef.current).visibility === "hidden") {
+      frameRef.current.style.display = "none";
+      return undefined;
+    }
+
     // In the Christmas layout the flask sits off-centre: open the aperture
     // from wherever it actually is.
     const root = rootRef.current;
@@ -186,17 +192,8 @@ export default function LabIntro({ path = "/", theme, exit = "iris", replay = fa
       root.style.setProperty("--iris-x", `${Math.round(box.left + box.width / 2)}px`);
       root.style.setProperty("--iris-y", `${Math.round(box.top + box.height * 0.6)}px`);
     }
-    // The curtain hangs from the strip's top edge and reaches the bottom of
-    // the screen. The header settles its height after load and fonts or a
-    // late banner can move the strip, so it follows that edge while it plays.
-    let followId = 0;
-    const follow = () => {
-      // Gone once it has risen (the intro renders nothing but its style then).
-      if (!frameRef.current) return;
-      setStageTop(frameRef.current);
-      followId = window.requestAnimationFrame(follow);
-    };
-    if (curtainExit) follow();
+    // (The curtain's height, from the strip's top edge to the bottom of the
+    // screen, is kept up by the stage's inline script: CURTAIN_TOP_SCRIPT.)
 
     // The chat launcher sits at the maximum z-index, above any overlay, so the
     // floating widgets step aside while this plays (FLOATS_HIDDEN_CSS).
@@ -223,7 +220,6 @@ export default function LabIntro({ path = "/", theme, exit = "iris", replay = fa
       window.removeEventListener("pointerdown", onUse);
       window.removeEventListener("wheel", onUse);
       window.removeEventListener("scroll", onScroll);
-      window.cancelAnimationFrame(followId);
       window.clearTimeout(fallback);
     };
   }, [curtainExit, path, replay, skip, theme]);

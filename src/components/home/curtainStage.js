@@ -4,9 +4,15 @@
 // Above the screen (page scrolled) it is negative, so the curtain still ends
 // at the bottom of the screen.
 
+import { LAB_INTRO_STORAGE_KEY } from "./labIntroSession";
+
 // Runs inline while the HTML is parsed, as the stage's first child, so the
-// curtain (rendered after it) has the right height from its first paint.
-export const CURTAIN_TOP_SCRIPT = `try{var w=document.currentScript.parentElement,s=document.createElement("style");s.textContent=":root{--curtain-st:"+Math.round(w.getBoundingClientRect().top)+"px}";document.head.appendChild(s)}catch(e){}`;
+// opening curtain (rendered after it) has the right height before any
+// JavaScript bundle has loaded, however slow the connection. The streamed page
+// may not be laid out yet at that point, so it keeps following the edge every
+// frame (only writing when it moves) until the opening curtain is gone, or for
+// 12s. Not at all once the intro has been seen this session (it stays hidden).
+export const CURTAIN_TOP_SCRIPT = `try{if(!sessionStorage.getItem("${LAB_INTRO_STORAGE_KEY}")){var w=document.currentScript.parentElement,s=document.createElement("style"),t0=performance.now(),l,seen;document.head.appendChild(s);(function f(){var c=w.querySelector(":scope>[data-lab-intro]");if(c)seen=1;else if(seen)return;var t=Math.round(w.getBoundingClientRect().top);if(t!==l){l=t;s.textContent=":root{--curtain-st:"+t+"px}"}if(performance.now()-t0<12e3)requestAnimationFrame(f)})()}}catch(e){}`;
 
 /**
  * The stage around `el` right now (the header may have resized and the page

@@ -8,11 +8,32 @@ const revealSelector = [
   'main article[data-scroll-reveal="true"]',
 ].join(",");
 
-// React tags each DOM node it has hydrated with an internal `__reactFiber$…`
-// key. Hydration is time-sliced on heavy pages, so a section can still be raw
+// Hydration is time-sliced on heavy pages, so a section can still be raw
 // server HTML when a sweep runs; adding attributes to it then makes React
 // report a hydration mismatch. Such nodes are left for a later sweep.
-const isHydrated = (node) => Object.keys(node).some((key) => key.startsWith("__reactFiber$"));
+//
+// React tags a DOM node with an internal `__reactFiber$…` key as soon as it
+// *starts* hydrating it, before that work is committed, and keeps the tag if
+// the attempt is thrown away and redone (an interaction or update mid-way).
+// So the tag alone is not enough: this repeats React's own "is it mounted"
+// check (getNearestMountedFiber in react-dom): no pending Placement (2) or
+// Hydrating (4096) flag on the way up while the fibers are new, and the walk
+// ends at the root (tag 3).
+const PLACEMENT_OR_HYDRATING = 4098;
+const HOST_ROOT = 3;
+const isHydrated = (node) => {
+  const key = Object.keys(node).find((name) => name.startsWith("__reactFiber$"));
+  const fiber = key ? node[key] : null;
+  if (!fiber) return false;
+  let top = fiber;
+  let nearestMounted = fiber;
+  for (let next = fiber; next && !next.alternate; next = top.return) {
+    top = next;
+    if (top.flags & PLACEMENT_OR_HYDRATING) nearestMounted = top.return;
+  }
+  while (top.return) top = top.return;
+  return top.tag === HOST_ROOT && nearestMounted === fiber;
+};
 const RETRY_MS = 200;
 const MAX_RETRIES = 50;
 

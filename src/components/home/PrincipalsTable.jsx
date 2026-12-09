@@ -1,5 +1,4 @@
 import PrincipalsTableGrid from "@/components/home/PrincipalsTableGrid";
-import RecTag from "@/components/home/RecTag";
 import { getPrincipalLogo } from "@/data/products/principalLogos";
 import { getAllProducts, getPrincipalBySlug, productPrincipals } from "@/data/products/principals";
 
@@ -96,23 +95,7 @@ export default function PrincipalsTable() {
       className="relative border-t border-black/[0.05] bg-[#f1f3f6] px-4 py-[78px] sm:px-6 lg:px-8 xl:flex xl:h-[calc(100svh_-_var(--header-spacer,0px))] xl:flex-col xl:py-6"
       id="principals-table"
     >
-      <PrincipalsTableGrid
-        countries={countries}
-        intro={
-          <div className="min-w-0">
-            <RecTag>Our Principals</RecTag>
-            <h2 className="text-balance text-[26px] font-semibold tracking-tight text-ink sm:text-4xl">
-              A global network of scientific leaders
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-soft sm:text-base xl:mt-2 xl:max-w-none">
-              We represent {principals.length} principals across {countries.length} countries. Pick a region or a
-              country to see who we bring to Indian labs.
-            </p>
-          </div>
-        }
-        principals={principals}
-        regions={regions}
-      />
+      <PrincipalsTableGrid countries={countries} principals={principals} regions={regions} />
     </section>
   );
 }

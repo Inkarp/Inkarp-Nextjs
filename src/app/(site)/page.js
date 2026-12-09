@@ -4,9 +4,9 @@ import HomeAboutHero from "@/components/home/HomeAboutHero";
 import HomeCampaignSlider from "@/components/home/HomeCampaignSlider";
 import HomeAchievements from "@/components/home/HomeAchievements";
 import HomeClientReviews from "@/components/home/HomeClientReviews";
+import HomeCurtainStage from "@/components/home/HomeCurtainStage";
 import HomeEventsInsights from "@/components/home/HomeEventsInsights";
 import HomeWorkflowWheel from "@/components/home/HomeWorkflowWheel";
-import LabIntro from "@/components/home/LabIntro";
 import OrganizationJsonLd from "@/components/home/OrganizationJsonLd";
 import Principles from "@/components/home/Principles";
 import PrincipalsTable from "@/components/home/PrincipalsTable";
@@ -28,16 +28,21 @@ export default function Home() {
   const today = todayInIndia();
   const stripCampaigns = getStripCampaigns(today);
   // While a campaign asks for it (Christmas), the opening animation plays in
-  // its festive look. Decided here, so it is in the hourly-rebuilt HTML.
+  // its festive look, and the pull tab replays it; otherwise the tab shows
+  // "what we do". Decided here, so it is in the hourly-rebuilt HTML.
   const introTheme = stripCampaigns.find((campaign) => campaign.intro)?.intro;
 
   return (
     <>
-      <LabIntro theme={introTheme} />
       <main>
         <BreadcrumbJsonLd path="/" />
         <OrganizationJsonLd />
-        <HomeCampaignSlider initialSlides={stripCampaigns} initialToday={today} />
+        {/* The theatre curtain hangs from the strip, under the header: the
+            opening animation plays on it, then it rises into the strip; the
+            candy-cane tab under the strip pulls it back down. */}
+        <HomeCurtainStage theme={introTheme}>
+          <HomeCampaignSlider initialSlides={stripCampaigns} initialToday={today} />
+        </HomeCurtainStage>
         {/* `flask`: each section's landing spot for the sample that travels
             down the page (FlaskJourney). */}
         <HomeAboutHero flask />

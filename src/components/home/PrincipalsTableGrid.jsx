@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
+import RecTag from "./RecTag";
 
 // The dot on each region button.
 const REGION_COLORS = {
@@ -106,9 +107,11 @@ const WIDE_COLUMNS = 11;
  * 1280px rows wrap and centre, so a short last row sits in the middle; from
  * 1280px it is a grid of 11 columns whose rows share the screen height left
  * under the heading (cards stop at 150px tall; spare height goes above and
- * below), and `intro` (the heading) sits beside the filters.
+ * below), and the heading sits beside the filters. (The heading is built here,
+ * not passed in from the server component: an element passed that way makes
+ * React's dev build warn about list keys.)
  */
-export default function PrincipalsTableGrid({ principals = [], regions = [], countries = [], intro = null }) {
+export default function PrincipalsTableGrid({ principals = [], regions = [], countries = [] }) {
   const [filter, setFilter] = useState(ALL);
   const shown = principals.filter((principal) => matches(principal, filter)).length;
   const wideRows = Math.max(1, Math.ceil(principals.length / WIDE_COLUMNS));
@@ -116,7 +119,15 @@ export default function PrincipalsTableGrid({ principals = [], regions = [], cou
   return (
     <div className="mx-auto flex w-full max-w-[1240px] flex-col xl:min-h-0 xl:flex-1 xl:justify-center">
       <div className="mb-5 flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between xl:gap-8">
-        {intro}
+        <div className="min-w-0">
+          <RecTag>Our Principals</RecTag>
+          <h2 className="text-balance text-[26px] font-semibold tracking-tight text-ink sm:text-4xl">
+            A global network of scientific leaders
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-soft sm:text-base xl:mt-2 xl:max-w-none">
+            {`We represent ${principals.length} principals across ${countries.length} countries. Pick a region or a country to see who we bring to Indian labs.`}
+          </p>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-3 xl:max-w-[440px] xl:shrink-0 xl:justify-end">
           <div aria-label="Highlight by region" className="flex flex-wrap gap-2 xl:justify-end" role="group">
             <Chip active={filter.type === "all"} count={principals.length} label="All" onClick={() => setFilter(ALL)} />

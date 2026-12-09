@@ -45,8 +45,21 @@ export default function DelayedWebinarNotice() {
 
   useEffect(() => {
     if (!visible || leaving || paused) return undefined;
-    const timer = window.setTimeout(dismiss, AUTO_CLOSE_MS);
-    return () => window.clearTimeout(timer);
+    // While the homepage theatre curtain is down the strip is hidden under it
+    // (HomeCurtainPull): the countdown waits and starts afresh once it is up.
+    const body = document.body;
+    let timer = 0;
+    const restart = () => {
+      window.clearTimeout(timer);
+      if (!("curtainDown" in body.dataset)) timer = window.setTimeout(dismiss, AUTO_CLOSE_MS);
+    };
+    restart();
+    const watcher = new MutationObserver(restart);
+    watcher.observe(body, { attributeFilter: ["data-curtain-down"], attributes: true });
+    return () => {
+      watcher.disconnect();
+      window.clearTimeout(timer);
+    };
   }, [visible, leaving, paused, dismiss]);
 
   useEffect(() => {

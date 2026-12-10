@@ -6,14 +6,12 @@ import { productPrincipals } from "@/data/products/principals";
  * catalogue inside the client component pulled all 371 products' data into the
  * browser with it, so the list is trimmed here on the server instead.
  */
-// `globe={false}` shows the same section without the globe (PrincipalsGlobe);
-// give a second copy on one page its own `id`.
-export default function Principles({ flask = false, globe = true, id }) {
+export default function Principles({ flask = false }) {
   const principals = productPrincipals.map((principal) => ({
     principalName: principal.principalName,
     countryOfOrigin: principal.countryOfOrigin,
     slug: principal.slug,
   }));
 
-  return <PrincipalsGlobe flask={flask} globe={globe} id={id} principals={principals} />;
+  return <PrincipalsGlobe flask={flask} principals={principals} />;
 }

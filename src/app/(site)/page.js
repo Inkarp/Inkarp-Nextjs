@@ -19,10 +19,6 @@ export const metadata = buildPageMetadata("/");
 // is already in the HTML rather than appearing after load.
 export const revalidate = 3600;
 
-// Label pinned to the top-right corner of each principals option (temporary).
-const OPTION_TAG =
-  "pointer-events-none absolute right-4 top-3 z-20 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-sm sm:right-6 lg:right-8";
-
 export default function Home() {
   const today = todayInIndia();
   const stripCampaigns = getStripCampaigns(today);
@@ -48,17 +44,7 @@ export default function Home() {
         <HomeWorkflowWheel flask />
         <HomeAchievements flask />
         {/* <Companies /> */}
-        {/* TEMPORARY comparison: two principals designs, one after the other,
-            each tagged so reviewers can pick one. When chosen, keep that
-            section (unwrapped), delete the other and remove both tags. */}
-        <div className="relative">
-          <p className={OPTION_TAG}>Option 1 · Globe</p>
-          <Principles flask />
-        </div>
-        <div className="relative">
-          <p className={OPTION_TAG}>Option 2 · Without globe</p>
-          <Principles globe={false} id="principals-by-region" />
-        </div>
+        <Principles flask />
         <HomeEventsInsights flask />
         <HomeClientReviews flask />
       </main>

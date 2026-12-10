@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { drag as d3Drag } from "d3-drag";
 import { geoDistance, geoOrthographic, geoPath } from "d3-geo";
 import { interpolate as d3Interpolate } from "d3-interpolate";
@@ -118,11 +118,8 @@ const BEING_WEBSITE = "https://beinglab.co.in/";
 
 // `flask`: on wide screens, a landing spot left of the heading for the
 // homepage's travelling sample (FlaskJourney).
-// `globe={false}`: the same section without the globe; the principals panel
-// takes its width. `id`: the section's id (unique per page).
-export default function PrincipalsGlobe({ principals = [], flask = false, globe = true, id = "principals" }) {
+export default function PrincipalsGlobe({ principals = [], flask = false }) {
   const { countries, allPrincipals } = useCountryGroups(principals);
-  const regionSelectId = useId();
   const [selected, setSelected] = useState(null);
   const [globeStatus, setGlobeStatus] = useState("loading");
   const wrapRef = useRef(null);
@@ -358,8 +355,6 @@ export default function PrincipalsGlobe({ principals = [], flask = false, globe 
   }, []);
 
   const clearSelection = () => setSelected(null);
-  // With the globe, picking a country also turns the globe to it.
-  const pickCountry = (name) => (selectRef.current ? selectRef.current(name) : setSelected(name));
 
   const activeCountry = selected ? countries.find((c) => c.name === selected) : null;
   const visiblePrincipals = activeCountry ? activeCountry.principals : allPrincipals;
@@ -376,7 +371,7 @@ export default function PrincipalsGlobe({ principals = [], flask = false, globe 
     <section
       ref={sectionRef}
       className="principals-showcase relative flex flex-col overflow-hidden bg-[#f7f8fa] px-4 py-12 sm:px-6 lg:h-[calc(100vh-var(--header-offset,0px))] lg:px-8 lg:py-10"
-      id={id}
+      id="principals"
       data-scroll-skip
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -394,47 +389,41 @@ export default function PrincipalsGlobe({ principals = [], flask = false, globe 
             A global network of scientific leaders
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-soft sm:text-base">
-            We represent {totalBrandCount} principals across {countries.length} countries.{" "}
-            {globe ? "Spin the globe or pick a country" : "Pick a country"} to see who we bring to Indian labs.
+            We represent {totalBrandCount} principals across {countries.length} countries. Spin the
+            globe or pick a country to see who we bring to Indian labs.
           </p>
         </div>
       </div>
 
-      <div
-        className={`relative mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-5 lg:min-h-0 lg:flex-1 lg:items-stretch ${
-          globe ? "lg:grid-cols-[300px_230px_1fr]" : "lg:grid-cols-[230px_1fr]"
-        }`}
-      >
+      <div className="relative mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[300px_230px_1fr] lg:items-stretch">
         {/* No card behind the globe: it sits on the section's own background. */}
-        {globe ? (
-          <div className="relative flex flex-col items-center justify-center gap-5 p-5">
-            <div
-              className="relative h-[270px] w-[270px] flex-none select-none overflow-visible rounded-full sm:h-[290px] sm:w-[290px]"
-              style={{ touchAction: "none" }}
-            >
-              <div className="absolute inset-0" ref={wrapRef} />
-              {globeStatus !== "ready" ? (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  {globeStatus === "error" ? (
-                    <p className="max-w-[70%] text-center text-xs text-ink-soft">
-                      Globe map data could not load. Check your connection.
-                    </p>
-                  ) : (
-                    <FiGlobe aria-hidden="true" className="h-16 w-16 animate-pulse text-black/10" />
-                  )}
-                </div>
-              ) : null}
-            </div>
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft/70"><FiMove aria-hidden="true" /> Drag to explore</p>
+        <div className="relative flex flex-col items-center justify-center gap-5 p-5">
+          <div
+            className="relative h-[270px] w-[270px] flex-none select-none overflow-visible rounded-full sm:h-[290px] sm:w-[290px]"
+            style={{ touchAction: "none" }}
+          >
+            <div className="absolute inset-0" ref={wrapRef} />
+            {globeStatus !== "ready" ? (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                {globeStatus === "error" ? (
+                  <p className="max-w-[70%] text-center text-xs text-ink-soft">
+                    Globe map data could not load. Check your connection.
+                  </p>
+                ) : (
+                  <FiGlobe aria-hidden="true" className="h-16 w-16 animate-pulse text-black/10" />
+                )}
+              </div>
+            ) : null}
           </div>
-        ) : null}
+          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-soft/70"><FiMove aria-hidden="true" /> Drag to explore</p>
+        </div>
 
         {/* Below lg the region list stacks under the globe as a long column of
             buttons, so phones and tablets get a native dropdown instead. */}
         <div className="rounded-[24px] border border-white/80 bg-white/55 p-3 shadow-[0_20px_60px_rgba(15,23,42,0.07)] ring-1 ring-black/[0.025] backdrop-blur-xl lg:hidden">
           <label
             className="mb-2 flex items-center justify-between px-2 pt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft/60"
-            htmlFor={regionSelectId}
+            htmlFor="principals-region"
           >
             Explore by region
             <FiMapPin aria-hidden="true" className="size-3.5 text-red" />
@@ -447,10 +436,10 @@ export default function PrincipalsGlobe({ principals = [], flask = false, globe 
             />
             <select
               className="w-full appearance-none rounded-xl border border-red/30 bg-white py-3 pl-9 pr-10 text-sm font-semibold text-ink shadow-sm transition focus:border-red focus:outline-none focus-visible:ring-2 focus-visible:ring-red/30"
-              id={regionSelectId}
+              id="principals-region"
               onChange={(event) => {
                 if (event.target.value) {
-                  pickCountry(event.target.value);
+                  selectRef.current?.(event.target.value);
                 } else {
                   clearSelection();
                 }
@@ -494,7 +483,7 @@ export default function PrincipalsGlobe({ principals = [], flask = false, globe 
             <button
               key={c.name}
               type="button"
-              onClick={() => pickCountry(c.name)}
+              onClick={() => selectRef.current?.(c.name)}
               className={`group flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition duration-300 ${
                 selected === c.name
                   ? "border-red/30 bg-red/[0.07] text-red shadow-[inset_3px_0_0_#be0010]"
@@ -523,10 +512,7 @@ export default function PrincipalsGlobe({ principals = [], flask = false, globe 
 
           <div
             ref={logosScrollRef}
-            className={`principals-scroll grid grid-cols-2 content-start gap-3 sm:grid-cols-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-2 ${
-              // Without the globe the panel is wider: more logos per row, same size.
-              globe ? "lg:grid-cols-4" : "lg:grid-cols-5 xl:grid-cols-6"
-            }`}
+            className="principals-scroll grid grid-cols-2 content-start gap-3 sm:grid-cols-3 lg:min-h-0 lg:flex-1 lg:grid-cols-4 lg:overflow-y-auto lg:pr-2"
           >
             {visiblePrincipals.map((principal) => (
               <PrincipalCard key={principal.slug} principal={principal} />

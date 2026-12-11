@@ -1,11 +1,38 @@
 /* Same footprint as every campaign slide: 64px / 80px / 96px. A winter night:
    coloured lights along the top, snow falling, a snow bank along the bottom,
-   a tree and gifts on the left, a snowman on the right, a candy-cane edge. */
+   a tree and gifts on the left, Dr. Dexter waving beside the greeting, a
+   snowman on the right, a candy-cane edge.
+
+   On the homepage the strip also opens stretched to the bottom of the screen
+   (StripCurtain): the banner fills whatever height the strip has and is a
+   size container, so the words grow with its height (container units, never
+   below the strip sizes set per breakpoint below), the tree, gifts and
+   snowman grow with --strip-open (a transform, so the words keep their
+   width), and a flurry of snow fills the sky. Dr. Dexter grows with
+   --strip-open too and moves from beside the greeting to the middle, under
+   it: fully stretched it is his greeting ("Dr. Dexter wishes you a Merry
+   Christmas & a Happy New Year"). At the strip's own height everything is
+   exactly the strip. */
 .banner {
+  /* Strip sizes; the breakpoints below change them. */
+  --eyebrow: 9px;
+  --title: 28px;
+  --message: 11px;
+  --cheer: 10px;
+  /* How much bigger the scenes get when the strip is fully stretched. */
+  --scene-max: 2.8;
+  --scene: calc(1 + (var(--scene-max) - 1) * var(--strip-open, 0));
+  /* Dr. Dexter: his size in the strip, fully stretched, and now. */
+  --dexter-s: 62px;
+  --dexter-b: min(56cqh, 46cqw, 300px);
+  --dexter: calc(var(--dexter-s) + (var(--dexter-b) - var(--dexter-s)) * var(--strip-open, 0));
+  --dexter-gap: 8px;
   position: relative;
+  isolation: isolate;
   height: 64px;
   box-sizing: border-box;
   overflow: hidden;
+  container-type: size;
   color: #eaf4ff;
   background:
     radial-gradient(ellipse at 12% 120%, rgba(200, 16, 46, 0.35) 0%, transparent 40%),
@@ -27,6 +54,18 @@
 }
 .snow i:nth-child(3n) { opacity: 0.6; }
 
+/* The flurry across the whole sky: only while the strip is stretched. */
+.flurry { position: absolute; inset: 0; pointer-events: none; opacity: var(--strip-open, 0); }
+.flurry i {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+  animation: flurry 8s linear infinite;
+}
+.flurry i:nth-child(4n) { opacity: 0.55; }
+
 /* Coloured fairy lights */
 .lights { position: absolute; inset: 0 0 auto; height: 28px; pointer-events: none; color: rgba(220, 235, 255, 0.35); }
 .wire { position: absolute; inset: 0; width: 100%; height: 28px; }
@@ -46,14 +85,16 @@
 .lights span:nth-child(5n + 6) { background: #fff6e0; box-shadow: 0 0 8px 2px rgba(255, 246, 224, 0.7); }
 .lights span:nth-child(odd) { animation-delay: 0.8s; }
 
-/* Snow bank along the bottom */
+/* Snow bank along the bottom: deeper as the strip stretches. */
 .ground {
   position: absolute;
   inset: auto 0 4px;
-  height: 6px;
+  /* Taller than the mounds once stretched, so they show as round drifts;
+     each mound sits inside its tile, so none is cut off square. */
+  height: max(6px, 4.2cqh);
   background:
-    radial-gradient(ellipse 22px 9px at 6% 100%, #f4f9ff 98%, transparent 100%) 0 0 / 160px 100% repeat-x,
-    radial-gradient(ellipse 30px 7px at 60% 100%, #e3eefb 98%, transparent 100%) 0 0 / 210px 100% repeat-x;
+    radial-gradient(ellipse max(22px, 9cqh) max(9px, 3.9cqh) at 50% 100%, #f4f9ff 98%, transparent 100%) 0 0 / max(160px, 66cqh) 100% repeat-x,
+    radial-gradient(ellipse max(30px, 12cqh) max(7px, 3cqh) at 60% 100%, #e3eefb 98%, transparent 100%) 0 0 / max(210px, 86cqh) 100% repeat-x;
   opacity: 0.95;
 }
 
@@ -70,7 +111,17 @@
   padding: 8px 20px 4px;
 }
 
-.scene { display: flex; align-items: flex-end; gap: 4px; flex-shrink: 0; align-self: flex-end; padding-bottom: 7px; }
+.scene {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  align-self: flex-end;
+  /* Standing on the snow bank, however deep it is. */
+  padding-bottom: max(7px, calc(3.2cqh + 3px));
+  transform: scale(var(--scene));
+  transform-origin: 50% 100%;
+}
 .tree { width: 46px; overflow: visible; }
 .tree.far { width: 34px; }
 .snowman { width: 34px; animation: sway 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
@@ -85,12 +136,33 @@
 }
 .bauble { animation: bauble 1.8s ease-in-out infinite; animation-delay: calc(var(--n) * 0.25s); }
 
-.copy { min-width: 0; max-width: 720px; text-align: center; }
-.eyebrow { color: #bcd8ff; font-size: 9px; line-height: 1.2; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+.copy {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: 720px;
+  /* Room for Dr. Dexter beside the words in the strip; stretched, he stands
+     under them instead. */
+  margin-right: calc((var(--dexter) + var(--dexter-gap)) * (1 - var(--strip-open, 0)));
+  padding-bottom: calc(var(--dexter) * 0.98 * var(--strip-open, 0));
+  text-align: center;
+}
+.byDexter { display: none; }
+.eyebrow {
+  color: #bcd8ff;
+  font-size: max(var(--eyebrow), min(2.3cqh, 3.6cqw));
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
 .title {
-  margin: 2px 0;
+  margin: max(2px, 1.4cqh) 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
+  font-size: min(96px, max(var(--title), min(10cqh, 11cqw)));
   font-weight: 500;
   line-height: 1.1;
   text-wrap: balance;
@@ -100,11 +172,86 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.message { margin: auto; max-width: 720px; color: #dcebff; font-size: 11px; line-height: 1.3; text-wrap: balance; }
-.cheer { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 3px; color: #ffd166; font-size: 10px; line-height: 1.2; font-weight: 600; letter-spacing: 0.04em; }
-.cheer span { font-size: 11px; color: #ffffff; }
+.message {
+  margin: 0 auto;
+  max-width: 720px;
+  color: #dcebff;
+  font-size: max(var(--message), min(2.4cqh, 4.2cqw));
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.cheer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: max(3px, 1.6cqh);
+  color: #ffd166;
+  font-size: max(var(--cheer), min(2.2cqh, 3.6cqw));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.cheer span { font-size: 1.1em; color: #ffffff; }
+/* Only stretched (the container query below). */
+.newYear {
+  display: none;
+  color: #ffffff;
+  font-size: min(28px, max(12px, min(3.6cqh, 4.8cqw)));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
 
-/* Candy-cane edge */
+/* Dr. Dexter in his Santa hat, behind the snow: beside the words in the strip,
+   in the middle under them when stretched. He rises out of the snow, then
+   waves. */
+.dexter {
+  position: absolute;
+  z-index: -1;
+  left: calc(50% - var(--dexter) / 2 + (50% + var(--dexter-gap) + var(--dexter) / 2) * (1 - var(--strip-open, 0)));
+  bottom: calc(var(--dexter) * (-0.2 + 0.14 * var(--strip-open, 0)));
+  width: var(--dexter);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  animation:
+    dexterRise 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both,
+    dexterWave 2.4s ease-in-out 1.3s infinite;
+}
+.dexterImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+.dexterHat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The drift he stands in. Every mound stays inside the box, so none is cut
+   off square. */
+.drift {
+  position: absolute;
+  left: calc(50% - var(--dexter) * 0.7 + (50% + var(--dexter-gap) + var(--dexter) / 2) * (1 - var(--strip-open, 0)));
+  bottom: -4px;
+  width: calc(var(--dexter) * 1.4);
+  height: calc(var(--dexter) * 0.17);
+  pointer-events: none;
+  /* A lumpy pile, in the snow bank's colours. */
+  background:
+    radial-gradient(ellipse 20% 60% at 22% 100%, #e3eefb 97%, transparent 100%),
+    radial-gradient(ellipse 18% 56% at 80% 100%, #e3eefb 97%, transparent 100%),
+    radial-gradient(ellipse 26% 86% at 36% 100%, #f4f9ff 97%, transparent 100%),
+    radial-gradient(ellipse 24% 78% at 64% 100%, #f4f9ff 97%, transparent 100%),
+    radial-gradient(ellipse 26% 100% at 51% 100%, #ffffff 97%, transparent 100%);
+  filter: drop-shadow(0 -2px 5px rgba(10, 30, 60, 0.28));
+}
+
+/* Candy-cane edge (on the homepage the strip's wavy hem replaces it). */
 .border {
   position: absolute;
   inset: auto 0 0;
@@ -114,26 +261,44 @@
 
 @keyframes fall {
   from { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(6px, 50px, 0); }
-  to { transform: translate3d(-4px, 110px, 0); }
+  50% { transform: translate3d(6px, max(50px, 50cqh), 0); }
+  to { transform: translate3d(-4px, max(110px, calc(100cqh + 12px)), 0); }
 }
+@keyframes flurry {
+  from { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(10px, 50cqh, 0); }
+  to { transform: translate3d(-6px, calc(100cqh + 20px), 0); }
+}
+@keyframes dexterRise {
+  from { opacity: 0; translate: 0 45%; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes dexterWave {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes star { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.18) rotate(8deg); opacity: 0.85; } }
 @keyframes bauble { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
 @media (min-width: 640px) {
-  .banner { height: 80px; }
-  .title { font-size: 24px; }
-  .message { font-size: 10px; }
+  .banner {
+    height: 80px;
+    --title: 24px;
+    --message: 10px;
+    --scene-max: 3;
+    --dexter-s: 82px;
+    --dexter-b: min(58cqh, 36cqw, 440px);
+    --dexter-gap: 10px;
+  }
   .tree { width: 52px; }
   .tree.far { width: 38px; }
   .snowman { width: 40px; }
 }
 @media (min-width: 1024px) {
-  .banner { height: 96px; }
-  .title { font-size: 28px; }
-  .message { font-size: 11px; }
+  .banner { height: 96px; --title: 28px; --message: 11px; --dexter-s: 100px; --dexter-b: min(60cqh, 40cqw, 460px); }
   .tree { width: 62px; }
   .tree.far { width: 44px; }
   .snowman { width: 46px; }
@@ -141,27 +306,63 @@
   .gift.small { width: 17px; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .cheer { display: none; }
   .content { gap: 14px; }
 }
+/* Next to Dr. Dexter the message needs two lines below 1100px, more than the
+   strip has: the strip shows the cheer instead (stretched, the message is
+   back). */
+@media (min-width: 640px) and (max-width: 1099px) {
+  .message { display: none; }
+}
 @media (max-width: 639px) {
+  .banner { --eyebrow: 7px; --title: clamp(16px, 4.5vw, 23px); --cheer: 8px; }
   .content { gap: 8px; padding: 8px 12px 4px; }
   .lights { transform: scaleY(0.6); transform-origin: top; }
-  .eyebrow { font-size: 7px; letter-spacing: 0.08em; }
-  .title { font-size: clamp(16px, 4.5vw, 23px); }
+  .eyebrow { letter-spacing: 0.08em; }
   .message { display: none; }
-  .cheer { margin-top: 2px; font-size: 8px; gap: 6px; }
-  .cheer span { font-size: 7px; }
-  .scene { gap: 2px; padding-bottom: 5px; }
+  .cheer { gap: 6px; margin-top: max(2px, 1.6cqh); }
+  .cheer span { font-size: 0.9em; }
+  .scene { gap: 2px; padding-bottom: max(5px, calc(3.2cqh + 3px)); }
   .tree { width: 36px; }
   .tree.far, .gift.small { display: none; }
   .gift { width: 13px; }
   .snowman { width: 28px; }
+  /* Stretched, the gift would cover Dr. Dexter's waving hand. */
+  .scene.left .gift { opacity: calc(1 - var(--strip-open, 0)); }
 }
 @media (max-width: 379px) {
   .gift { display: none; }
 }
+/* Phones and tablets: the scenes sit near the screen's edges, so they grow
+   inwards (on wider screens they grow from their middle). */
+@media (max-width: 1023px) {
+  .scene.left { transform-origin: 0 100%; }
+  .scene.right { transform-origin: 100% 100%; }
+}
+
+/* Stretched: Dr. Dexter's greeting. The message the strip may have no room
+   for comes back; his New Year line takes the place of the cheer. */
+@container (min-height: 260px) {
+  .byTeam { display: none; }
+  .byDexter { display: inline; }
+  .title {
+    background-image: linear-gradient(90deg, #ffd166 0%, #ffffff 25%, #ffd166 50%, #ffffff 75%, #ffd166 100%);
+    background-size: 200% 100%;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+    animation: shimmer 2.6s linear infinite;
+  }
+  .newYear { display: block; }
+  .message { display: block; margin-top: max(6px, 1.8cqh); }
+  .cheer { display: none; }
+}
+
+/* A short screen (a phone on its side): smaller scenes. */
+@media (max-height: 520px) {
+  .banner { --scene-max: 1.8; --dexter-b: min(48cqh, 36cqw, 300px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snow i, .lights span, .star, .bauble, .snowman { animation: none; }
+  .snow i, .flurry i, .lights span, .star, .bauble, .snowman, .dexter, .title { animation: none; }
   .snow i { top: 40%; }
+  .flurry { display: none; }
 }

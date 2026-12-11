@@ -45,8 +45,9 @@ export default function DelayedWebinarNotice() {
 
   useEffect(() => {
     if (!visible || leaving || paused) return undefined;
-    // While the homepage theatre curtain is down the strip is hidden under it
-    // (HomeCurtainPull): the countdown waits and starts afresh once it is up.
+    // While the homepage strip is stretched to the bottom of the screen
+    // (StripCurtain) this notice is hidden: the countdown waits and starts
+    // afresh once the strip is back to normal.
     const body = document.body;
     let timer = 0;
     const restart = () => {

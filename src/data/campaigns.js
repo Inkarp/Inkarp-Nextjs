@@ -16,8 +16,9 @@
 // visitor sees the same window whatever their own timezone. An entry with a
 // `mark` also puts that ornament beside the header logo while it runs, one
 // with `edges` turns the left and right 5% margins of every page into festive
-// stripes (FestiveEdges), and `intro: "christmas"` plays the homepage opening
-// animation in its Christmas look (LabIntro theme) while it runs.
+// stripes (FestiveEdges). On the homepage the strip opens stretched to the
+// bottom of the screen on a visitor's first visit, showing its design big
+// (StripCurtain).
 //
 // To see an entry before its dates, open the homepage with a preview link:
 //   /?campaign=diwali-2026            that entry, whatever today's date is
@@ -199,14 +200,12 @@ export const campaigns = [
   },
   {
     // Christmas season, 1–26 Dec 2026 (fixed date; user-chosen window). The
-    // homepage strip shows the Christmas design, every page gets snowy stripes
-    // in its left and right margins (`edges`), and the homepage opening
-    // animation plays in its Christmas look with Dr. Dexter's greeting (`intro`).
+    // homepage strip shows the Christmas design and every page gets snowy
+    // stripes in its left and right margins (`edges`).
     id: "christmas-2026",
     type: "festival",
     variant: "christmas",
     edges: "christmas",
-    intro: "christmas",
     icon: "🎄",
     accent: "red",
     title: "Merry Christmas",

@@ -22,21 +22,17 @@ export const revalidate = 3600;
 export default function Home() {
   const today = todayInIndia();
   const stripCampaigns = getStripCampaigns(today);
-  // While a campaign asks for it (Christmas), the opening animation plays in
-  // its festive look, and the pull tab replays it; otherwise the tab shows
-  // "what we do". Decided here, so it is in the hourly-rebuilt HTML.
-  const introTheme = stripCampaigns.find((campaign) => campaign.intro)?.intro;
 
   return (
     <>
       <main>
         <BreadcrumbJsonLd path="/" />
         <OrganizationJsonLd />
-        {/* The theatre curtain hangs from the strip, under the header: the
-            opening animation plays on it, then it rises into the strip; the
-            candy-cane tab under the strip pulls it back down. */}
-        <HomeCurtainStage theme={introTheme}>
-          <HomeCampaignSlider initialSlides={stripCampaigns} initialToday={today} />
+        {/* The strip is its own curtain: on the first visit it opens
+            stretched from under the header to the bottom of the screen, then
+            shrinks into the strip; the candy-cane tab pulls it down again. */}
+        <HomeCurtainStage>
+          <HomeCampaignSlider curtain initialSlides={stripCampaigns} initialToday={today} />
         </HomeCurtainStage>
         {/* `flask`: each section's landing spot for the sample that travels
             down the page (FlaskJourney). */}

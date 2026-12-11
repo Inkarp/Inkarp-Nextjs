@@ -12,10 +12,12 @@ import {
 import { webinars } from "@/data/webinars";
 import { pushEvent } from "@/lib/analytics";
 import ChristmasCelebration from "./ChristmasCelebration";
+import stripStyles from "./Curtain.module.css";
 import DiwaliCelebration from "./DiwaliCelebration";
 import DussehraCelebration from "./DussehraCelebration";
 import GaneshCelebration from "./GaneshCelebration";
 import NavratriCelebration from "./NavratriCelebration";
+import StripCurtain from "./StripCurtain";
 
 const AUTO_ROTATE_MS = 6000;
 
@@ -498,7 +500,7 @@ function ExploreProductsSlide({ campaign }) {
 
 function ImageSlide({ campaign }) {
   const content = (
-    <div className="relative h-16 w-full overflow-hidden sm:h-20 lg:h-24">
+    <div className="relative h-full w-full overflow-hidden">
       <Image
         alt={campaign.title}
         className="object-cover"
@@ -514,7 +516,7 @@ function ImageSlide({ campaign }) {
   }
 
   return (
-    <Link className="block" href={campaign.cta.href}>
+    <Link className="block h-full" href={campaign.cta.href}>
       {content}
     </Link>
   );
@@ -558,14 +560,20 @@ function sameCampaigns(a, b) {
   return a.length === b.length && a.every((campaign, index) => campaign.id === b[index].id);
 }
 
+// Designs with their own full-screen layout (container units) for when the
+// strip is stretched; the rest are magnified (Curtain.module.css `.zoom`).
+const OWN_TALL_LAYOUT = new Set(["christmas"]);
+
 /**
  * `initialSlides` and `initialToday` come from the server, which re-renders the
  * homepage hourly, so the strip is in the first HTML and never pushes the page
  * down after load. The browser re-checks once (the HTML can be up to an hour
  * old around midnight, and preview links are read here) and only swaps if the
- * answer changed.
+ * answer changed. `curtain` (homepage, inside HomeCurtainStage): the strip
+ * opens stretched to the bottom of the screen and has the pull tab
+ * (StripCurtain).
  */
-export default function HomeCampaignSlider({ initialSlides = [], initialToday }) {
+export default function HomeCampaignSlider({ initialSlides = [], initialToday, curtain = false }) {
   const [{ slides, today, resolved }, setStrip] = useState({
     slides: initialSlides,
     today: initialToday,
@@ -619,18 +627,23 @@ export default function HomeCampaignSlider({ initialSlides = [], initialToday })
   }, [resolved, campaign]);
 
   return (
-    <section
+    <StripCurtain
       aria-label={campaign?.type === "festival" ? "Festive wishes and solution finder" : "Laboratory solution finder"}
-      className="relative z-30 left-1/2 w-screen -translate-x-1/2 bg-[#071923] shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]"
+      className="left-1/2 w-screen -translate-x-1/2"
+      curtain={curtain}
       // Already in place at first paint; ScrollAnimations' reveal transform on
       // it makes Chrome record a large layout shift.
       data-scroll-skip=""
-      ref={sectionRef}
+      empty={!campaign}
+      label={campaign ? `Pull down to see "${campaign.title}" full screen` : undefined}
+      sectionRef={sectionRef}
     >
       {campaign ? (
-      <div className="relative">
-      <div key={campaign.id} className="overflow-hidden animate-[hvc-fade_500ms_ease]">
-        <CampaignSlide campaign={campaign} today={today} />
+      <div className="relative h-full">
+      <div key={campaign.id} className="h-full overflow-hidden animate-[hvc-fade_500ms_ease]">
+        <div className={OWN_TALL_LAYOUT.has(campaign.variant) ? stripStyles.fill : stripStyles.zoom}>
+          <CampaignSlide campaign={campaign} today={today} />
+        </div>
       </div>
 
       {slides.length > 1 ? (
@@ -650,6 +663,6 @@ export default function HomeCampaignSlider({ initialSlides = [], initialToday })
       ) : null}
       </div>
       ) : null}
-    </section>
+    </StripCurtain>
   );
 }

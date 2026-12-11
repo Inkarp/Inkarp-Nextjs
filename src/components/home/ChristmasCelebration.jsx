@@ -1,5 +1,6 @@
 import { ChristmasTree, Gift, Snowman } from "./ChristmasArt";
 import styles from "./ChristmasCelebration.module.css";
+import { DexterSanta } from "./DexterSanta";
 
 // Coloured fairy lights hang in five scallops across the top. Each bulb sits on
 // the wire's curve (y = 2 + 48·t·(1−t)); values are rounded so the server and
@@ -27,14 +28,52 @@ const FLAKES = [
   [88, 4, -2.4, 5.1], [91, 3, -4.1, 6.4], [94, 5, -1.9, 5.7], [97, 3, -3.9, 6.3],
 ];
 
-/** The homepage festival strip for Christmas: lights, snow, a tree, a snowman and gifts. */
+// The flurry across the whole sky while the strip is stretched (StripCurtain):
+// position (%), size (px), delay (s) and speed (s). A fixed scatter
+// (mulberry32), rounded, so the server and the browser render the same styles.
+const FLURRY = (() => {
+  let seed = 1225;
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) >>> 0;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  return Array.from({ length: 44 }, () => [
+    Number((rand() * 100).toFixed(1)),
+    Number((2 + rand() * 4).toFixed(1)),
+    Number((-rand() * 10).toFixed(2)),
+    Number((6 + rand() * 6).toFixed(2)),
+  ]);
+})();
+
+/**
+ * The homepage festival strip for Christmas: lights, snow, a tree, a snowman,
+ * gifts and Dr. Dexter waving in his Santa hat beside the greeting. Stretched
+ * full screen (StripCurtain) it becomes Dr. Dexter's greeting: he grows and
+ * stands in the middle under "Dr. Dexter wishes you a Merry Christmas & a
+ * Happy New Year".
+ */
 export default function ChristmasCelebration({ campaign }) {
+  // The New Year after the campaign ends (Christmas 2026 → 2027).
+  const endYear = Number(String(campaign.end ?? "").slice(0, 4));
+  const newYear = endYear ? ` ${endYear + 1}` : "";
+
   return (
     <div className={styles.banner}>
       <div aria-hidden="true" className={styles.snow}>
         {FLAKES.map(([left, size, delay, duration]) => (
           <i
             key={left}
+            style={{ left: `${left}%`, width: size, height: size, animationDelay: `${delay}s`, animationDuration: `${duration}s` }}
+          />
+        ))}
+      </div>
+      <div aria-hidden="true" className={styles.flurry}>
+        {FLURRY.map(([left, size, delay, duration], index) => (
+          <i
+            key={index}
             style={{ left: `${left}%`, width: size, height: size, animationDelay: `${delay}s`, animationDuration: `${duration}s` }}
           />
         ))}
@@ -57,12 +96,18 @@ export default function ChristmasCelebration({ campaign }) {
         </div>
 
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Team Inkarp wishes you a</p>
+          <p className={styles.eyebrow}>
+            <span className={styles.byTeam}>Team Inkarp</span>
+            <span className={styles.byDexter}>Dr. Dexter</span> wishes you a
+          </p>
           <p className={styles.title}>{campaign.title}</p>
+          <p className={styles.newYear}>&amp; a Happy New Year{newYear}</p>
           <p className={styles.message}>{campaign.message}</p>
           <p className={styles.cheer}>
             <span aria-hidden="true">❄</span> Season&rsquo;s Greetings &amp; a Happy New Year <span aria-hidden="true">❄</span>
           </p>
+          <DexterSanta className={styles.dexter} hatClassName={styles.dexterHat} imageClassName={styles.dexterImage} priority />
+          <span aria-hidden="true" className={styles.drift} />
         </div>
 
         <div aria-hidden="true" className={`${styles.scene} ${styles.right}`}>
@@ -71,7 +116,7 @@ export default function ChristmasCelebration({ campaign }) {
           <ChristmasTree baubleClassName={styles.bauble} className={`${styles.tree} ${styles.far}`} starClassName={styles.star} />
         </div>
       </div>
-      <div aria-hidden="true" className={styles.border} />
+      <div aria-hidden="true" className={styles.border} data-strip-border="" />
     </div>
   );
 }

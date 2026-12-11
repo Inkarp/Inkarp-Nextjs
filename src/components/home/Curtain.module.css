@@ -1,79 +1,76 @@
 /*
- * The theatre curtain on the homepage. It is part of the page, not a screen
- * over it: it hangs from the top edge of the campaign strip (the stage,
- * HomeCurtainStage), so the header and the Solution Finder stripe above it
- * always stay in view. Down, it reaches the bottom of the screen; rolled up,
- * it is exactly the strip, and its candy-cane hem sits on the strip's border.
- * The opening animation rises this way when it ends (LabIntro,
- * exit="curtain"), and the tab under the strip pulls it back down
- * (HomeCurtainPull).
+ * The homepage campaign strip is its own theatre curtain (StripCurtain). On
+ * the first visit of a session it starts stretched from its top edge (under
+ * the header, which stays in view) down to the bottom of the screen, showing
+ * its own design big, then shrinks back into the normal strip. The candy-cane
+ * tab under its wavy bottom edge pulls it down again.
  *
- * --curtain: 1 = down, 0 = rolled up into the strip.
+ * --strip-open: 0 = the normal strip, 1 = down to the bottom of the screen.
  * --curtain-st: the strip's top edge, px from the top of the screen. An inline
- * script measures it before first paint (curtainStage.js); JS updates it.
+ * script measures it before first paint (curtainStage.js); a pull sets it on
+ * the strip itself.
  */
-@property --curtain {
+@property --strip-open {
   syntax: "<number>";
   inherits: true;
-  initial-value: 1;
+  initial-value: 0;
 }
 
-/* Wraps the campaign strip: the curtain is positioned against it. */
-.stage {
+/* The strip's place in the page: always the normal strip's height, so the
+   page below never moves while it is stretched. */
+.strip {
   position: relative;
+  /* Over the hero; under the Solution Finder stripe (40) and the header (50). */
+  z-index: 30;
+  height: 64px;
 }
 
-.frame {
+/* While stretched it also covers the travelling flask (35). */
+.opening,
+.strip[data-strip-down] {
+  z-index: 38;
+}
+
+/* The opening: held down for --hold, then it shrinks into the normal strip. */
+.opening {
+  animation: stripOpen 1.2s cubic-bezier(0.65, 0, 0.35, 1) var(--hold, 3.2s) both;
+}
+
+@keyframes stripOpen {
+  from {
+    --strip-open: 1;
+  }
+  to {
+    --strip-open: 0;
+  }
+}
+
+/* What you see: from the strip's top edge down to its current bottom. */
+.skin {
   /* From the strip's top edge to the bottom of the screen. */
-  --curtain-full: calc(100svh - var(--curtain-st, 200px));
+  --strip-full: calc(100svh - var(--curtain-st, 200px));
   /* The wavy bottom edge: small waves this wide, 8px deep in a 12px band. */
   --wave-w: clamp(36px, 3.2vw, 56px);
   position: absolute;
-  top: 0;
-  left: 50%;
-  /* Over the strip (30) and the travelling flask (35); under the Solution
-     Finder stripe (40), so its suggestion lists open over the curtain, and
-     the header (50). */
-  z-index: 38;
-  width: 100vw;
-  translate: -50% 0;
-  /* 100% is the stage, i.e. the strip: the rolled-up height. */
-  height: calc(100% + (var(--curtain-full) - 100%) * var(--curtain));
-  /* Cuts the scene off at the strip's top edge; 40px below the hem stay
-     visible for the pull tab. */
-  clip-path: inset(0 0 -40px 0);
-}
-
-/* The opening animation rises by itself once its show is over (--out). */
-.auto {
-  animation: curtainUp 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--out, 3.05s) forwards;
-}
-
-/* Skipped, or the visitor started using the page: rise straight away (a
-   separate name so it starts fresh). */
-.autoNow {
-  animation: curtainUpNow 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-@keyframes curtainUp {
-  0% { --curtain: 1; }
-  85% { --curtain: 0; opacity: 1; }
-  100% { --curtain: 0; opacity: 0; visibility: hidden; }
-}
-
-@keyframes curtainUpNow {
-  0% { --curtain: 1; }
-  85% { --curtain: 0; opacity: 1; }
-  100% { --curtain: 0; opacity: 0; visibility: hidden; }
+  inset: 0 0 auto;
+  /* 100% is the normal strip. */
+  height: calc(100% + (var(--strip-full) - 100%) * var(--strip-open));
 }
 
 /*
- * The scene on the curtain (the opening animation or "what we do", the
- * frame's only <div>) ends in small waves: everything down to the last 12px,
+ * The design itself ends in small waves: everything down to the last 12px,
  * then a row of gentle waves whose crests are 8px higher. One wave's lowest
  * point is in the centre, under the tab.
  */
-.frame > div {
+.paint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #071923;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hemmed .paint {
   -webkit-mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 4C7 4 13 12 20 12S33 4 40 4V0H0Z'/%3E%3C/svg%3E") center bottom / var(--wave-w) 12px repeat-x;
@@ -82,8 +79,50 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 4C7 4 13 12 20 12S33 4 40 4V0H0Z'/%3E%3C/svg%3E") center bottom / var(--wave-w) 12px repeat-x;
 }
 
+/* The hem replaces a design's own straight bottom border. */
+.hemmed [data-strip-border] {
+  display: none;
+}
+
+/* Every design fills the strip, however tall it is right now. */
+.fill,
+.zoom {
+  height: 100%;
+}
+
+.fill > *,
+.zoom > * {
+  height: 100% !important;
+}
+
+/*
+ * A design without its own big layout is magnified as the strip stretches:
+ * laid out at 1/g of the size and scaled up by g, so it always fills the
+ * strip exactly; g is 1 in the normal strip.
+ */
+.zoom {
+  --zoom-max: 1.3;
+  --g: calc(1 + (var(--zoom-max) - 1) * var(--strip-open));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--g));
+  height: calc(100% / var(--g));
+  transform: scale(var(--g));
+  transform-origin: 0 0;
+  container-type: size;
+}
+
+/* Tall enough for more than one line: a line cut short with "…" in the
+   strip shows in full. */
+@container (min-height: 160px) {
+  .zoom :global(.truncate) {
+    white-space: normal;
+  }
+}
+
 /* Candy-cane hem along the waves (the same curve, 1px lower in this taller
-   box, drawn 4px thick). Rolled up, it lands on the strip's border. */
+   box, drawn 4px thick). */
 .hem {
   position: absolute;
   inset: auto 0 -3px;
@@ -95,16 +134,55 @@
   pointer-events: none;
 }
 
-/* The pull tab, drawn on the curtain's hem (decoration: the real button sits
-   under the strip, HomeCurtainPull). It hangs from the lowest point of the
-   middle wave, tucked up over the hem. */
-.frameTab {
+/* The pull tab hangs from the lowest point of the middle wave, tucked up over
+   the hem; it moves with the strip's bottom edge. */
+.handle {
   position: absolute;
   top: calc(100% - 8px);
   left: 50%;
-  z-index: 2;
+  z-index: 3;
   translate: -50% 0;
-  pointer-events: none;
+  display: block;
+  padding: 0 8px 10px;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  animation: nudge 4.5s ease-in-out 5s infinite;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.handle:focus-visible {
+  outline: none;
+}
+
+.handle:focus-visible > span {
+  outline: 2px solid #be0010;
+  outline-offset: 3px;
+}
+
+/* While stretched the tab is at (or past) the bottom of the screen: no nudge. */
+.opening .handle,
+.strip[data-strip-down] .handle {
+  animation: none;
+}
+
+/* Now and then the tab dips, as if inviting a pull. */
+@keyframes nudge {
+  0%,
+  78%,
+  100% {
+    transform: translateY(0);
+  }
+  85% {
+    transform: translateY(5px);
+  }
+  91% {
+    transform: translateY(1px);
+  }
 }
 
 .tab {
@@ -127,4 +205,35 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   color: #be0010;
   font-size: 13px;
+}
+
+@media (min-width: 640px) {
+  .strip {
+    height: 80px;
+  }
+  .zoom {
+    --zoom-max: 1.6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .strip {
+    height: 96px;
+  }
+  .zoom {
+    --zoom-max: 2;
+  }
+}
+
+.strip.empty {
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    animation: none;
+  }
+  .handle {
+    display: none;
+  }
 }

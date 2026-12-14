@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useState } from"react";
 import { FiX } from"react-icons/fi";
 
-// The "Book a demo" bar is switched off (29 Oct 2026 popup review): the
-// "Request a quote" pill (PromoPopup) is the one bottom prompt on product
-// pages and leads to the same booking form. Set to true to bring the bar back.
+// The "Book a demo" bar is switched off (29 Oct 2026 popup review) in favour
+// of the "Request a quote" pill (PromoPopup), which was itself switched off on
+// 14 Dec 2026 (see src/app/(site)/layout.js). Set to true to bring the bar back.
 const SHOW_DEMO_BAR = false;
 
 function scrollToSection(id) {

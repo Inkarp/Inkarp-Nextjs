@@ -86,14 +86,6 @@ export const pageSeo = {
     keywords:
       "about inkarp instruments, inkarp history, inkarp company profile, lab equipment company india",
   },
-  "/awards": {
-    label: "Awards & Recognitions",
-    title: "Awards & Recognitions — Inkarp Instruments",
-    description:
-      "Awards and recognitions earned by Inkarp Instruments from global principals and industry bodies for excellence in sales, service and support in India.",
-    keywords:
-      "inkarp awards, inkarp recognitions, best distributor award, lab equipment distributor awards",
-  },
   "/service": {
     label: "Service & Support",
     title: "Lab Instrument Service, AMC & Calibration | Inkarp",

@@ -7,7 +7,7 @@ import { stagesWithSlugs } from "@/data/workflowWheel";
 
 // Every public, indexable page. Pages marked noindex (previews, compare, quote,
 // thank-you, Solution Finder results) are left out on purpose.
-const MAIN_ROUTES = [...Object.keys(pageSeo).filter((path) => path !== "/awards"), "/solution-finder", "/dexter-ai"];
+const MAIN_ROUTES = [...Object.keys(pageSeo), "/solution-finder", "/dexter-ai"];
 const LEGAL_ROUTES = ["/privacy-policy", "/terms-and-conditions"];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];

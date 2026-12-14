@@ -26,16 +26,25 @@ function Field({ id, label, children }) {
   );
 }
 
+const serviceFields = [
+  { name: "customerName", label: "Full name", autoComplete: "name" },
+  { name: "companyName", label: "Company", autoComplete: "organization" },
+  { name: "designation", label: "Designation", autoComplete: "organization-title" },
+  { name: "department", label: "Department" },
+  { name: "contactNumber", label: "Phone number", type: "tel", autoComplete: "tel" },
+  { name: "email", label: "Email", type: "email", autoComplete: "email" },
+  { name: "country", label: "Country", autoComplete: "country-name" },
+  { name: "state", label: "State", autoComplete: "address-level1" },
+  { name: "city", label: "City", autoComplete: "address-level2" },
+  { name: "instrumentName", label: "Instrument", placeholder: "Enter instrument name" },
+  { name: "selectedModel", label: "Model", placeholder: "Enter model name or number" },
+  { name: "serialNumber", label: "Serial number" },
+  { name: "poDate", label: "PO date", type: "date" },
+  { name: "purchaseDate", label: "Purchase date", type: "date" },
+];
+
 function getInitialForm() {
-  return {
-    customerName: "",
-    companyName: "",
-    contactNumber: "",
-    serialNumber: "",
-    instrumentName: "",
-    warranty: "",
-    department: "",
-  };
+  return { ...Object.fromEntries(serviceFields.map(({ name }) => [name, ""])), message: "" };
 }
 
 // `flask`: on wide screens, a landing spot left of the heading for the
@@ -63,8 +72,7 @@ export default function ServiceContactForm({ flask = false } = {}) {
     event.preventDefault();
     setStatus({ type: "", message: "" });
 
-    const requiredKeys = Object.keys(getInitialForm());
-    if (requiredKeys.some((key) => !form[key])) {
+    if (serviceFields.some(({ name }) => !form[name].trim())) {
       setStatus({ type: "error", message: "Please fill all required fields (*)" });
       return;
     }
@@ -121,8 +129,8 @@ export default function ServiceContactForm({ flask = false } = {}) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.38fr_0.62fr]">
-          <aside className="border border-line-light bg-white p-6">
+        <form className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)]" onSubmit={handleSubmit}>
+          <aside className="flex min-w-0 flex-col border border-line-light bg-white p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-red">
               Direct Support
             </p>
@@ -161,116 +169,59 @@ export default function ServiceContactForm({ flask = false } = {}) {
                 {status.message}
               </div>
             ) : null}
+            <DexterFormBuddy
+              avatarSize={176}
+              className="mt-6 flex-1 flex-col justify-center bg-parchment-alt px-4 py-6 text-center"
+              error={status.type === "error" ? status.message : ""}
+              sending={isSubmitting}
+              sent={status.type === "success"}
+            />
           </aside>
 
-          <div className="border border-line-light bg-white p-6 sm:p-8">
-            <form className="space-y-4" onSubmit={handleSubmit}>
-              <div className="grid gap-4 md:grid-cols-2">
-                <Field id="service-customerName" label="Customer name">
+          <div className="min-w-0 space-y-4 border border-line-light bg-white p-6 sm:p-8">
+            <div className="grid gap-4 md:grid-cols-2">
+              {serviceFields.map(({ name, label, type = "text", autoComplete, placeholder }) => (
+                <Field id={`service-${name}`} key={name} label={label}>
                   <input
-                    autoComplete="name"
+                    autoComplete={autoComplete}
                     className={inputClass}
-                    id="service-customerName"
-                    name="customerName"
+                    id={`service-${name}`}
+                    name={name}
                     onChange={handleChange}
+                    placeholder={placeholder}
                     required
-                    type="text"
-                    value={form.customerName}
+                    type={type}
+                    value={form[name]}
                   />
                 </Field>
-                <Field id="service-companyName" label="Company name">
-                  <input
-                    autoComplete="organization"
-                    className={inputClass}
-                    id="service-companyName"
-                    name="companyName"
-                    onChange={handleChange}
-                    required
-                    type="text"
-                    value={form.companyName}
-                  />
-                </Field>
-              </div>
+              ))}
+            </div>
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-ink" htmlFor="service-message">
+                Additional details (optional)
+              </label>
+              <textarea
+                className={inputClass}
+                id="service-message"
+                name="message"
+                onChange={handleChange}
+                placeholder="Describe the issue or the service you need"
+                rows={4}
+                value={form.message}
+              />
+            </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                <Field id="service-contactNumber" label="Contact number">
-                  <input
-                    autoComplete="tel"
-                    className={inputClass}
-                    id="service-contactNumber"
-                    name="contactNumber"
-                    onChange={handleChange}
-                    required
-                    type="tel"
-                    value={form.contactNumber}
-                  />
-                </Field>
-                <Field id="service-serialNumber" label="Serial number">
-                  <input
-                    className={inputClass}
-                    id="service-serialNumber"
-                    name="serialNumber"
-                    onChange={handleChange}
-                    required
-                    type="text"
-                    value={form.serialNumber}
-                  />
-                </Field>
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-2">
-                <Field id="service-instrumentName" label="Instrument name">
-                  <input
-                    className={inputClass}
-                    id="service-instrumentName"
-                    name="instrumentName"
-                    onChange={handleChange}
-                    required
-                    type="text"
-                    value={form.instrumentName}
-                  />
-                </Field>
-                <Field id="service-warranty" label="Under warranty?">
-                  <select
-                    className={inputClass}
-                    id="service-warranty"
-                    name="warranty"
-                    onChange={handleChange}
-                    required
-                    value={form.warranty}
-                  >
-                    <option value="">Select</option>
-                    <option value="Yes">Yes</option>
-                    <option value="No">No</option>
-                  </select>
-                </Field>
-              </div>
-
-              <Field id="service-department" label="Department">
-                <input
-                  className={inputClass}
-                  id="service-department"
-                  name="department"
-                  onChange={handleChange}
-                  required
-                  type="text"
-                  value={form.department}
-                />
-              </Field>
-
-              <DexterFormBuddy error={status.type === "error" ? status.message : ""} sending={isSubmitting} sent={status.type === "success"} />
-              <SubmitButton
-                className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 bg-red px-7 text-sm font-semibold text-white shadow-lg shadow-red/15 transition hover:bg-[#a3000e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:cursor-not-allowed disabled:opacity-70"
-                doneLabel="Request sent"
-                sending={isSubmitting}
-                sendingLabel="Submitting..."
-                succeeded={status.type === "success"}
-              >
-                Submit Request
-              </SubmitButton>
-            </form>
+            <SubmitButton
+              className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 bg-red px-7 text-sm font-semibold text-white shadow-lg shadow-red/15 transition hover:bg-[#a3000e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:cursor-not-allowed disabled:opacity-70"
+              doneLabel="Request sent"
+              sending={isSubmitting}
+              sendingLabel="Submitting..."
+              succeeded={status.type === "success"}
+            >
+              Submit Request
+            </SubmitButton>
           </div>
-        </div>
+        </form>
       </div>
     </section>
   );

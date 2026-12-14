@@ -35,8 +35,9 @@ export default function Home() {
           <HomeCampaignSlider curtain initialSlides={stripCampaigns} initialToday={today} />
         </HomeCurtainStage>
         {/* `flask`: each section's landing spot for the sample that travels
-            down the page (FlaskJourney). */}
-        <HomeAboutHero flask />
+            down the page (FlaskJourney). `entrance`: the hero builds itself
+            up as the strip's opening finishes (HeroEntrance.module.css). */}
+        <HomeAboutHero entrance flask />
         <HomeWorkflowWheel flask />
         <HomeAchievements flask />
         {/* <Companies /> */}

@@ -1,0 +1,278 @@
+/*
+ * The homepage hero's entrance (HomeAboutHero `entrance`): once the campaign
+ * strip has shrunk most of the way back from its opening (StripCurtain), the
+ * hero builds itself up: the tag slides in, the 1985 badge opens and pings,
+ * the heading rises word by word with a red sweep over "laboratories.", the
+ * paragraph comes into focus, and the media frame's corners snap in as its
+ * screen powers on and a scan line passes over it. The travelling flask's
+ * drop (FlaskJourney) follows.
+ *
+ * CSS-timed, like the strip, so it plays before any JavaScript has loaded.
+ * Every animated element carries `data-hero-in`: the <head> guard
+ * (LAB_INTRO_SEEN_SCRIPT) switches them off on later visits in the session,
+ * and `data-hero-still` (set by HomeAboutHero) on client-side visits.
+ * Keyframe names start with "heroIn": advanceHeroEntrance finds them by that.
+ *
+ * Only opacity, transforms, filters and clip-paths move, so nothing shifts
+ * the layout, and the 1985 badge is clipped rather than scaled, so the flask
+ * stop under it (FlaskDock) is measured where it really is.
+ */
+
+/* When it starts. No strip opening: at once. */
+.stage {
+  --hero-start: 0.15s;
+}
+
+/* With the strip's opening: when the strip is about three quarters of the way
+   back up, its hold (3.2s, Curtain.module.css `.opening`) + 0.7s. HomeAboutHero
+   pins the value on mount, so the opening ending cannot move it. */
+main:has([data-strip-curtain]) .stage {
+  --hero-start: 3.9s;
+}
+
+/* ---- "About Inkarp" ------------------------------------------------------ */
+.tag {
+  animation: heroInTag 600ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--hero-start)) backwards;
+}
+
+@keyframes heroInTag {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+/* ---- The 1985 badge -------------------------------------------------------- */
+.badge {
+  animation: heroInBadge 850ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--hero-start) + 60ms) backwards;
+}
+
+/* A ring that pings out once the badge is open. */
+.badge::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border: 1.5px solid currentColor;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  animation: heroInPing 950ms cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--hero-start) + 700ms);
+}
+
+@keyframes heroInBadge {
+  from {
+    opacity: 0.2;
+    clip-path: circle(0px at 50% 50%);
+  }
+  to {
+    opacity: 1;
+    /* Well past the badge, so the flask stop under it is never cut off. */
+    clip-path: circle(170px at 50% 50%);
+  }
+}
+
+@keyframes heroInPing {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* ---- The heading, word by word ----------------------------------------------- */
+/* Each word rises out of its own line, as if from behind a mask: the clip
+   stays put while the word moves up through it. Inline blocks wrap like text,
+   so the heading still flows round the badge on phones. */
+.word {
+  display: inline-block;
+  animation: heroInWord 720ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--hero-start) + 150ms + var(--i, 0) * 60ms) backwards;
+}
+
+@keyframes heroInWord {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(-0.3em -0.4em 100% -0.4em);
+  }
+  to {
+    transform: translateY(0);
+    clip-path: inset(-0.3em -0.4em -0.3em -0.4em);
+  }
+}
+
+/* "laboratories.": a red bar sweeps across and the word is there as it leaves. */
+.accent {
+  position: relative;
+  display: inline-block;
+  animation: heroInShow 1ms linear calc(var(--hero-start) + 825ms) backwards;
+}
+
+.accent::after {
+  content: "";
+  position: absolute;
+  inset: 0.1em -0.06em 0.02em;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: heroInSweep 750ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--hero-start) + 450ms);
+}
+
+@keyframes heroInShow {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes heroInSweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  45%,
+  50% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+/* ---- The paragraph comes into focus --------------------------------------------- */
+.lead {
+  animation: heroInLead 800ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--hero-start) + 500ms) backwards;
+}
+
+@keyframes heroInLead {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+}
+
+/* ---- The media frame: corners focus, the screen powers on, a scan passes ------- */
+.frame {
+  animation: heroInFrame 700ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--hero-start) + 120ms) backwards;
+}
+
+/* The red corner marks (Tailwind before:/after: on the frame) snap in from
+   outside, like a camera finding focus. */
+.frame::before {
+  animation: heroInCornerA 600ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--hero-start) + 300ms) backwards;
+}
+
+.frame::after {
+  animation: heroInCornerB 600ms cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--hero-start) + 300ms) backwards;
+}
+
+@keyframes heroInFrame {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes heroInCornerA {
+  from {
+    opacity: 0;
+    transform: translate(-18px, -18px);
+  }
+}
+
+@keyframes heroInCornerB {
+  from {
+    opacity: 0;
+    transform: translate(18px, 18px);
+  }
+}
+
+/* The screen opens from a bright line across its middle. */
+.screen {
+  animation: heroInPower 900ms cubic-bezier(0.7, 0, 0.2, 1) calc(var(--hero-start) + 380ms) backwards;
+}
+
+@keyframes heroInPower {
+  0% {
+    clip-path: inset(50% 0 50% 0);
+    filter: brightness(2.6);
+  }
+  35% {
+    clip-path: inset(49.3% 0 49.3% 0);
+    filter: brightness(2.6);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    filter: brightness(1);
+  }
+}
+
+/* One soft scan line down the screen. Invisible except while it runs. */
+.scan {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  animation: heroInScanFade 1000ms linear calc(var(--hero-start) + 1150ms);
+}
+
+.scan::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 38%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.28) 96%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  transform: translateY(-100%);
+  animation: heroInScan 1000ms cubic-bezier(0.45, 0, 0.55, 1) calc(var(--hero-start) + 1150ms);
+}
+
+@keyframes heroInScanFade {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heroInScan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(265%);
+  }
+}
+
+/* ---- Off ---------------------------------------------------------------------- */
+/* A later visit in the session, reached by a link inside the site. */
+.stage[data-hero-still] [data-hero-in],
+.stage[data-hero-still] [data-hero-in]::before,
+.stage[data-hero-still] [data-hero-in]::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage [data-hero-in],
+  .stage [data-hero-in]::before,
+  .stage [data-hero-in]::after {
+    animation: none !important;
+  }
+}

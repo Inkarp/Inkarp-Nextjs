@@ -1,15 +1,5 @@
-import AwardsRecognition from"@/components/about/AwardsRecognition";
-import PageBreadcrumbs, { BreadcrumbJsonLd } from"@/components/common/PageBreadcrumbs";
-import { buildPageMetadata } from"@/data/pageSeo";
-
-export const metadata = buildPageMetadata("/awards");
+import { redirect } from "next/navigation";
 
 export default function AwardsAndRecognitionsPage() {
-  return (
-    <>
-      <BreadcrumbJsonLd path="/awards" />
-      <PageBreadcrumbs path="/awards" />
-      <AwardsRecognition />
-    </>
-  );
+  redirect("/our-story");
 }

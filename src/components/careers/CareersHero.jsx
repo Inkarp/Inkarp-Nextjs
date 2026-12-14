@@ -35,10 +35,7 @@ const TEAM = [
     role: "Service Manager",
     quote: "21 years of growth and lasting relationships. Thankful for trust and support; excited for more milestones.",
   },
-  { name: "Dasari Raju", quote: "Inkarp isn't just a workplace - it's where passion meets purpose." },
-  { name: "Praneeth", quote: "You're encouraged to grow - not just in role, but in vision." },
   { name: "Sharath", quote: "Ownership, learning, and impact are part of everyday work." },
-  { name: "Pavan", quote: "A culture that listens, trusts, and enables you to do your best work." },
   { name: "Sanghavi", quote: "We celebrate ideas and encourage experimentation." },
   { name: "Apoorva", quote: "Growth here isn't a buzzword - it's a roadmap." },
 ];
@@ -55,7 +52,6 @@ const DWELL_MS = 6500;
 
 const pad = (value) => String(value).padStart(2, "0");
 
-// "D. Saritha" → DS, "I. Hari Krishna" → IK, "Praneeth" → PR.
 function initials(name) {
   const words = name.replace(/\./g, " ").split(/\s+/).filter(Boolean);
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();

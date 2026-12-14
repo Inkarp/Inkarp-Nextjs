@@ -31,10 +31,6 @@ export const siteConfig = {
           label: "Our Story",
           href: "/our-story",
         },
-        {
-          label: "Awards and Recognitions",
-          href: "/awards",
-        },
       ],
     },
     {

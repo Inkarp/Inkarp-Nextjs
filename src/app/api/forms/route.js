@@ -46,7 +46,11 @@ const FORM_LABELS = {
 
 const REQUIRED_FIELDS = {
   contact: ["name", "email", "phone", "inquiryType"],
-  service: ["customerName", "companyName", "contactNumber", "serialNumber", "instrumentName", "warranty", "department"],
+  service: [
+    "customerName", "companyName", "designation", "department", "contactNumber", "email",
+    "country", "state", "city", "instrumentName", "selectedModel", "serialNumber",
+    "poDate", "purchaseDate",
+  ],
   webinar: ["name", "email", "contact", "companyName", "department", "designation", "country", "state", "city"],
   catalyst: ["name", "email", "institutionName", "mobileNumber"],
   feedback: ["name", "email", "interests"],

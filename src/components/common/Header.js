@@ -122,7 +122,6 @@ export default function Header() {
   const headerSpacerHeightRef = useRef(124);
   const topLinks = [
     { label: "Our Story", href: "/our-story" },
-    { label: "Awards and Recognitions", href: "/awards" },
     { label: "Service", href: "/service" },
     { label: "Careers", href: "/careers" },
   ];
@@ -549,7 +548,7 @@ export default function Header() {
             })}
           </ul>
 
-          {/* Our Story, Awards, Service, Careers otherwise only live in the top
+          {/* Our Story, Service, Careers otherwise only live in the top
               utility bar, which collapses on scroll — surface them here too so
               they stay reachable on mobile no matter where you've scrolled. */}
           <div className="mt-3 border-t border-line-light pt-3">

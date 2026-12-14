@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import curtain from "./Curtain.module.css";
 import CurtainTab from "./CurtainTab";
 import { setStripTop } from "./curtainStage";
+import { advanceHeroEntrance } from "./heroEntrance";
 import { LAB_INTRO_STORAGE_KEY } from "./labIntroSession";
 
 // A drag counts once the tab has moved this far (shorter is a tap).
@@ -98,11 +99,16 @@ export default function StripCurtain({ curtain: enabled = false, empty = false, 
     body.dataset.labIntro = "playing";
 
     // Shrink now: jump to the end of the hold (already shrinking: let it finish).
+    // The hero's entrance, timed off the same hold, moves on with it.
     const shrink = () => {
       const running = openingAnimation(strip);
       if (!running) return;
       const { delay } = running.effect.getTiming();
-      if (running.currentTime < delay) running.currentTime = delay;
+      if (running.currentTime < delay) {
+        const skipped = delay - running.currentTime;
+        running.currentTime = delay;
+        advanceHeroEntrance(skipped);
+      }
     };
     const onKeyDown = () => shrink();
     const onScroll = () => {
@@ -145,6 +151,17 @@ export default function StripCurtain({ curtain: enabled = false, empty = false, 
     // Runs once: when the opening ends, `opening` turns false and nothing restarts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The page was rendered with a strip, but this browser finds none for today
+  // (an hourly page just after a campaign ended, a preview link): nothing is
+  // left to open, so the hero's entrance need not wait for it.
+  useEffect(() => {
+    if (!empty) return;
+    const animation = openingAnimation(sectionRef.current);
+    if (!animation) return;
+    const { delay } = animation.effect.getTiming();
+    if (animation.currentTime < delay) advanceHeroEntrance(delay - animation.currentTime);
+  }, [empty, sectionRef]);
 
   // ---- The pull ---------------------------------------------------------------
   // How far the tab travels from the strip's bottom edge to the screen's.
@@ -304,6 +321,9 @@ export default function StripCurtain({ curtain: enabled = false, empty = false, 
     <section
       {...sectionProps}
       className={classes}
+      // Fixed for the page's life: the hero's entrance waits for the opening
+      // when the strip is a curtain (HeroEntrance.module.css).
+      data-strip-curtain={enabled && !empty ? "" : undefined}
       data-strip-opening={opening ? "" : undefined}
       ref={sectionRef}
     >

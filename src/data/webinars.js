@@ -1507,48 +1507,6 @@ export const webinars = [
 </div>
 `,
   },
-  {
-    id: 40,
-    title: "Automated Late-Stage DoE and Kinetics",
-    description: "Turning experimental procedures into robot-ready files for the Chemspeed FLEX AUTOPLANT",
-    date1: "December 15 | 09:30 PM IST",
-    date: "2026-12-15",
-    img: CHEMSPEED_LOGO,
-    details: `
-<div class="space-y-4">
-  <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">
-    Automated Late-Stage DoE and Kinetics
-  </p>
-
-  <p class="text-sm sm:text-base text-zinc-800">
-    Late-stage process development is where lab automation has had the hardest time. The experiments process chemists and engineers rely on are difficult to turn into methods a robot can run reliably.
-  </p>
-
-  <p class="text-sm sm:text-base text-zinc-800">
-    Join this Chemspeed webinar as Andrew Kukor, Automation Scientist in Takeda's Synthetic Molecule Process Development group, and Andres M. Bran from b12 Labs show how b12 Labs' automation copilot, Cobalt, turns experimental procedures into files that run directly on a Chemspeed FLEX AUTOPLANT. Moderated by Dragan Miladinov, Chemspeed.
-  </p>
-
-  <div class="bg-red-50 border border-[#E63946]/20 rounded-xl p-4 shadow-sm">
-    <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">Why attend?</p>
-    <ul class="space-y-2 text-sm sm:text-base text-zinc-800">
-      <li>How non-automation scientists can run the FLEX AUTOPLANT alongside established DoE workflows in Mettler Toledo EasyMax reactors</li>
-      <li>A Buchwald-Hartwig amination and a reactive crystallization, each run with both automated and conventional workflows</li>
-      <li>Kinetic profiles from sampling at several timepoints, compared across the two reactor platforms</li>
-      <li>How b12 Labs' plate-design tool, Palladium, moves higher-throughput cross-coupling screens earlier in development</li>
-    </ul>
-  </div>
-
-  <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
-    <p class="font-semibold text-zinc-900 text-sm sm:text-base mb-2">Event Details:</p>
-    <ul class="space-y-1 text-sm sm:text-base text-zinc-800">
-      <li><strong>15 December 2026</strong></li>
-      <li><strong>09:30 PM IST</strong></li>
-      <li><strong>Live Webinar</strong></li>
-    </ul>
-  </div>
-</div>
-`,
-  },
 ];
 
 function getDateStrings(webinarOrDate) {

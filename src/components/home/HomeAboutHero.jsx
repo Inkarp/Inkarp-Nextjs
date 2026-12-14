@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FiActivity, FiArrowRight, FiCalendar, FiCheck, FiCpu, FiDroplet, FiMapPin, FiSearch } from "react-icons/fi";
 import { FaDna, FaFlask } from "react-icons/fa6";
 import { HiSparkles } from "react-icons/hi2";
 import FlaskDock from "./FlaskDock";
+import fx from "./HeroEntrance.module.css";
+import { HERO_ENTRANCE_STORAGE_KEY, LAB_INTRO_STORAGE_KEY } from "./labIntroSession";
 import RecTag from "./RecTag";
 import { featuredEvent } from "@/data/events";
 
@@ -253,10 +255,30 @@ function SlideWorkflow() {
 }
 */
 
+/** The heading's words, each rising on its own (HeroEntrance.module.css `.word`). */
+function RisingWords({ text, from = 0 }) {
+  const words = text.split(" ");
+  return words.map((word, index) => (
+    <span key={index}>
+      <span className={fx.word} data-hero-in="" style={{ "--i": from + index }}>
+        {word}
+      </span>
+      {index < words.length - 1 ? " " : null}
+    </span>
+  ));
+}
+
 // `flask`: the homepage's first landing spot for its travelling sample
 // (FlaskJourney): on wide screens in the space under the 1985 badge, on
-// narrower ones under the intro.
-function SlideAbout({ flask = false }) {
+// narrower ones under the intro. `entrance`: the hero builds itself up once
+// the strip's opening is nearly over (HeroEntrance.module.css).
+function SlideAbout({ flask = false, entrance = false }) {
+  // Only with `entrance`: the class that animates it and the marker the
+  // <head> guard uses to switch it off.
+  const fxIn = (name) => (entrance ? { className: fx[name], "data-hero-in": "" } : {});
+  const withFx = (name, className) => (entrance ? `${className} ${fx[name]}` : className);
+  const inAttr = entrance ? { "data-hero-in": "" } : {};
+
   return (
     <div className="bg-white px-4 pb-8 pt-5 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1280px]">
@@ -266,7 +288,10 @@ function SlideAbout({ flask = false }) {
                 heading's lower lines run full width beneath it. From sm the
                 badge leads the row. */}
             <div className="mb-4 flow-root sm:mb-6 sm:flex sm:items-start sm:gap-6">
-              <div className="relative float-right mb-1 ml-3 flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border-[1.5px] border-red text-center text-red sm:float-none sm:mb-0 sm:ml-0 sm:h-[104px] sm:w-[104px]">
+              <div
+                className={withFx("badge", "relative float-right mb-1 ml-3 flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full border-[1.5px] border-red text-center text-red sm:float-none sm:mb-0 sm:ml-0 sm:h-[104px] sm:w-[104px]")}
+                {...inAttr}
+              >
                 {/* The dashed ring turns slowly; its dot rides on the outer circle. */}
                 <div aria-hidden="true" className="absolute inset-2 rounded-full border border-dashed border-red/40 motion-safe:animate-[hvc-spin_24s_linear_infinite]">
                   <span className="absolute -top-[13px] left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-red ring-2 ring-white" />
@@ -285,18 +310,31 @@ function SlideAbout({ flask = false }) {
                 ) : null}
               </div>
               <div className="sm:min-w-0 sm:flex-1">
-                <RecTag>About Inkarp</RecTag>
+                <RecTag {...fxIn("tag")}>About Inkarp</RecTag>
                 {/* Page-level h1 — the only one on the homepage. Every other
                     section heads with an h2. */}
                 <h1 className="text-[32px] font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
-                  Four decades of supporting
-                  <br />
-                  India&apos;s <em className="italic text-red">laboratories.</em>
+                  {entrance ? (
+                    <>
+                      <RisingWords text="Four decades of supporting" />
+                      <br />
+                      <RisingWords from={4} text={"India's"} />{" "}
+                      <em className="italic text-red">
+                        <span className={fx.accent} data-hero-in="">laboratories.</span>
+                      </em>
+                    </>
+                  ) : (
+                    <>
+                      Four decades of supporting
+                      <br />
+                      India&apos;s <em className="italic text-red">laboratories.</em>
+                    </>
+                  )}
                 </h1>
               </div>
             </div>
 
-            <p className="max-w-[520px] text-base leading-relaxed text-ink-soft sm:my-4 sm:text-lg">
+            <p className={withFx("lead", "max-w-[520px] text-base leading-relaxed text-ink-soft sm:my-4 sm:text-lg")} {...inAttr}>
               Since 1985, Inkarp has helped Indian laboratories move from scientific need to
               supported use — bringing together global principals, product lines, application
               guidance, installation support, and service across India.
@@ -308,9 +346,17 @@ function SlideAbout({ flask = false }) {
 
           </div>
 
-          <div className="relative w-full border border-line-light bg-parchment-alt p-3 before:absolute before:left-[-1px] before:top-[-1px] before:h-4 before:w-4 before:border-l-[1.5px] before:border-t-[1.5px] before:border-red before:content-[''] after:absolute after:bottom-[-1px] after:right-[-1px] after:h-4 after:w-4 after:border-b-[1.5px] after:border-r-[1.5px] after:border-red after:content-[''] sm:p-4">
-            <div className="relative aspect-video w-full overflow-hidden border border-line-light bg-black" data-hero-media="">
+          <div
+            className={withFx("frame", "relative w-full border border-line-light bg-parchment-alt p-3 before:absolute before:left-[-1px] before:top-[-1px] before:h-4 before:w-4 before:border-l-[1.5px] before:border-t-[1.5px] before:border-red before:content-[''] after:absolute after:bottom-[-1px] after:right-[-1px] after:h-4 after:w-4 after:border-b-[1.5px] after:border-r-[1.5px] after:border-red after:content-[''] sm:p-4")}
+            {...inAttr}
+          >
+            <div
+              className={withFx("screen", "relative aspect-video w-full overflow-hidden border border-line-light bg-black")}
+              data-hero-media=""
+              {...inAttr}
+            >
               <HeroMediaCarousel />
+              {entrance ? <span aria-hidden="true" className={fx.scan} data-hero-in="" /> : null}
             </div>
           </div>
         </div>
@@ -468,8 +514,73 @@ function SlideAnalytica() {
 
 const SLIDES = [SlideAbout];
 
-export default function HomeAboutHero({ flask = false }) {
+// Whether this page has already shown the hero (a client-side visit back to
+// the homepage keeps the same JavaScript, so this outlives the component).
+let heroShownInThisDocument = false;
+
+const sessionFlag = (key) => {
+  try {
+    return Boolean(window.sessionStorage.getItem(key));
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * `entrance` (homepage): the hero builds itself up once per browser session,
+ * as the strip's opening finishes, or at once without one
+ * (HeroEntrance.module.css). On the first load the CSS and the <head> guard
+ * decide; on a visit by a link inside the site, this does.
+ */
+function useHeroEntrance(entrance, stageRef) {
+  const decisionRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!entrance || !stageRef.current) return;
+    const stage = stageRef.current;
+    // Decided once: React's dev mode runs this twice, and the second run
+    // would find the session flag set.
+    if (decisionRef.current === null) {
+      const landing = performance.getEntriesByType?.("navigation")?.[0];
+      const openedHere =
+        !heroShownInThisDocument && (!landing || new URL(landing.name).pathname === window.location.pathname);
+      heroShownInThisDocument = true;
+      if (openedHere) {
+        // Pin the start (with or without the strip's opening), so the opening
+        // ending later cannot move it.
+        const playing = (stage.getAnimations?.({ subtree: true }) ?? []).some((animation) =>
+          animation.animationName?.includes("heroIn"),
+        );
+        decisionRef.current = {
+          play: playing,
+          start: window.getComputedStyle(stage).getPropertyValue("--hero-start").trim(),
+        };
+      } else {
+        // No strip opening on these visits: at once, if not seen this session.
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        decisionRef.current = {
+          play: !reducedMotion && !sessionFlag(HERO_ENTRANCE_STORAGE_KEY) && !sessionFlag(LAB_INTRO_STORAGE_KEY),
+          start: "0.15s",
+        };
+      }
+      if (decisionRef.current.play) {
+        try {
+          window.sessionStorage.setItem(HERO_ENTRANCE_STORAGE_KEY, "1");
+        } catch {
+          // Private mode: it plays again on the next visit.
+        }
+      }
+    }
+    const { play, start } = decisionRef.current;
+    if (play && start) stage.style.setProperty("--hero-start", start);
+    if (!play) stage.setAttribute("data-hero-still", "");
+  }, [entrance, stageRef]);
+}
+
+export default function HomeAboutHero({ flask = false, entrance = false }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const stageRef = useRef(null);
+  useHeroEntrance(entrance, stageRef);
 
   useEffect(() => {
     if (SLIDES.length < 2) {
@@ -486,9 +597,15 @@ export default function HomeAboutHero({ flask = false }) {
   const ActiveSlide = SLIDES[activeIndex];
 
   return (
-    <section className="relative" id="about" data-reveal>
-      <div key={activeIndex} className="animate-[hvc-fade_500ms_ease]">
-        <ActiveSlide flask={flask} />
+    <section
+      className={entrance ? `relative ${fx.stage}` : "relative"}
+      id="about"
+      ref={stageRef}
+      // With its own entrance the hero skips the page-wide fade-in on scroll.
+      {...(entrance ? { "data-hero-entrance": "", "data-scroll-skip": "" } : { "data-reveal": "" })}
+    >
+      <div key={activeIndex} className={entrance ? undefined : "animate-[hvc-fade_500ms_ease]"}>
+        <ActiveSlide entrance={entrance} flask={flask} />
       </div>
 
       {SLIDES.length > 1 ? (

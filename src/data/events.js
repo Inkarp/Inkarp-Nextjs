@@ -152,13 +152,8 @@ export const events = [
     date: "2025-07-25",
     collageImage: `${COLLAGE}/PurifyEvent.webp`,
   },
-  {
-    id: 17,
-    image: `${IMG}/EventNew1.jpg`,
-    date: "2025-09-18",
-    formLink: "https://mmiconnect.in/ile-hyd-2025/visitor/registration?source=website",
-    collageImage: `${COLLAGE}/HitexBeing.webp`,
-  },
+  // Event 17 (Being's own stand at Analytica Hyderabad 2025, Hall 4 Booth B61)
+  // moved to the Being site's events on 14 Dec 2026.
   {
     id: 18,
     image: `${IMG}/EventNew2.jpg`,
@@ -239,8 +234,8 @@ export const events = [
   {
     // Invitation poster laid out like the analytica 2026 one above (EventNew9),
     // made 7 Nov 2026 from the banner's stall render (pmec-2026-stall.webp),
-    // the PMEC India logo and the details in `bannerEvent` below. Add a
-    // `collageImage` of the stand after the show.
+    // the PMEC India logo and the details in `bannerEvent` below. The hover
+    // collage of the stand is the old site's (PmecIndia2026.webp, 3 Dec 2026).
     id: 26,
     category: "Exhibition",
     title: "PMEC India 2026 – Greater Noida",
@@ -248,6 +243,7 @@ export const events = [
       "Date: 24th - 26th November 2026\nLocation: Hall 5, Stall No. 5F12, India Exposition Mart Limited (IEML), Greater Noida, Delhi NCR",
     image: `${IMG}/EventNew10.webp`,
     date: "2026-11-26",
+    collageImage: `${COLLAGE}/PmecIndia2026.webp`,
   },
 ];
 

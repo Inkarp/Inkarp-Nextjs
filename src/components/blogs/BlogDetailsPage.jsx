@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiChevronDown } from "react-icons/fi";
 import { formatPostDate, posts, toParagraphs } from "@/data/blogs";
+import { blogPrincipals } from "@/data/blogPrincipals";
 import { collectTracking } from "@/lib/browserTracking";
 import SubmitButton from "@/components/common/SubmitButton";
 
@@ -23,15 +24,18 @@ function initials(name) {
     .toUpperCase();
 }
 
-// Posts about the same instrument (same cover photo) or sharing topic tags come
-// first; the newest posts fill any remaining places.
+// Posts about the same principal come first (within them, the same instrument,
+// i.e. the same cover photo, or shared topic tags first); the newest posts fill
+// any remaining places.
 function getRelatedPosts(post, limit = RELATED_COUNT) {
   const ownTags = new Set((post.tags ?? []).map((tag) => tag.toLowerCase()));
+  const ownPrincipal = blogPrincipals[post.slug];
   return posts
     .filter((other) => other.slug !== post.slug)
     .map((other) => ({
       other,
       score:
+        (ownPrincipal && blogPrincipals[other.slug] === ownPrincipal ? 10 : 0) +
         (post.image && other.image === post.image ? 3 : 0) +
         (other.tags ?? []).filter((tag) => ownTags.has(tag.toLowerCase())).length,
     }))
@@ -435,11 +439,11 @@ export default function BlogDetailsPage({ post }) {
           </article>
 
           {relatedPosts.length ? (
-            <aside aria-labelledby="related-blogs" className="mx-auto mt-14 w-full max-w-[880px] xl:mt-0 xl:max-w-none">
+            <aside aria-labelledby="other-blogs" className="mx-auto mt-14 w-full max-w-[880px] xl:mt-0 xl:max-w-none">
               <div className="xl:sticky xl:top-28">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">Keep reading</p>
-                <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-950" id="related-blogs">
-                  Related blogs
+                <h2 className="mt-2 text-xl font-semibold tracking-tight text-slate-950" id="other-blogs">
+                  Read other blogs
                 </h2>
                 <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3 xl:grid-cols-1">
                   {relatedPosts.map((related) => (

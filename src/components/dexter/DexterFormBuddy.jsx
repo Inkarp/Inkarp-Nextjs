@@ -29,7 +29,7 @@ const isFilled = (field, form) => {
  * form that checks its own fields (no `required` attributes) passes
  * `complete` instead.
  */
-export default function DexterFormBuddy({ sending = false, sent = false, error = "", complete: completeFromForm, className = "" }) {
+export default function DexterFormBuddy({ sending = false, sent = false, error = "", complete: completeFromForm, className = "", avatarSize = 44 }) {
   const ref = useRef(null);
   const [focused, setFocused] = useState(false);
   const [complete, setComplete] = useState(false);
@@ -83,7 +83,7 @@ export default function DexterFormBuddy({ sending = false, sent = false, error =
 
   return (
     <div aria-live="polite" className={`flex items-center gap-3 ${className}`} ref={ref}>
-      <DexterAvatar key={mood} mood={mood} size={44} />
+      <DexterAvatar key={mood} mood={mood} size={avatarSize} />
       <p className="min-w-0 text-[13.5px] leading-snug text-ink-soft">
         {line}
         {fix && !sending && !sent && !error ? (

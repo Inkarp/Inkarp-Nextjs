@@ -207,10 +207,6 @@ function TipsSlider({ selectedProduct }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [total]);
 
-  useEffect(() => {
-    setIdx(0);
-  }, [selectedProduct]);
-
   return (
     <div className="relative border border-line-light bg-white p-4 md:p-6">
       <div className="mb-3">
@@ -334,36 +330,8 @@ export default function ProductHandlingGuide({ flask = false } = {}) {
             </div>
           </div>
 
-          {/* Dr. Dexter + slider */}
-          <div className="lg:col-span-9">
-            <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <div className="flex h-full w-full flex-col items-center justify-center border border-line-light bg-white p-4">
-                  <div className="relative h-40 w-full">
-                    <Image
-                      alt="Dr. Dexter"
-                      className="object-contain"
-                      fill
-                      sizes="240px"
-                      src="/assets/home/Dexter-2.0.gif"
-                      unoptimized
-                    />
-                  </div>
-                  <div className="mt-3 text-center">
-                    <p className="text-sm font-semibold text-red sm:text-base">
-                      Dr. Dexter&apos;s
-                    </p>
-                    <p className="text-sm italic text-ink-soft sm:text-base">
-                      Product Handling Tips
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-8">
-                <TipsSlider selectedProduct={selectedProduct} />
-              </div>
-            </div>
+          <div className="min-w-0 lg:col-span-9">
+            <TipsSlider key={selectedProduct.name} selectedProduct={selectedProduct} />
           </div>
         </div>
       </div>

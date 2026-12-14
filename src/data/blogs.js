@@ -2427,10 +2427,6 @@ const rawPosts = [
       },
       {
         "type": "text",
-        "content": "This experiment aims to perform the Kolbe-Schmitt reaction on resorcinol\n(1,3-dihydroxybenzene) to yield β-resorcylic acid (2,4-hydroxybenzoic acid) through\ncarboxylation in an aqueous sodium bicarbonate solution. The product is\nsubsequently analyzed using benchtop NMR spectroscopy, including HSQC NMR\nexperiments, to elucidate molecular structure and couplings in aromatic\ncompounds. This experiment provides students with hands-on experience in spectral\nanalysis and dynamic insights into the behavior of organic compounds through\nspectroscopy."
-      },
-      {
-        "type": "text",
         "heading": "The Power of FT-NIR Spectroscopy in Edible Oil Analysis",
         "content": "Near-infrared spectroscopy is a well-established technique in agriculture, and its adoption in the food industry is growing. FT-NIR spectroscopy, pioneered by Bruker Optics, offers a non-destructive testing solution for analyzing both liquid and solid samples. Unlike traditional wet-chemical or chromatographic methods, which are time-consuming and require hazardous solvents, FT-NIR analyzers provide a safer, faster alternative. These systems deliver precise results without sample preparation, reducing costs and environmental impact, making them ideal for the edible oil industry."
       },

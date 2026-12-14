@@ -76,11 +76,11 @@ export default function HeaderSearchModal({ isOpen, onClose }) {
               Inkarp finder
             </p>
             <h2 className="mt-2 text-4xl font-bold text-ink sm:text-6xl">
-              Search products
+              Search products and blogs
             </h2>
           </div>
           <p className="max-w-sm text-sm font-medium leading-6 text-ink-soft">
-            Products, principals, applications, industries
+            Products, principals, applications, industries and blog articles
           </p>
         </div>
 

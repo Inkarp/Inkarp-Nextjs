@@ -435,7 +435,7 @@ export default function Header() {
 
               <div className="mx-3 hidden w-px bg-zinc-200 xl:block 2xl:mx-6" />
               <button
-                aria-label="Search products"
+                aria-label="Search products and blogs"
                 className="inline-flex h-12 w-12 items-center justify-center text-2xl text-[#071f3d] transition hover:text-rose-700"
                 onClick={() => setIsSearchOpen(true)}
                 type="button"
@@ -458,7 +458,7 @@ export default function Header() {
               <ProductProfileDownloadButton href={productProfileUrl} variant="icon" />
 
               <button
-                aria-label="Search products"
+                aria-label="Search products and blogs"
                 className="inline-flex size-11 items-center justify-center rounded-lg border border-line-light bg-parchment text-xl text-ink-soft transition hover:border-rose-300 hover:text-rose-700"
                 onClick={() => setIsSearchOpen(true)}
                 type="button"

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiSearch } from "react-icons/fi";
-import { posts } from "@/data/blogs";
+import { searchPosts } from "@/lib/blogSearch";
 
 // A multiple of the 3- and 2-column grids, so each batch fills its rows.
 const PAGE_SIZE = 12;
@@ -92,13 +92,15 @@ export default function BlogsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const loadMoreRef = useRef(null);
 
-  const filteredPosts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return posts.filter((post) => {
-      if (!query) return true;
-      return [post.title, post.excerpt, ...(post.tags || [])].join(" ").toLowerCase().includes(query);
-    });
-  }, [searchQuery]);
+  // /blogs?q=… (the header search's "See all" link) opens with that search filled
+  // in. Read after load because the page itself is static, the same for every visitor.
+  useEffect(() => {
+    const linked = new URLSearchParams(window.location.search).get("q")?.trim();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL on load
+    if (linked) setSearchQuery(linked);
+  }, []);
+
+  const filteredPosts = useMemo(() => searchPosts(searchQuery), [searchQuery]);
 
   const visiblePosts = filteredPosts.slice(0, visibleCount);
   const hasMore = visibleCount < filteredPosts.length;
@@ -125,7 +127,7 @@ export default function BlogsPage() {
         <div className="mb-10 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm" data-reveal>
           <label className="relative block w-full">
             <FiSearch className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-            <input aria-label="Search articles" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:ring-4 focus:ring-slate-900/10" onChange={(event) => { setSearchQuery(event.target.value); setVisibleCount(PAGE_SIZE); }} placeholder="Search articles and topics" type="search" value={searchQuery} />
+            <input aria-label="Search articles" className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:ring-4 focus:ring-slate-900/10" onChange={(event) => { setSearchQuery(event.target.value); setVisibleCount(PAGE_SIZE); }} placeholder="Search by topic, product or brand" type="search" value={searchQuery} />
           </label>
         </div>
 

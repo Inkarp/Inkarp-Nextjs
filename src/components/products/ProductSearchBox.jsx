@@ -84,6 +84,30 @@ function ProductResultLink({ product, compact = false, onDark = false, onClose }
   );
 }
 
+// A blog post in the header search, styled like the product cards beside it.
+function BlogResultLink({ post, onClose }) {
+  return (
+    <Link
+      className="group block border border-zinc-200 bg-white p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)] outline-none transition duration-200 hover:-translate-y-0.5 hover:border-red/40 hover:shadow-[0_20px_44px_rgba(15,23,42,0.12)] focus-visible:ring-2 focus-visible:ring-red/40"
+      href={post.href}
+      onClick={onClose}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <p className="line-clamp-2 text-sm font-semibold leading-5 text-ink group-hover:text-red">
+          {post.title}
+        </p>
+        <FiArrowUpRight className="mt-0.5 shrink-0 text-lg text-red opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+      </div>
+      {post.excerpt ? (
+        <p className="mt-2 line-clamp-2 text-xs leading-5 text-ink-soft">{post.excerpt}</p>
+      ) : null}
+      <p className="mt-3 inline-flex bg-parchment-alt px-2.5 py-1 text-xs font-semibold text-ink-soft">
+        Blog{post.principal ? ` · ${post.principal}` : ""}
+      </p>
+    </Link>
+  );
+}
+
 function SearchStatus({ className = "", failed }) {
   return (
     <p className={`text-sm text-ink-soft ${className}`}>
@@ -113,6 +137,9 @@ export default function ProductSearchBox({
   const canSubmit = trimmedQuery.length === 0 || trimmedQuery.length >= 2;
 
   const [results, setResults] = useState([]);
+  // Blog posts for the same query; only the fullscreen (header) search asks for them.
+  const [blogs, setBlogs] = useState([]);
+  const [blogTotal, setBlogTotal] = useState(0);
   const [searching, setSearching] = useState(false);
   const [searchFailed, setSearchFailed] = useState(false);
   // Guards against an older, slower response overwriting a newer one.
@@ -121,6 +148,8 @@ export default function ProductSearchBox({
   useEffect(() => {
     if (!submittedQuery) {
       setResults([]);
+      setBlogs([]);
+      setBlogTotal(0);
       setSearchFailed(false);
       return undefined;
     }
@@ -133,18 +162,22 @@ export default function ProductSearchBox({
     setSearchFailed(false);
 
     fetch(
-      `/api/search?q=${encodeURIComponent(submittedQuery)}&limit=${isHeader ? 6 : 12}`,
+      `/api/search?q=${encodeURIComponent(submittedQuery)}&limit=${isHeader ? 6 : 12}${isFullscreen ? "&blogs=1" : ""}`,
       { signal: controller.signal }
     )
       .then((response) => (response.ok ? response.json() : Promise.reject(response)))
       .then((data) => {
         if (requestRef.current !== ticket) return;
         setResults(data.results ?? []);
+        setBlogs(data.blogs ?? []);
+        setBlogTotal(data.blogTotal ?? 0);
         logSearch({ query: submittedQuery, resultsCount: data.total ?? 0 });
       })
       .catch((error) => {
         if (error?.name === "AbortError" || requestRef.current !== ticket) return;
         setResults([]);
+        setBlogs([]);
+        setBlogTotal(0);
         setSearchFailed(true);
       })
       .finally(() => {
@@ -152,7 +185,7 @@ export default function ProductSearchBox({
       });
 
     return () => controller.abort();
-  }, [isHeader, submittedQuery]);
+  }, [isFullscreen, isHeader, submittedQuery]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -177,7 +210,7 @@ export default function ProductSearchBox({
                   <FiSearch aria-hidden="true" />
                 </span>
                 <input
-                  aria-label="Search products"
+                  aria-label="Search products and blogs"
                   autoComplete="off"
                   autoFocus
                   className="h-14 w-full min-w-0 bg-transparent text-xl font-semibold text-ink caret-red outline-none placeholder:text-ink-soft/55 sm:text-2xl"
@@ -249,13 +282,45 @@ export default function ProductSearchBox({
               </div>
             ) : searching || searchFailed ? (
               <SearchStatus className="mt-5" failed={searchFailed} />
-            ) : (
+            ) : blogs.length ? (
+              <p className="mt-5 text-sm text-ink-soft">No products match this search.</p>
+            ) : null}
+
+            {/* Blogs follow the products. When no product matches, they still come
+                before the "no product match" form, so they aren't pushed below it. */}
+            {blogs.length ? (
+              <div className="mt-6 border-t border-line-light pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm font-medium text-ink-soft">
+                    Related blogs for{" "}
+                    <span className="font-semibold text-ink">{submittedQuery}</span>
+                  </p>
+                  {blogTotal > blogs.length ? (
+                    <Link
+                      className="inline-flex items-center gap-1.5 border border-rose-200 px-3 py-2 text-sm font-semibold text-red outline-none transition hover:bg-rose-100 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-red/40"
+                      href={`/blogs?q=${encodeURIComponent(submittedQuery)}`}
+                      onClick={onClose}
+                    >
+                      See all {blogTotal} blogs
+                      <FiArrowUpRight aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </div>
+                <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  {blogs.map((post) => (
+                    <BlogResultLink key={post.slug} onClose={onClose} post={post} />
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {!results.length && !searching && !searchFailed ? (
               <SearchNoResultsForm
-                className="mt-5"
+                className={blogs.length ? "mt-6" : "mt-5"}
                 query={submittedQuery}
                 source="Global fullscreen no-result search"
               />
-            )}
+            ) : null}
           </div>
         ) : null}
       </div>

@@ -1,0 +1,381 @@
+/* Option C, the departure board. Dark on purpose: a split-flap board in a
+   dim hall. The server HTML has every letter in place; the script only spins
+   them once the board is on screen, and moves the belt on large screens. */
+
+.root {
+  --hall: #121214;
+  --panel: #0a0a0b;
+  --cell: #1d1d20;
+  --cell-line: #050506;
+  --flap-ink: #f3f3f3;
+  --muted: #8b8d93;
+  --hot: #ff4d5a;
+  background: var(--hall);
+  color: var(--flap-ink);
+}
+
+.hall {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(255, 77, 90, 0.1), transparent 70%),
+    var(--hall);
+}
+
+/* The board */
+.board {
+  border: 1px solid #2a2a2e;
+  background: var(--panel);
+  box-shadow:
+    0 0 0 6px #1a1a1d,
+    0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.boardBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #2a2a2e;
+  padding: 12px 18px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.boardBar > span:first-child {
+  color: #f9c74f;
+}
+
+.boardDot {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #3a3a3f 0 4px, transparent 4px 8px);
+}
+
+.boardBody {
+  display: grid;
+  gap: 24px;
+  padding: 18px;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.row {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.boardLabel {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.word {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.cell {
+  position: relative;
+  display: inline-grid;
+  width: 1.05em;
+  height: 1.5em;
+  place-items: center;
+  border-radius: 3px;
+  background: linear-gradient(#232327 0 50%, var(--cell) 50% 100%);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--flap-ink);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* The hinge across the middle of every flap. */
+.cell::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--cell-line);
+}
+
+.accent .cell {
+  color: var(--hot);
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  border-top: 1px solid #2a2a2e;
+  padding-top: 18px;
+}
+
+.bigLine {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.bigCell {
+  position: relative;
+  display: inline-grid;
+  width: 64px;
+  height: 88px;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(#26262b 0 50%, #1f1f23 50% 100%);
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--hot);
+}
+
+.bigCell::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  background: var(--cell-line);
+}
+
+.countUnit {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--flap-ink);
+}
+
+.liveNow {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--hot);
+}
+
+
+/* The belt of luggage tags */
+.belt {
+  position: relative;
+  border-top: 1px solid #222226;
+  background: var(--hall);
+}
+
+.beltPin {
+  padding: 48px 0 56px;
+}
+
+/* The counter follows the pinned belt only; a swiped row has none. */
+.beltCounter {
+  display: none;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.beltCounter strong {
+  font-size: 22px;
+  color: var(--hot);
+}
+
+.viewport {
+  margin-top: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  margin: 0;
+  padding: 44px 16px 26px;
+  list-style: none;
+}
+
+.tag {
+  display: flex;
+  scroll-snap-align: center;
+}
+
+.tagInner {
+  position: relative;
+  display: flex;
+  width: 220px;
+  flex-direction: column;
+  border-radius: 10px 10px 6px 6px;
+  background: #efe3c8;
+  padding-top: 26px;
+  color: var(--ink);
+  box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.9);
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 0;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+a.tagInner:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.string {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  width: 30px;
+  height: 46px;
+  transform: translateX(-50%);
+  color: #c9b48a;
+}
+
+.hole {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border: 3px solid #d7c49d;
+  border-radius: 999px;
+  background: var(--hall);
+}
+
+.tagHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  background: var(--red);
+  padding: 7px 14px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.tagPhoto {
+  position: relative;
+  display: block;
+  margin: 12px 14px 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.tagFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  border-top: 1px dashed rgba(22, 22, 22, 0.35);
+  padding: 12px 14px 14px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+a.tagInner .tagFoot {
+  color: var(--red);
+}
+
+/* Rollers under the tags, turning with the belt. */
+.rollers {
+  height: 18px;
+  margin: 0 16px;
+  border-top: 2px solid #2c2c31;
+  background: radial-gradient(circle at 12px 9px, #3a3a40 0 5px, #232327 5.5px 7px, transparent 7.5px) 0 0 / 28px 18px repeat-x;
+  background-position-x: var(--belt, 0px);
+}
+
+@media (min-width: 640px) {
+  .cell {
+    font-size: 20px;
+  }
+
+  .row {
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .boardBody {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 26px 28px;
+  }
+
+  .cell {
+    font-size: 24px;
+  }
+
+  .countdown {
+    align-items: center;
+    border-top: 0;
+    border-left: 1px solid #2a2a2e;
+    padding: 0 0 0 28px;
+  }
+}
+
+/* Large screens with motion: pin the belt and run it with the scroll. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .belt {
+    height: 340vh;
+  }
+
+  .beltPin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 24px 0;
+  }
+
+  .beltCounter {
+    display: block;
+  }
+
+  .viewport {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .track {
+    padding-left: max(16px, calc((100% - 1180px) / 2 + 32px));
+    padding-right: max(16px, calc((100% - 1180px) / 2 + 32px));
+    will-change: transform;
+  }
+}

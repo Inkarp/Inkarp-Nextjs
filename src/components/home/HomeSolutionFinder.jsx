@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FiArrowRight, FiArrowUpRight, FiBriefcase, FiCalendar, FiMail, FiMapPin, FiTarget, FiX } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
 import FinderOptionCombobox from "@/components/solution-finder/FinderOptionCombobox";
-import { eventRegistration, registrationOpen } from "@/data/eventRegistration";
+import { openRegistration, registrations } from "@/data/eventRegistration";
 import { pushEvent } from "@/lib/analytics";
 import { collectTracking } from "@/lib/browserTracking";
 import { finderPlacement, finderPrefillForPath } from "@/lib/finderPlacement";
@@ -14,11 +14,12 @@ const PAYLOAD_KEY = "inkarp:solution-finder-payload";
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 const GRADIENT = "bg-[linear-gradient(110deg,#7c3aed,#c026d3_55%,#ec4899)]";
 const EVENTS_PAGE = /^\/events(-preview)?(\/|$)/;
-// Whether registration is open is a matter of the visitor's clock, so the
-// server leaves the events pages' pill out ("pending") and the browser
-// decides; nothing to subscribe to (the show's end only matters on a load).
+// Whether registration is open, and for which show, is a matter of the
+// visitor's clock, so the server leaves the events pages' pill out
+// ("pending") and the browser decides: the open show's name, or "finder";
+// nothing to subscribe to (a show's end only matters on a load).
 const noSubscription = () => () => {};
-const registerChoice = () => (registrationOpen() ? "register" : "finder");
+const registerChoice = () => openRegistration()?.name ?? "finder";
 const registerChoiceOnServer = () => "pending";
 const UNIVERSE_BACKGROUND = "bg-[radial-gradient(circle_at_12%_20%,rgba(168,85,247,.34),transparent_26%),radial-gradient(circle_at_88%_75%,rgba(236,72,153,.26),transparent_28%),linear-gradient(110deg,#100822_0%,#24114a_48%,#0d1938_100%)]";
 const FIELD_SHELL = "flex h-12 items-center rounded-full bg-white/15 px-4 shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_6px_18px_rgba(8,4,24,.16)] ring-1 ring-white/15 backdrop-blur-md transition focus-within:bg-white/22 focus-within:ring-2 focus-within:ring-fuchsia-300/70";
@@ -75,7 +76,8 @@ export default function HomeSolutionFinder() {
   // invites visitors to register instead; after the show it is the finder's
   // again (eventRegistration).
   const pill = useSyncExternalStore(noSubscription, registerChoice, registerChoiceOnServer);
-  const onEventsPage = EVENTS_PAGE.test(pathname) && Boolean(eventRegistration.url);
+  const registration = registrations.find((item) => item.name === pill) ?? null;
+  const onEventsPage = EVENTS_PAGE.test(pathname) && registrations.length > 0;
 
   const stripeRef = useRef(null);
   const institutionRef = useRef(null);
@@ -392,18 +394,18 @@ export default function HomeSolutionFinder() {
     </div>
   ) : null;
 
-  const registerPill = onEventsPage && pill === "register" ? (
+  const registerPill = onEventsPage && registration ? (
     <a
       className="fixed bottom-4 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(110deg,#99000d,#be0010_45%,#e3262f)] px-5 py-3 text-sm font-bold text-white shadow-[0_18px_50px_rgba(190,0,16,0.38)] ring-1 ring-white/20 transition hover:-translate-y-0.5 print:hidden"
       data-floating-widget
-      href={eventRegistration.url}
-      onClick={() => pushEvent("event_register_click", { page: pathname, event: eventRegistration.name })}
+      href={registration.url}
+      onClick={() => pushEvent("event_register_click", { page: pathname, event: registration.name })}
       rel="noopener noreferrer"
       target="_blank"
     >
       <FiCalendar className="animate-pulse" />
       <span className="lg:hidden">Register now</span>
-      <span className="hidden lg:inline">Register now for {eventRegistration.name}</span>
+      <span className="hidden lg:inline">Register now for {registration.name}</span>
       <FiArrowUpRight />
     </a>
   ) : null;

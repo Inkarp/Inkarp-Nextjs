@@ -322,7 +322,10 @@ function LabCard({ title, image, collageImage, date, formLink }) {
 // `list`: how the events below the show are laid out: "grid" (the posters
 // with month and year filters), "timeline", "wall" or "rows" (EventsTimeline,
 // EventsWall, EventsYearRows; previewed on /events-preview/*).
-export default function EventsPage({ list = "grid" }) {
+// `top`: something to show above the list in place of the show banner and its
+// showcase: on /events, the January 2027 expo whose turn it is (ExpoTop);
+// /events-preview/expo-board shows Asia Labex's board ahead of time.
+export default function EventsPage({ list = "grid", top = null }) {
   const [filterMonth, setFilterMonth] = useState("");
   const [filterYear, setFilterYear] = useState("");
   const [upcomingOnly, setUpcomingOnly] = useState(false);
@@ -348,10 +351,14 @@ export default function EventsPage({ list = "grid" }) {
 
   return (
     <main>
-      {/* The next show on its own stage; the recap banner when there is none. */}
-      {bannerEvent ? <StageEventBanner event={bannerEvent} /> : <FeaturedEventBanner />}
-      {/* What is on show at that stall; the stall travels down into it. */}
-      {bannerEvent ? <StallShowcase event={bannerEvent} /> : null}
+      {top ?? (
+        <>
+          {/* The next show on its own stage; the recap banner when there is none. */}
+          {bannerEvent ? <StageEventBanner event={bannerEvent} /> : <FeaturedEventBanner />}
+          {/* What is on show at that stall; the stall travels down into it. */}
+          {bannerEvent ? <StallShowcase event={bannerEvent} /> : null}
+        </>
+      )}
 
       {list === "timeline" ? <EventsTimeline /> : null}
       {list === "wall" ? <EventsWall /> : null}

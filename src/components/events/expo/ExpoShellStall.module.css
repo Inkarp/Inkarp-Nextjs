@@ -1,0 +1,393 @@
+/* The shell stall. The server HTML is the finished stall with the first
+   three instruments up. With motion, CSS builds the drawing as the page opens
+   (about two seconds: floor, back wall, side walls, fascia, lettering,
+   lights), then the first three instruments go up; the script only changes
+   which three are on the wall. Desktop with motion: the stall is only as
+   tall as its content and holds on screen (centred, --pin-top from the
+   script) while 130vh of scrolling passes (the script's SCROLLING query is
+   the same). Reduced motion: no animation at all. */
+
+.root [data-reveal] {
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.root [data-reveal][data-wait] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Drafting paper: a fine grid on the site's light grey. */
+.scene {
+  position: relative;
+  background-color: #f5f5f5;
+  background-image:
+    linear-gradient(rgba(22, 22, 22, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 22, 22, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.pin {
+  padding: 32px 0 36px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 999px;
+  background: rgba(190, 0, 16, 0.08);
+  padding: 0 10px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+
+/* The dates and venue, under the calendar */
+.where {
+  display: grid;
+  max-width: 300px;
+  gap: 8px;
+  border: 1px solid var(--line-light);
+  border-left: 3px solid var(--red);
+  background: #fff;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  box-shadow: 0 12px 24px -20px rgba(22, 22, 22, 0.45);
+}
+
+/* The drawing */
+.draw {
+  fill: none;
+  stroke: #161616;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.plan {
+  fill: none;
+  stroke: rgba(22, 22, 22, 0.22);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+}
+
+/* When each part of the build starts. */
+.floor {
+  --d: 150ms;
+}
+
+.floor .draw {
+  stroke: #9a9a9a;
+  stroke-width: 1.4;
+}
+
+.back {
+  --d: 450ms;
+}
+
+.sides {
+  --d: 650ms;
+}
+
+/* The instruments on the back wall panels */
+.panels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: calc((188 - 40) / 492 * 100%);
+  height: calc(214 / 492 * 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panelItem {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line-light);
+  background: #fff;
+  padding: 2px;
+  box-shadow: 0 14px 26px -18px rgba(22, 22, 22, 0.5);
+  pointer-events: auto;
+}
+
+.panelEnd {
+  border-style: dashed;
+  padding: 6px 2px;
+  text-align: center;
+}
+
+.panelPicture {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #fff;
+}
+
+.panelText {
+  display: none;
+}
+
+a.panelItem:hover {
+  border-color: rgba(190, 0, 16, 0.45);
+}
+
+.panel:nth-child(2) {
+  --offset: 90ms;
+}
+
+.panel:nth-child(3) {
+  --offset: 180ms;
+}
+
+/* The first three wait for the stall to be built. */
+.panels[data-first],
+.names[data-first] {
+  --wait: 1900ms;
+}
+
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Arrows, which three are up, pause */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.control {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line-light);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.control:hover,
+.control:focus-visible {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.counter {
+  min-width: 150px;
+  text-align: center;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.counter strong {
+  color: var(--red);
+  font-size: 15px;
+}
+
+/* Phones: the names of the three on the wall, under the drawing. */
+.names {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line-light);
+  padding-top: 10px;
+}
+
+/* Which three are up, one dash for each three. */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dots li {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(22, 22, 22, 0.16);
+  transition: width 300ms ease, background 300ms ease;
+}
+
+.dots li[data-on] {
+  width: 26px;
+  background: var(--red);
+}
+
+/* The list */
+.row {
+  display: flex;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.rowInner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 4px;
+  transition: background 200ms ease;
+}
+
+a.rowInner:hover {
+  background: rgba(190, 0, 16, 0.04);
+}
+
+@media (min-width: 1024px) {
+  .counter {
+    min-width: 190px;
+    font-size: 12px;
+  }
+
+  .pin {
+    padding: 24px 0 28px;
+  }
+}
+
+/* Wide screens (1280px and up; below that the panels are too narrow for
+   words, so the tiles stay pictures with the names under the drawing): cards
+   with the words, one size for every card, the same height on each panel.
+   The words take the same room at the bottom of each card (more only for a
+   brand on two lines) and the picture fills the rest. */
+@media (min-width: 1280px) {
+  .panelItem {
+    display: flex;
+    height: 92%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 6px 7px 8px;
+  }
+
+  .panelPicture {
+    flex: 1 1 auto;
+    min-height: 32px;
+    aspect-ratio: auto;
+  }
+
+  .panelText {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    min-height: 74px;
+    padding-top: 6px;
+  }
+
+  .panelEnd {
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px;
+  }
+
+  .names {
+    display: none;
+  }
+}
+
+/* Desktop with motion: a short hold while scrolling moves through the
+   instruments. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* The room the stall holds through. A spacer, not padding: a sticky
+     element cannot move into its parent's padding. */
+  .holdRoom {
+    height: 130vh;
+  }
+
+  .pin {
+    position: sticky;
+    top: var(--pin-top, 16px);
+  }
+}
+
+/* With motion: the build, then the instruments going up. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw {
+    animation: draw 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) both;
+  }
+
+  .fill {
+    animation: fade 600ms ease calc(var(--d, 0ms) + 250ms) both;
+  }
+
+  .fascia {
+    animation: drop 650ms cubic-bezier(0.16, 1, 0.3, 1) 1050ms both;
+  }
+
+  .lettering {
+    animation: fade 450ms ease 1450ms both;
+  }
+
+  .lights {
+    animation: fade 650ms ease 1600ms both;
+  }
+
+  .names {
+    animation: fade 500ms ease var(--wait, 0ms) both;
+  }
+
+  .panelItem {
+    animation: hang 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait, 0ms) + var(--offset, 0ms)) both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

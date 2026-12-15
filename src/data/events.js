@@ -1,5 +1,3 @@
-import { eventRegistration } from "./eventRegistration";
-
 const IMG = "/assets/images/events";
 const COLLAGE = "/assets/images/events/collages";
 
@@ -245,6 +243,19 @@ export const events = [
     date: "2026-11-26",
     collageImage: `${COLLAGE}/PmecIndia2026.webp`,
   },
+  {
+    // Invitation poster in the same layout as the PMEC and analytica 2026 ones,
+    // made 15 Dec 2026 from the details the team sent (see ./expoShows.js). A
+    // shell stall, so no stall render and no hall: the poster shows product
+    // photos of seven of the 17 instruments on display instead. The show logo
+    // is cropped from the organiser's registration page banner.
+    id: 27,
+    category: "Exhibition",
+    title: "Pharmalab Chem Expo 2027 – Vizag",
+    description: "Date: 6th - 8th January 2027\nLocation: Stall No. D-04, Ramky Pharma City Parwada, Vizag",
+    image: `${IMG}/EventNew11.webp`,
+    date: "2027-01-08",
+  },
 ];
 
 // Featured event shown in the page banner, replacing the old flat EventBanner
@@ -282,9 +293,9 @@ export const featuredEvent = {
  *
  * PMEC India 2026 is the IEML half of CPHI & PMEC India: from 2026 the sister
  * show CPHI India runs at Yashobhoomi, Delhi (official FAQ, cphi.com/india).
- * The banner's "Register to visit" button and the floating "Register now"
- * pill on the events pages take the organiser's registration link and the
- * show's closing time from ./eventRegistration.js (added 6 Nov 2026).
+ * Since 15 Dec 2026 the events page leads with the January 2027 expos
+ * (./expoShows.js) instead of this banner, but the homepage's events row
+ * still opens with this show's stall card (upcomingStallEvent below).
  */
 export const bannerEvent = {
   eyebrow: "Meet us at",
@@ -296,14 +307,18 @@ export const bannerEvent = {
   stallNumber: "5F12",
   // Countdown target: doors open on day one at 10:00 (opening times on cphi.com/india).
   startsAt: "2026-11-24T10:00:00+05:30",
-  endsAt: eventRegistration.endsAt,
+  // PMEC India's last day, 26 November, runs 10:00 - 17:00 (cphi.com/india).
+  endsAt: "2026-11-26T17:00:00+05:30",
   // A line under the pass (StageEventBanner); none for now.
   summary: null,
   // Short, so they sit in one row under the stall.
   highlights: ["Live instrument demos", "Method discussions", "Service and support"],
   stallImage: `${IMG}/pmec-2026-stall.webp`,
   stallImageAlt: "Inkarp stall 5F12 at PMEC India 2026, with laboratory instruments on display",
-  registrationUrl: eventRegistration.url,
+  // The organiser's PMEC India registration form (Standard pass), as the user
+  // supplied it on 6 Nov 2026, tracking tags kept as given.
+  registrationUrl:
+    "https://pmec-india-register.cphi.com/form/standard_short?ref=google1&utm_campaign=VM_PMEC_Search_Brand_17June26&utm_source=google&utm_medium=perf_mrktg_cmpgn",
   // PMEC India's own logo in place of its name in the title: the full-colour
   // file the user supplied (6 Nov 2026), its grey background made transparent
   // so it sits straight on the white banner. null = none.

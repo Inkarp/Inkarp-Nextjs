@@ -1,0 +1,424 @@
+/* Preview C, "Recovery race". */
+
+/* The hero tiles, each filling from the bottom like a receiving flask. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px 4px 14px 14px;
+  background: #fff;
+  padding: 12px 14px 14px;
+}
+
+.tileFill {
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  background: linear-gradient(180deg, rgba(190, 0, 16, 0.1), rgba(190, 0, 16, 0.16));
+  border-top: 1.5px solid rgba(190, 0, 16, 0.35);
+}
+
+.tileLabel {
+  position: relative;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.tileValue {
+  position: relative;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The race */
+.race {
+  scroll-margin-top: 64px;
+  border-bottom: 1px solid var(--line-light);
+  background: #fff;
+  padding: 56px 0 64px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.eyebrow span {
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+}
+
+.title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 10px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.stage {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+  border: 1px solid var(--line-light);
+  background-color: #f7f7f7;
+  background-image:
+    linear-gradient(rgba(22, 22, 22, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 22, 22, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 20px 16px;
+}
+
+/* The stopwatch */
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dial {
+  width: 86px;
+  flex: none;
+}
+
+.hand {
+  transform: rotate(calc(var(--turns, 1) * 360deg));
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+
+.clockText {
+  display: grid;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.clockText small {
+  margin-top: 4px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.again {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  border: 1px solid var(--line-light);
+  border-radius: 999px;
+  background: #fff;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.again:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* The cylinders, all on one scale (litres), so their levels compare. */
+.cylinders {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-left: 34px;
+}
+
+.scale {
+  position: absolute;
+  top: 0;
+  bottom: 54px;
+  left: 0;
+  width: 30px;
+}
+
+.scale span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+
+.cylinder {
+  display: grid;
+  gap: 8px;
+  transition: opacity 300ms ease;
+}
+
+.cylinder[data-dim] {
+  opacity: 0.35;
+}
+
+.glass {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.grad {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: 22%;
+  border-top: 1px solid rgba(22, 22, 22, 0.35);
+}
+
+.liquid {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--level, 0) * 100%);
+  background: linear-gradient(180deg, rgba(190, 0, 16, 0.55), rgba(190, 0, 16, 0.75));
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+.litres {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cylinder figcaption {
+  display: grid;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.cylinder figcaption strong {
+  color: var(--ink);
+}
+
+.cylinder figcaption span {
+  color: var(--ink-soft);
+}
+
+/* Your batch */
+.batch {
+  margin-top: 20px;
+  border: 1px solid var(--line-light);
+  border-left: 4px solid var(--red);
+  background: #fff;
+  padding: 16px;
+}
+
+.batchTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.batchControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips button {
+  border: 1px solid var(--line-light);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chips button[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.volume input {
+  width: 76px;
+  border: 1px solid var(--line-light);
+  padding: 6px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.runBatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--red);
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.runBatch:disabled {
+  opacity: 0.5;
+}
+
+.batchResult {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.batchResult strong {
+  color: var(--red);
+}
+
+.note,
+.disclaimer {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.note {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (min-width: 1024px) {
+  .race {
+    padding: 72px 0 80px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .stage {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: end;
+    gap: 40px;
+    padding: 32px 36px;
+  }
+
+  .clock {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dial {
+    width: 150px;
+  }
+
+  .clockText {
+    font-size: 44px;
+  }
+
+  .again {
+    margin-left: 0;
+  }
+
+  .cylinders {
+    gap: 28px;
+    padding-left: 44px;
+  }
+
+  .scale {
+    width: 38px;
+  }
+
+  .glass {
+    height: 300px;
+  }
+
+  .litres {
+    font-size: 22px;
+  }
+
+  .cylinder figcaption {
+    font-size: 15px;
+  }
+}
+
+/* With motion: the hero tiles fill one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .tileFill {
+    animation: fill 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(300ms + var(--i) * 160ms) both;
+  }
+}
+
+@keyframes fill {
+  from {
+    height: 0;
+  }
+}

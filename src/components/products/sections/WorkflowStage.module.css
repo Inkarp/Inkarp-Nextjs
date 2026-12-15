@@ -1,0 +1,329 @@
+/* The workflow section as a stage you scroll through (WorkflowStage.jsx). */
+
+.stage {
+  scroll-margin-top: 64px;
+  border-bottom: 1px solid var(--line-light);
+  background-color: #f5f5f5;
+  background-image:
+    linear-gradient(rgba(22, 22, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 22, 22, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  padding: 56px 0 64px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.eyebrow span {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+}
+
+.title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 10px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Phones: the drawing stays at the top of the screen (the site header hides
+   while scrolling down) and the steps pass under it. */
+.grid {
+  margin-top: 28px;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -16px;
+  border-bottom: 1px solid var(--line-light);
+  background: rgba(245, 245, 245, 0.96);
+  padding: 10px 16px 12px;
+  backdrop-filter: blur(6px);
+}
+
+.drawing {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 230px;
+}
+
+.rail {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.drawing + .rail {
+  margin-top: 8px;
+}
+
+.rail li {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  max-width: 120px;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 3px solid rgba(22, 22, 22, 0.12);
+  padding-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.railNumber {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* Step names on the rail only where they fit: on phones up to five short
+   names, on wide screens up to five names of ordinary words. */
+.railName {
+  display: none;
+}
+
+.rail[data-phone-names] .railName {
+  display: block;
+}
+
+.rail li[data-done] {
+  border-color: rgba(190, 0, 16, 0.4);
+}
+
+.rail li[data-on] {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.steps {
+  display: grid;
+}
+
+.step {
+  position: relative;
+  min-height: 46vh;
+  border-left: 2px solid rgba(22, 22, 22, 0.1);
+  padding: 28px 0 28px 22px;
+  opacity: 0.38;
+}
+
+.step[data-on] {
+  border-color: var(--red);
+  opacity: 1;
+}
+
+.stepNumber {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--red);
+}
+
+.stepTitle {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.stepText {
+  margin-top: 12px;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.figure {
+  font-weight: 700;
+  color: var(--ink);
+  background-image: linear-gradient(var(--red), var(--red));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+}
+
+.step[data-on] .figure {
+  background-size: 100% 2px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 24px;
+  border: 1px solid var(--line-light);
+  background: var(--line-light);
+}
+
+.metrics div {
+  background: #fff;
+  padding: 12px 14px;
+}
+
+.metrics dt {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.metrics dd {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: the drawing beside the steps, holding in the middle of the
+   screen while they pass. */
+@media (min-width: 1024px) {
+  .stage {
+    padding: 72px 0 80px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    gap: 56px;
+    margin-top: 12px;
+  }
+
+  .story {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .side {
+    position: static;
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+    border: 0;
+    background: none;
+    padding: 0;
+    backdrop-filter: none;
+  }
+
+  .sticky {
+    position: sticky;
+    top: max(16px, calc(50vh - 250px));
+  }
+
+  .drawing {
+    max-width: 440px;
+  }
+
+  .drawing + .rail {
+    margin-top: 18px;
+  }
+
+  .rail li {
+    font-size: 12.5px;
+  }
+
+  .rail[data-phone-names]:not([data-wide-names]) .railName {
+    display: none;
+  }
+
+  .rail[data-wide-names] .railName {
+    display: block;
+  }
+
+  /* No drawing: the rail is the side column, a list of the steps. */
+  .grid:not([data-drawing]) .sticky {
+    top: max(16px, calc(50vh - 160px));
+    padding-top: 40px;
+  }
+
+  .grid:not([data-drawing]) .rail {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .grid:not([data-drawing]) .rail li {
+    max-width: none;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+    border-top: 0;
+    border-left: 3px solid rgba(22, 22, 22, 0.12);
+    padding: 11px 0 11px 16px;
+    font-size: 15px;
+  }
+
+  .grid:not([data-drawing]) .rail li[data-done] {
+    border-color: rgba(190, 0, 16, 0.4);
+  }
+
+  .grid:not([data-drawing]) .rail li[data-on] {
+    border-color: var(--red);
+  }
+
+  .grid:not([data-drawing]) .railNumber {
+    font-size: 11px;
+  }
+
+  .step {
+    min-height: 52vh;
+    padding: 40px 0 40px 28px;
+  }
+
+  .stepTitle {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail li {
+    transition: border-color 300ms ease, color 300ms ease;
+  }
+
+  .step {
+    transition: opacity 400ms ease, border-color 400ms ease;
+  }
+
+  .figure {
+    transition: background-size 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
+  }
+}

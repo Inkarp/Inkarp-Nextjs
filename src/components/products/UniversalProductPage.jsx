@@ -2,7 +2,7 @@
 import { Fragment } from 'react';
 import StatsBar from './sections/StatsBar';
 import ProductInfoTabs from './sections/ProductInfoTabs';
-import EvaporationWorkflow from './sections/EvaporationWorkflow';
+import WorkflowStage from './sections/WorkflowStage';
 import OrbitVisualizer from './sections/OrbitVisualizer';
 import DistillationSimulator from './sections/DistillationSimulator';
 import SolventCalculator from './sections/SolventCalculator';
@@ -62,7 +62,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     workflowSection?.steps?.length > 0 && {
       key: 'workflow',
-      node: <EvaporationWorkflow diagram={workflowDiagram} section={workflowSection} metrics={performanceSection?.metrics} />,
+      node: <WorkflowStage diagram={workflowDiagram} metrics={performanceSection?.metrics} section={workflowSection} />,
     },
     product.orbitVisualizer && {
       key: 'orbit-visualizer',

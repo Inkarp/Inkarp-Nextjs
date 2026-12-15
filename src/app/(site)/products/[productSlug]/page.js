@@ -17,6 +17,7 @@ import LeadText from "@/components/products/sections/LeadText";
 // import CustomerReviews from "@/components/products/sections/CustomerReviews";
 import TechnicalSpecsTable from "@/components/products/TechnicalSpecsTable";
 import ProductImageGallery from "@/components/products/ProductImageGallery";
+import HeiVapSpin from "@/components/products/HeiVapSpin";
 import ProductImageZoom from "@/components/products/ProductImageZoom";
 import RequestQuoteButton from "@/components/products/RequestQuoteButton";
 import CompareSiblings from "@/components/products/CompareSiblings";
@@ -269,6 +270,32 @@ export default async function ProductPage({ params }) {
                 <ProductImageZoom alt={product.imageAlt ?? product.name} src={product.image} />
               </div>
             )}
+            {product.slug === "hei-vap-core-rotary-evaporator" && <HeiVapSpin />}
+            {product.slug === "refrigerated-heated-circulating-bath" && product.principalSlug === "polyscience" ? (
+              <details id="product-360-view" open className="mt-3 scroll-mt-36 border border-red/30 bg-white">
+                <summary className="cursor-pointer bg-red px-4 py-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-red">
+                  360° View — PolyScience calibration bath demo
+                </summary>
+                <p className="px-4 pb-3 text-sm text-ink-soft">
+                  Drag to rotate a related PolyScience calibration bath. The demo shows a separate model from this product listing.
+                </p>
+                <iframe
+                  allowFullScreen
+                  className="aspect-[1000/882] w-full border-0"
+                  loading="lazy"
+                  src="https://polysciencestorage.z14.web.core.windows.net/Calibration-Bath/iframe.html"
+                  title="Interactive 360-degree view of a PolyScience calibration bath"
+                />
+                <a
+                  className="inline-block px-4 py-3 text-sm font-semibold text-red underline"
+                  href="https://polysciencestorage.z14.web.core.windows.net/Calibration-Bath/index.html"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open the 360° demo in a new tab
+                </a>
+              </details>
+            ) : null}
             <ProductImageActions
               catalogue={productCatalogue}
               href={ctaHref}

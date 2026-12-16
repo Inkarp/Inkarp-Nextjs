@@ -33,7 +33,9 @@ import ProductEngagementPopups from './ProductEngagementPopups';
 import RecTag from '@/components/home/RecTag';
 
 
-export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false }) {
+// `sectionOverrides` (previews only): a node to show in place of a section, by
+// its key below ("stats" for the stats bar). The live pages pass none.
+export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false, sectionOverrides = null }) {
   if (!product) return null;
 
   const lf = product.longForm ?? {};
@@ -175,11 +177,13 @@ export default function UniversalProductPage({ product, workflowSection: provide
       <ProductEngagementPopups hasCatalogue={hasCatalogue} productName={product.name} popups={product.popups} />
 
       {/* Stats bar */}
-      <StatsBar intro={lf.statsIntro} note={lf.statsNote} showAll={lf.showAllStats} stats={lf.stats ?? product.stats ?? []} title={lf.statsTitle} />
+      {sectionOverrides?.stats ?? (
+        <StatsBar intro={lf.statsIntro} note={lf.statsNote} showAll={lf.showAllStats} stats={lf.stats ?? product.stats ?? []} title={lf.statsTitle} />
+      )}
 
       {productSections.map(({ key, node }) => (
         <Fragment key={key}>
-          {node}
+          {sectionOverrides && key in sectionOverrides ? sectionOverrides[key] : node}
         </Fragment>
       ))}
 

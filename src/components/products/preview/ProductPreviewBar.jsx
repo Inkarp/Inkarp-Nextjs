@@ -10,14 +10,15 @@ const OPTIONS = [
   { key: "live", label: "Live page now", href: `/products/${PREVIEW_SLUG}` },
 ];
 
-// Preview pages only.
-export default function ProductPreviewBar({ current, note }) {
+// Preview pages only. `options` replaces the Hei-VAP Core set (another
+// product's preview links its own).
+export default function ProductPreviewBar({ current, note, options = OPTIONS }) {
   return (
     <div className="border-b border-dashed border-red/40 bg-red/[0.04]">
       <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
         <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-red">Preview · product page</span>
         <nav aria-label="Product page previews" className="flex flex-wrap gap-1.5">
-          {OPTIONS.map((option) => (
+          {options.map((option) => (
             <Link
               aria-current={option.key === current ? "page" : undefined}
               className={`rounded-full border px-3 py-1 text-[12.5px] font-medium transition ${

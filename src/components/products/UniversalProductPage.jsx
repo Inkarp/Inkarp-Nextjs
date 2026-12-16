@@ -1,6 +1,8 @@
 'use client';
 import { Fragment } from 'react';
 import StatsBar from './sections/StatsBar';
+import TurnStats from './turn/TurnStats';
+import { hasTurnModel } from './turn/turnModels';
 import ProductInfoTabs from './sections/ProductInfoTabs';
 import WorkflowStage from './sections/WorkflowStage';
 import OrbitVisualizer from './sections/OrbitVisualizer';
@@ -176,10 +178,19 @@ export default function UniversalProductPage({ product, workflowSection: provide
       />
       <ProductEngagementPopups hasCatalogue={hasCatalogue} productName={product.name} popups={product.popups} />
 
-      {/* Stats bar */}
-      {sectionOverrides?.stats ?? (
-        <StatsBar intro={lf.statsIntro} note={lf.statsNote} showAll={lf.showAllStats} stats={lf.stats ?? product.stats ?? []} title={lf.statsTitle} />
-      )}
+      {/* Stats bar: a 360° stage round a drawn model of the product where one is made (turn/turnModels.js), the same figures it would show */}
+      {sectionOverrides?.stats ??
+        (hasTurnModel(product.slug) ? (
+          <TurnStats
+            intro={lf.statsIntro}
+            model={product.slug}
+            note={lf.statsNote}
+            stats={lf.showAllStats ? lf.stats ?? product.stats ?? [] : (lf.stats ?? product.stats ?? []).slice(0, 4)}
+            title={lf.statsTitle}
+          />
+        ) : (
+          <StatsBar intro={lf.statsIntro} note={lf.statsNote} showAll={lf.showAllStats} stats={lf.stats ?? product.stats ?? []} title={lf.statsTitle} />
+        ))}
 
       {productSections.map(({ key, node }) => (
         <Fragment key={key}>

@@ -1,0 +1,442 @@
+/* The key figures as a 360° stage (TurnStats), in two layouts set by
+   data-design on the section: ring (live) and board (demo). Until the model
+   is drawn (the server HTML, or no WebGL) the section is a plain grid of the
+   figures and nothing about the 3D view shows (.only3d). */
+
+.turn {
+  position: relative;
+  background: #fff;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vh, 48px) clamp(16px, 4vw, 56px);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 34% at 50% 72%, rgba(22, 22, 22, 0.05), transparent 70%),
+    radial-gradient(90% 75% at 50% 36%, #ffffff 0%, #f6f6f4 58%, #ececea 100%);
+}
+
+.canvas,
+.fit {
+  position: absolute;
+  pointer-events: none;
+}
+
+.canvas {
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+/* The box the model (not the ring) is fitted to. */
+.fit {
+  inset: 7% 30% 42%;
+}
+
+.only3d {
+  display: none;
+}
+
+.stageHead,
+.stageFoot {
+  position: relative;
+  z-index: 20;
+}
+
+.stageHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.eyebrow,
+.statIndex,
+.markIndex {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--red);
+}
+
+.intro {
+  max-width: 52ch;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.statsNote {
+  max-width: 60ch;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.hint {
+  padding-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: opacity 300ms ease;
+}
+
+.hint::after {
+  display: block;
+  width: 1px;
+  height: 20px;
+  margin: 8px auto 0;
+  background: linear-gradient(var(--red), transparent);
+  content: "";
+}
+
+.turn[data-started] .hint {
+  opacity: 0;
+}
+
+/* ---------- The figure cards ---------- */
+.figures {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.stat {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 11px 16px 13px;
+  border: 1px solid #e0e0e0;
+  border-top: 3px solid var(--red);
+  background: #fff;
+  box-shadow:
+    0 18px 32px -24px rgba(22, 22, 22, 0.55),
+    0 1px 2px rgba(22, 22, 22, 0.05);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.statIndex {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--red);
+  transition: color 260ms ease;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+  color: var(--ink);
+  transition: color 260ms ease;
+}
+
+.statLabel {
+  max-width: 22ch;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--ink-soft);
+  transition: color 260ms ease;
+}
+
+/* The figure the turn has reached. */
+.stat[data-active] {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow:
+    0 24px 40px -22px rgba(190, 0, 16, 0.65),
+    0 2px 4px rgba(190, 0, 16, 0.2);
+}
+
+.stat[data-active] .statIndex {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.stat[data-active] .statValue {
+  color: #fff;
+}
+
+.stat[data-active] .statLabel {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Numbered marks on the ring (board): hidden until the model is drawn. */
+.marks {
+  display: none;
+}
+
+.stageFoot {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 20px;
+}
+
+.degrees {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.manual {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.manual input {
+  width: min(260px, 60vw);
+  accent-color: var(--red);
+}
+
+.note {
+  max-width: 34ch;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.travel {
+  display: none;
+}
+
+/* ---------- The 360° stage, once the model is drawn ---------- */
+.turn[data-state="ready"] .only3d {
+  display: block;
+}
+
+.turn[data-state="ready"] .stageFoot {
+  display: flex;
+}
+
+.turn[data-state="ready"] .stageHead {
+  margin-bottom: 0;
+}
+
+.turn[data-state="ready"] .stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  /* The bottom clears the site's floating buttons. */
+  padding-bottom: clamp(78px, 11vh, 96px);
+}
+
+.turn[data-state="ready"] .travel {
+  display: block;
+  height: var(--travel, 240vh);
+}
+
+.turn[data-state="ready"] .canvas {
+  opacity: 1;
+}
+
+/* ---------- Ring: each card rides on its mark on the ring ---------- */
+/* The list makes no stacking context, so the cards behind sit under the model. */
+.turn[data-design="ring"][data-state="ready"] .figures {
+  position: static;
+  z-index: auto;
+  display: block;
+}
+
+.turn[data-design="ring"][data-state="ready"] .stat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 210px;
+  justify-items: center;
+  text-align: center;
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+
+/* A short stem up to the mark. */
+.turn[data-design="ring"][data-state="ready"] .stat::before {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 1px;
+  height: 12px;
+  background: rgba(190, 0, 16, 0.6);
+  content: "";
+}
+
+/* ---------- Board: every card stays in view either side, numbered marks ride the ring ---------- */
+.turn[data-design="board"] .fit {
+  inset: 15% 27% 25%;
+}
+
+.turn[data-design="board"][data-state="ready"] .marks {
+  display: block;
+}
+
+.mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.markIndex {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--red);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  box-shadow: 0 6px 14px -8px rgba(22, 22, 22, 0.45);
+  transition:
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+.mark[data-active] .markIndex {
+  background: var(--red);
+  color: #fff;
+}
+
+.turn[data-design="board"][data-state="ready"] .figures {
+  flex: 1 1 auto;
+  grid-template-columns: none;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-columns: minmax(0, 250px);
+  grid-auto-flow: column;
+  align-content: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 16px 0;
+}
+
+.turn[data-design="board"][data-state="ready"] .stat {
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    transform 300ms ease;
+}
+
+/* The lit card leans in towards the model. */
+.turn[data-design="board"][data-state="ready"] .stat:nth-child(-n + 4)[data-active] {
+  transform: translateX(12px);
+}
+
+.turn[data-design="board"][data-state="ready"] .stat:nth-child(n + 5)[data-active] {
+  transform: translateX(-12px);
+}
+
+@media (max-width: 767px) {
+  .fit {
+    inset: 17% 5% 35%;
+  }
+
+  .stat {
+    padding: 9px 13px 11px;
+  }
+
+  .figures {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Ring: only the card at the front shows; the others are their marks. */
+  .turn[data-design="ring"][data-state="ready"] .stat:not([data-active]) {
+    visibility: hidden;
+  }
+
+  /* Board: the heading scrolls away before the stage pins, then the model
+     sits over a two-column grid of the cards. */
+  .turn[data-design="board"][data-state="ready"] .stage {
+    top: calc(-1 * var(--head-h, 0px));
+    height: calc(100svh + var(--head-h, 0px));
+  }
+
+  .turn[data-design="board"] .fit {
+    inset: calc(var(--head-h, 0px) + 1%) 6% 52%;
+  }
+
+  .turn[data-design="board"][data-state="ready"] .figures {
+    flex: 0 0 auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .turn[data-design="board"][data-state="ready"] .stat {
+    padding: 8px 10px 9px;
+  }
+
+  .turn[data-design="board"][data-state="ready"] .statValue {
+    font-size: 15px;
+  }
+
+  .turn[data-design="board"][data-state="ready"] .statLabel {
+    font-size: 10.5px;
+  }
+
+  .turn[data-design="board"][data-state="ready"] .stat:nth-child(n)[data-active] {
+    transform: none;
+  }
+
+  .markIndex {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn[data-state="ready"] .stage {
+    position: relative;
+  }
+
+  .turn[data-design="board"][data-state="ready"] .stage {
+    top: 0;
+    height: 100svh;
+  }
+
+  .turn[data-state="ready"] .travel {
+    display: none;
+  }
+}

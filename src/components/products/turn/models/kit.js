@@ -356,7 +356,7 @@ export function curve(controls, steps = 8) {
  * the axis (the ring goes round that), and the floor shadow (the plan of
  * whatever stands on the floor).
  */
-export function describe(parts, { fill = 0.9 } = {}) {
+export function describe(parts, { fill = 0.9, minReach = 0 } = {}) {
   let [minX, maxX, minY, maxY, minZ, maxZ] = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
   parts.forEach(({ positions }) => {
     for (let i = 0; i < positions.length; i += 3) {
@@ -402,7 +402,8 @@ export function describe(parts, { fill = 0.9 } = {}) {
   return {
     parts,
     bounds: { centre: [0, cy, 0], radius: far * fill },
-    footprint: reach * 0.95,
+    // minReach keeps the ring clear of a tall, thin model (as a share of the framed radius).
+    footprint: Math.max(reach * 0.95, far * fill * minReach),
     shadow: { centre, half, radius: round ? Math.min(...half) : 0.05 },
   };
 }

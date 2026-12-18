@@ -27,7 +27,13 @@
 }
 .aside {
   position: sticky;
-  top: 8.5rem;
+  top: 7.5rem;
+}
+/* On short screens the column would be taller than the window: let it scroll. */
+@media (max-height: 760px) {
+  .aside {
+    position: static;
+  }
 }
 
 .eyebrow {
@@ -38,10 +44,10 @@
   color: var(--color-red);
 }
 .title {
-  margin: 18px 0 22px;
+  margin: 16px 0 18px;
   font-family: var(--font-archivo), sans-serif;
   font-weight: 600;
-  font-size: clamp(34px, 3.7vw, 56px);
+  font-size: clamp(32px, 3.3vw, 48px);
   line-height: 1.03;
   letter-spacing: -0.022em;
   word-spacing: 0.04em;
@@ -49,13 +55,13 @@
 }
 .lead {
   max-width: 43ch;
-  font: 400 clamp(16px, 1.12vw, 18px)/1.6 var(--font-roboto), sans-serif;
+  font: 400 clamp(15.5px, 1.05vw, 17px)/1.55 var(--font-roboto), sans-serif;
   color: var(--muted);
 }
 
 /* ── Vertical tab index (left column) ───────────────── */
 .tabs {
-  margin-top: 40px;
+  margin-top: 28px;
   border-bottom: 1px solid var(--line);
 }
 .tab {
@@ -63,10 +69,10 @@
   grid-template-columns: 2.6em 1fr auto;
   align-items: baseline;
   width: 100%;
-  padding: 13px 0;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
   text-align: left;
-  font-size: 17px;
+  font-size: 16.5px;
   cursor: pointer;
   transition: color 0.2s;
 }
@@ -235,6 +241,20 @@
 }
 .figure .eyebrow {
   color: var(--dt);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 22px;
+  object-fit: cover;
+  background: #ecebe8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .video {
+    animation: none;
+  }
 }
 
 /* Label / value rows (specifications) */
@@ -464,8 +484,12 @@
     display: flex;
     gap: 22px;
     margin: 26px 0 30px;
+    padding-right: 48px;
     overflow-x: auto;
     scrollbar-width: none;
+    /* Fades the right edge so it reads as "swipe for more tabs". */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
   }
   .tabs::-webkit-scrollbar {
     display: none;
@@ -517,5 +541,125 @@
   .tab,
   .tabArrow {
     transition: none;
+  }
+}
+
+/* The FAQ's left column is short (heading, search, categories), so it keeps
+   holding while the questions scroll on the right on laptop-height screens
+   too; only very short windows let it scroll. */
+@media (min-width: 861px) and (min-height: 600px) {
+  .asideKeep {
+    position: sticky;
+  }
+}
+
+/* ── Method comparison (reviewed layout, CoreComparison) ───────────────
+   A key to the columns under the intro; on the right one hairline row per
+   parameter, the columns side by side, the product's own column dark with a
+   red line beside it. */
+.cmpKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 30px;
+}
+.cmpKey li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dt);
+}
+.cmpKey li::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 2px;
+  background: var(--line);
+}
+.cmpKey li[data-own] {
+  color: var(--color-ink);
+}
+.cmpKey li[data-own]::before {
+  height: 3px;
+  background: var(--color-red);
+}
+.cmp {
+  border-bottom: 1px solid var(--line);
+}
+.cmpHead {
+  display: grid;
+  column-gap: 32px;
+  padding-bottom: 14px;
+  font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dt);
+}
+.cmpHead [data-own] {
+  padding-left: 16px;
+  color: var(--color-red);
+}
+.cmpRow {
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line);
+}
+.cmpFeature {
+  font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dt);
+}
+.cmpValues {
+  display: grid;
+  align-items: start;
+  column-gap: 32px;
+  margin-top: 10px;
+}
+.cmpValues dd {
+  min-width: 0;
+  font: 400 15.5px/1.55 var(--font-roboto), sans-serif;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cmpValues dd[data-own] {
+  position: relative;
+  padding-left: 16px;
+  font: 500 18px/1.4 var(--font-archivo), var(--font-roboto), sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.cmpValues dd[data-own]::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.2em;
+  left: 0;
+  width: 2px;
+  background: var(--color-red);
+}
+@media (max-width: 560px) {
+  .cmpHead,
+  .cmpValues {
+    column-gap: 18px;
+  }
+  .cmpHead [data-own],
+  .cmpValues dd[data-own] {
+    padding-left: 12px;
+  }
+  .cmpValues dd {
+    font-size: 14.5px;
+  }
+  .cmpValues dd[data-own] {
+    font-size: 16px;
+  }
+}
+/* Stacked (phones): the column names head the rows right under the intro,
+   so the key would only repeat them. */
+@media (max-width: 860px) {
+  .cmpKey {
+    display: none;
   }
 }

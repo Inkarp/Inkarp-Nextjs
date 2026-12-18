@@ -2,6 +2,7 @@ import { notFound } from"next/navigation";
 import FlipbookPage from"@/components/catalystcue/FlipbookPage";
 import {
   getCatalystCardBySlug,
+  getCatalystPath,
   getCatalystPdfPath,
 } from"@/data/catalystCue";
 import { buildDynamicMetadata } from"@/data/pageSeo";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }) {
   if (!card) return { title:"Page not found - Inkarp Instruments" };
 
   return buildDynamicMetadata({
-    path: `/catalystcue/${slug}`,
+    path: getCatalystPath(card),
     title: card.metaTitle || card.title,
     description: issueDescription(card),
     keywords: card.keywords ||"CATALYSTCue, Inkarp, Scientific Magazine",

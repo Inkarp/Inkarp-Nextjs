@@ -3,11 +3,11 @@
 // legs (PC01 HPLC, PC02 MPLC), the PC04 non-metal column with its screw
 // and star knob, the PC06 column flange (the photo shows only the flange),
 // the PC08 column on its stainless cabinet, and the SeparPress cabinet.
-// The SeparSys page shows a flow diagram, not the system, so it has no
-// model. No lettering, logos or readings.
+// SeparSys is read off its flow diagram (its page shows no photo of the
+// system). No lettering, logos or readings.
 
-import { cabinet, painter, range } from "./archetypes";
-import { along, collector, describe, disc, lathe, rod, TAU } from "./kit";
+import { cabinet, cable, painter, range } from "./archetypes";
+import { along, box, collector, describe, disc, frontPatch, lathe, moveTo, placed, rod, TAU } from "./kit";
 
 const STEEL = "steel";
 const BLUE = "#2338a0";
@@ -94,6 +94,67 @@ function separpress(put) {
   put(STEEL, (m) => lathe(m, [[0, 0], [0.045, 0], [0.045, 0.03], [0.035, 0.035], [0.035, 0.08], [0.042, 0.085], [0.042, 0.11], [0, 0.11]], { segments: 30, place: along([c.x1, 0.26, 0.12], [1, 0, 0]) }));
 }
 
+/**
+ * SeparSys, read off its flow diagram: three solvent pumps in yellow housings
+ * over their solvent bottles, the valve block with its gauge, the DAC column,
+ * the detector cell, the oil pump with its gauge, and the fraction collector,
+ * piped together on one base.
+ */
+function separsys(put) {
+  const Y = 0.03;
+  const YELLOW = "#d6a637";
+  const PIPE = "#7d2830";
+  put("#3a3d41", (m) => box(m, [-0.8, 0.84], [0, Y], [-0.32, 0.32], 0.012));
+
+  // Pump rack: three pumps one above the other, each over its bottle.
+  put(STEEL, (m) => [[-0.75, -0.25], [-0.43, -0.25], [-0.75, 0.05], [-0.43, 0.05]].forEach(([x, z]) => box(m, [x - 0.006, x + 0.006], [Y, Y + 0.64], [z - 0.006, z + 0.006], 0.002)));
+  const bottles = [[-0.7, "#7cc96a"], [-0.59, "#a55bc9"], [-0.48, "#d4536b"]];
+  [0, 1, 2].forEach((i) => {
+    const y0 = Y + 0.02 + i * 0.2;
+    put(YELLOW, (m) => box(m, [-0.74, -0.44], [y0, y0 + 0.17], [-0.24, 0.04], 0.01));
+    put("#8f6d22", (m) => frontPatch(m, [-0.72, -0.46], [y0 + 0.02, y0 + 0.15], 0.0415));
+    put("#4a4d52", (m) => lathe(m, [[0.045, 0], [0.045, 0.02], [0, 0.02]], { segments: 22, place: along([-0.66, y0 + 0.085, 0.04], [0, 0, 1]) }));
+    put(STEEL, (m) => lathe(m, [[0.032, 0], [0.032, 0.028], [0.02, 0.038], [0, 0.038]], { segments: 22, place: along([-0.53, y0 + 0.085, 0.04], [0, 0, 1]) }));
+    const [bx, colour] = bottles[i];
+    put(colour, (m) => lathe(m, [[0, 0], [0.042, 0], [0.045, 0.01], [0.045, 0.13], [0.03, 0.16], [0.014, 0.17], [0.014, 0.19], [0, 0.19]], { segments: 24, place: moveTo(bx, Y, 0.18) }));
+    cable(put, "#9aa3aa", [[bx, Y + 0.19, 0.18], [bx, Y + 0.25 + i * 0.06, 0.15], [-0.53, y0 + 0.05, 0.1], [-0.53, y0 + 0.05, 0.045]], 0.004);
+    cable(put, PIPE, [[-0.44, y0 + 0.085, -0.1], [-0.38, y0 + 0.085, -0.06], [-0.34, 0.3, 0.0], [-0.33, 0.3, 0.02]], 0.005);
+  });
+
+  // Valve block on its post, with a gauge and two safety valves.
+  put(STEEL, (m) => rod(m, [-0.28, Y, 0.02], [-0.28, 0.26, 0.02], 0.01, 12));
+  put(STEEL, (m) => box(m, [-0.34, -0.22], [0.26, 0.34], [-0.02, 0.06], 0.008));
+  put(STEEL, (m) => rod(m, [-0.28, 0.34, 0.02], [-0.28, 0.4, 0.02], 0.005, 10));
+  put("#eef0f2", (m) => lathe(m, [[0.032, 0], [0.032, 0.012], [0, 0.012]], { segments: 24, place: along([-0.28, 0.43, 0.01], [0, 0, 1]) }));
+  put("#2a2c2e", (m) => lathe(m, [[0.035, 0], [0.035, 0.01], [0.032, 0.012]], { segments: 24, place: along([-0.28, 0.43, 0.005], [0, 0, 1]) }));
+  put("#7a2a30", (m) => [-0.31, -0.25].forEach((x) => box(m, [x - 0.018, x + 0.018], [0.27, 0.31], [0.06, 0.085], 0.004)));
+
+  // The column, piped from the valve block.
+  const column = (material, fn) => put(material, (m) => placed(m, moveTo(0.12, Y, -0.02), fn));
+  dac(column, { body: 0.075, blue: 0.034 });
+  cable(put, PIPE, [[-0.22, 0.3, 0.02], [-0.1, 0.32, 0.03], [0.02, 0.4, 0.02], [0.045, 0.42, 0.0]], 0.005);
+
+  // Detector cell after the column, and the oil pump feeding the column's cylinder.
+  put("#9b59c4", (m) => box(m, [0.36, 0.45], [Y, Y + 0.08], [0.12, 0.2], 0.008));
+  put("#2a2c2e", (m) => frontPatch(m, [0.38, 0.43], [Y + 0.025, Y + 0.055], 0.2015));
+  cable(put, PIPE, [[0.2, 0.38, 0.04], [0.32, 0.3, 0.12], [0.4, Y + 0.12, 0.16], [0.4, Y + 0.08, 0.16]], 0.005);
+  put("#c8443b", (m) => box(m, [0.38, 0.52], [Y, Y + 0.12], [-0.24, -0.1], 0.01));
+  put("#e08a8a", (m) => rod(m, [0.45, Y + 0.12, -0.17], [0.58, Y + 0.2, -0.17], 0.007, 10));
+  put(STEEL, (m) => rod(m, [0.4, Y + 0.12, -0.12], [0.4, Y + 0.3, -0.12], 0.005, 10));
+  put("#eef0f2", (m) => lathe(m, [[0.026, 0], [0.026, 0.01], [0, 0.01]], { segments: 22, place: along([0.4, Y + 0.32, -0.12], [0, 0, 1]) }));
+  cable(put, PIPE, [[0.4, Y + 0.1, -0.24], [0.32, 0.6, -0.2], [0.2, 0.9, -0.08], [0.16, 0.92, -0.04]], 0.005);
+
+  // Fraction collector on its stand, fed from the detector.
+  put(STEEL, (m) => [[0.56, -0.12], [0.78, -0.12], [0.56, 0.1], [0.78, 0.1]].forEach(([x, z]) => box(m, [x - 0.006, x + 0.006], [Y, 0.42], [z - 0.006, z + 0.006], 0.002)));
+  put(STEEL, (m) => box(m, [0.55, 0.79], [0.42, 0.43], [-0.13, 0.11], 0.006));
+  put(YELLOW, (m) => box(m, [0.55, 0.79], [0.43, 0.66], [-0.13, 0.11], 0.01));
+  put("#8f6d22", (m) => frontPatch(m, [0.57, 0.77], [0.45, 0.64], 0.1115));
+  put("#eef0f2", (m) => lathe(m, [[0.045, 0], [0.045, 0.014], [0, 0.014]], { segments: 30, place: along([0.67, 0.585, 0.111], [0, 0, 1]) }));
+  put("#2a2c2e", (m) => lathe(m, [[0.012, 0], [0.012, 0.02], [0, 0.02]], { segments: 14, place: along([0.67, 0.585, 0.111], [0, 0, 1]) }));
+  [[0.6, "#7cc96a"], [0.67, "#a55bc9"], [0.74, "#d4536b"]].forEach(([x, colour]) => put(colour, (m) => box(m, [x - 0.022, x + 0.022], [0.46, 0.51], [0.105, 0.125], 0.004)));
+  cable(put, "#6b3a7a", [[0.45, Y + 0.05, 0.16], [0.53, 0.2, 0.17], [0.6, 0.36, 0.16], [0.62, 0.46, 0.13]], 0.005);
+}
+
 const BUILDERS = {
   pc01: (put) => dac(put, { body: 0.075, blue: 0.034 }),
   pc02: (put) => dac(put, { body: 0.065, blue: 0.022, height: 0.95 }),
@@ -101,6 +162,7 @@ const BUILDERS = {
   pc06,
   pc08,
   separpress,
+  separsys,
 };
 
 export default function build(variant) {

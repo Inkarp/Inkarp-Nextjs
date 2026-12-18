@@ -39,9 +39,9 @@ function RichText({ text }) {
 
     while ((match = pattern.exec(paragraph)) !== null) {
       if (match.index > cursor) pieces.push(paragraph.slice(cursor, match.index));
-      // The contact page lives at /contactUs (the old site's address); a model
-      // that still writes the earlier /contact gets the live page.
-      const href = match[2].replace(/^\/contact(?=[?#]|$)/, "/contactUs");
+      // The contact page lives at /contact-us (lower case since 18 Dec 2026); a
+      // model that still writes the earlier /contact or /contactUs gets the live page.
+      const href = match[2].replace(/^\/contact(?:us)?(?=[?#]|$)/i, "/contact-us");
       pieces.push(
         <Link
           className="font-semibold text-red underline underline-offset-2 hover:text-rose-700"
@@ -292,7 +292,7 @@ export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
           // the activity indicator below covers that state instead.
           if (!message.content) return null;
 
-          // Claude and Groq both write a plain `[...](/contactUs)` link when the system
+          // Claude and Groq both write a plain `[...](/contact-us)` link when the system
           // prompt tells them to hand a visitor over to the team — catch that free-form
           // phrasing too, not just the local rule engine's explicit offerContact flag.
           const showContactActions = message.offerContact || /\]\(\/contact(Us)?\)/.test(message.content);

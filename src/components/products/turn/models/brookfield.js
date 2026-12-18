@@ -2,7 +2,7 @@
 // rheometers on the arched tripod stand, the cone/plate and coaxial heads,
 // RSX/RSO rheometers, KU-3 and CAP2000+, Computrac moisture analysers, the
 // CTX texture analyser, PFT powder flow tester and PVS rheometer. Screens
-// left blank; no lettering or logos. (DV360 is software: no model.)
+// left blank; no lettering or logos. (DV360 is software and its picture is its logo: no model.)
 
 import { cabinet, cable, painter, range, wedge, beaker } from "./archetypes";
 import { along, box, collector, describe, disc, frontPatch, lathe, moveTo, rod, TAU } from "./kit";

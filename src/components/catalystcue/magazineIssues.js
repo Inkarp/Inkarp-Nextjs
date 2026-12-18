@@ -3,7 +3,7 @@
 // published in it. Built on the server and passed to the previews as props, so
 // the client bundles don't carry the full catalogue data.
 import { applicationResources } from "@/data/applicationResources";
-import { catalystCards } from "@/data/catalystCue";
+import { catalystCards, getCatalystPath } from "@/data/catalystCue";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -51,7 +51,7 @@ export function getMagazineIssues() {
         date: card.Date,
         theme: themeFromSlug(card.slug),
         slug: card.slug,
-        href: `/catalystcue/${encodeURIComponent(card.slug)}`,
+        href: getCatalystPath(card),
         cover: card.image,
         coverAlt: card.altText || `CATALYSTCue Volume ${volume} Issue ${issue} cover, ${card.Date}`,
         notes,

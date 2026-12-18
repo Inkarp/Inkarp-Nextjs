@@ -41,7 +41,7 @@ export default function CoreFAQ({ faqs = [], productName, intro, title }) {
     <section className={`scroll-mt-32 ${s.section} ${s.white}`} id="faq">
       <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
         <div className={s.split}>
-          <div className={s.aside}>
+          <div className={`${s.aside} ${s.asideKeep}`}>
             <span className={s.eyebrow}>FAQ</span>
             <h2 className={s.title}>{title ?? 'Frequently asked questions'}</h2>
             <p className={s.lead}>{intro ?? 'Direct answers for product capability, configuration, pricing, installation and service discussions.'}</p>

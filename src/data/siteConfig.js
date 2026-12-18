@@ -87,7 +87,7 @@ export const siteConfig = {
     },
     {
       label: "Contact Us",
-      href: "/contactUs",
+      href: "/contact-us",
     },
   ],
   contact: {

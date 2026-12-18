@@ -70,7 +70,7 @@ export const pageSeo = {
     keywords:
       "laboratory webinars india, lab instrument webinar, scientific webinar, on-demand lab training, inkarp webinars",
   },
-  "/contactUs": {
+  "/contact-us": {
     label: "Contact",
     title: "Contact Inkarp Instruments — Sales, Demo & Service",
     description:

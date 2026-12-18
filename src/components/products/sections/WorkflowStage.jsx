@@ -52,7 +52,9 @@ const fitsPhoneRail = (steps) => steps.length <= 5 && steps.every((step) => Stri
 const fitsWideRail = (steps) =>
   steps.length <= 5 && steps.every((step) => String(step.title).split(/\s+/).every((word) => word.length <= 12));
 
-export default function WorkflowStage({ section = {}, metrics, diagram = null }) {
+// `compact` (core-style preview only): shorter steps, about two to a screen,
+// so the section takes less scrolling. Live pages don't pass it.
+export default function WorkflowStage({ section = {}, metrics, diagram = null, compact = false }) {
   const steps = section.steps ?? [];
   const figures = metrics ?? section.metrics ?? [];
   const [active, setActive] = useState(0);
@@ -78,7 +80,7 @@ export default function WorkflowStage({ section = {}, metrics, diagram = null })
   const current = steps[active] ?? steps[0];
 
   return (
-    <section className={styles.stage} id="workflow">
+    <section className={styles.stage} data-compact={compact ? '' : undefined} id="workflow">
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
         {section.eyebrow ? (
           <p className={styles.eyebrow}>

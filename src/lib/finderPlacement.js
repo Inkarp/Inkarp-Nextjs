@@ -14,7 +14,7 @@ import { finderObjectives } from "@/data/solutionFinder";
 export function finderPlacement(pathname = "/") {
   if (pathname === "/" || pathname === "/products" || pathname === "/application-resources") return "stripe";
   if (/^\/(workflows|blogs)(\/|$)/.test(pathname)) return "stripe";
-  if (/^\/(quote|contactUs|service|thank-you|careers|privacy-policy|terms-and-conditions)(\/|$)/.test(pathname)) return "none";
+  if (/^\/(quote|contact-us|service|thank-you|careers|privacy-policy|terms-and-conditions)(\/|$)/.test(pathname)) return "none";
   if (/^\/products\/./.test(pathname)) return "none";
   if (/^\/solution-finder(\/analyze)?$/.test(pathname)) return "none";
   return "launcher";

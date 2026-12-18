@@ -1,11 +1,11 @@
 // Product pages whose key figures show as the 360° stage (TurnStats), by
 // slug: the drawn model to load and, for a family of products drawn from one
-// file, which of them. A page not listed keeps the plain stats bar: software
-// with no instrument to draw (AVA lab control software, Brookfield DV360,
-// Nanalysis Experiment Designer, NMReady-connect and Remote Access,
-// Affilabs.core), the ECOM SeparSys page (its photo is a flow diagram) and
-// the LabStation-i size configuration page (no key figures). Each model is
-// loaded only on its own page.
+// file, which of them. A page not listed keeps the plain stats bar: Brookfield
+// DV360 (its picture is the software's logo, nothing to draw) and the
+// LabStation-i size configuration page (no key figures). Software pages are
+// drawn from their pictures: the screens they run on (software.js), the
+// spectrometer in the NMReady-CONNECT diagram, and the SeparSys system read
+// off its flow diagram. Each model is loaded only on its own page.
 
 const advion = () => import("./models/advion");
 const brookfield = () => import("./models/brookfield");
@@ -57,6 +57,7 @@ const proscientific = () => import("./models/proscientific");
 const nanalysis = () => import("./models/nanalysis");
 const luzchem = () => import("./models/luzchem");
 const ecom = () => import("./models/ecom");
+const software = () => import("./models/software");
 
 export const TURN_MODELS = {
   // Heidolph
@@ -116,6 +117,7 @@ export const TURN_MODELS = {
   "mya-4-control-options": [mya4, "control"],
   "mya-4-vessels-and-accessories": [mya4, "vessels"],
   "carousel-stirring-hotplates": [radleys, "stirringHotplate"],
+  "ava-lab-control-software": [software, "ava"],
   "findenser-super-air-condenser": [radleys, "findenser"],
   "heat-on-block-system": [radleys, "heatOn"],
   "cool-it-bowl-insulated-bowls": [radleys, "coolIt"],
@@ -393,11 +395,14 @@ export const TURN_MODELS = {
   "pro400dsel-digital-benchtop-homogenizer": [proscientific, "pro400dsel"],
   "pro400pc-programmable-benchtop-homogenizer": [proscientific, "pro400pc"],
   "pro400pcel-programmable-benchtop-homogenizer": [proscientific, "pro400pcel"],
-  // Nanalysis (Experiment Designer, NMReady-connect and Remote Access are software)
+  // Nanalysis (Experiment Designer and Remote Access are drawn as the screens they show)
   "60teach": [nanalysis, "teach"],
   "autosample-60": [nanalysis, "autosample"],
   "nanalysis-60-benchtop-nmr-spectrometer": [nanalysis, "nmr60"],
   "nanalysis-100-benchtop-nmr-spectrometer": [nanalysis, "nmr100"],
+  "nmready-connect": [nanalysis, "connect"],
+  "experiment-designer": [software, "designer"],
+  "remote-access": [software, "remote"],
   // Sartorius
   "arium-advance-edi-lab-water-purification-system": [sartorius, "advanceEdi"],
   "arium-advance-ro-lab-water-purification-system": [sartorius, "advanceRo"],
@@ -422,13 +427,14 @@ export const TURN_MODELS = {
   "phoenix-h-genie-platform-flow-reactor": [thalesnano, "platform"],
   "phoenix-ii-flow-reactor": [thalesnano, "phoenix2"],
   "photocube-plus": [thalesnano, "photocube"],
-  // ECOM (the SeparSys page shows a flow diagram, so it has no model)
+  // ECOM (SeparSys is read off its flow diagram)
   "separchrom-dac-pc01-hplc-columns-with-axial-compression": [ecom, "pc01"],
   "separchrom-dac-pc02-mplc-columns-for-preparative-chromatography": [ecom, "pc02"],
   "separchrom-pc04-non-metal-columns-for-preparative-chromatography": [ecom, "pc04"],
   "separchrom-pc06-mplc-and-lplc-columns-for-preparative-chromatography": [ecom, "pc06"],
   "separchrom-pc08-hplc-columns-for-preparative-chromatography": [ecom, "pc08"],
   "separpress-columns-for-preparative-chromatography": [ecom, "separpress"],
+  "separsys-hp-400-800-fp-300-ds-plc-industrial-systems": [ecom, "separsys"],
   // Rotzmeier
   "accessories": [rotzmeier, "accessories"],
   "safety-barrels-for-in-plant-use": [rotzmeier, "barrels"],
@@ -492,9 +498,10 @@ export const TURN_MODELS = {
   "nexta-sta200-sta200rv-sta300-simultaneous-thermal-analyzers": [hitachi, "sta"],
   "nexta-dma200-dynamic-mechanical-analyzer": [hitachi, "dma"],
   "tma7100-tma7300-thermomechanical-analyzers": [hitachi, "tma"],
-  // Affinité Instruments (Affilabs.core is software)
+  // Affinité Instruments (Affilabs.core is drawn as its two displays)
   "p4pro-and-affipump-surface-plasmon-resonance": [affinite, "p4pro"],
   "p4spr-surface-plasmon-resonance": [affinite, "p4spr"],
+  "affilabs-core-software": [software, "affilabs"],
   // Hohsen
   "automatic-coin-cell-crimper": [hohsen, "automatic"],
   "manual-coin-cell-crimper": [hohsen, "manual"],

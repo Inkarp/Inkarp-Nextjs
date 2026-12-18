@@ -371,6 +371,19 @@ export default function CoreProductInfo({ product }) {
           <>
             <h3 className={s.panelTitle}>{specsSec?.title ?? 'Technical specifications'}</h3>
             <Paragraphs sec={specsSec} />
+            {specsSec?.video?.src ? (
+              <video
+                aria-label={specsSec.video.label}
+                autoPlay
+                className={s.video}
+                loop
+                muted
+                playsInline
+                poster={specsSec.video.poster}
+                preload="metadata"
+                src={specsSec.video.src}
+              />
+            ) : null}
             <SpecRows columns={specsSec?.columns} specs={product.technicalSpecs ?? []} />
             <p className={s.note}>{specsSec?.note ?? SPECS_NOTE}</p>
             {specsSec?.groups?.length > 0 && <Groups groups={specsSec.groups} />}

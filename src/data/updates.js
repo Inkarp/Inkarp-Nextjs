@@ -1,6 +1,6 @@
 import { getRecentPosts } from "./blogs";
 import { webinars } from "./webinars";
-import { catalystCards } from "./catalystCue";
+import { catalystCards, getCatalystPath } from "./catalystCue";
 
 function toTimestamp(value) {
   const parsed = Date.parse(value);
@@ -71,7 +71,7 @@ export function getPulseUpdates(limit = 6, now = new Date()) {
       type: "magazine",
       title: card.title,
       date: card.Date,
-      href: `/catalystcue/${encodeURIComponent(card.slug)}`,
+      href: getCatalystPath(card),
     }));
 
   return [...blogItems, ...webinarItems, ...magazineItems]

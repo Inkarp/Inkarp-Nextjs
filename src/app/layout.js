@@ -52,9 +52,9 @@ export const metadata = {
   authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
   creator: SITE_AUTHOR,
   publisher: SITE_PUBLISHER,
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical (removed 18 Dec 2026): every real page sets its own,
+  // and a default of "/" put the home page's address on "not found" and
+  // noindex pages.
   robots: {
     index: true,
     follow: true,

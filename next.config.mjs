@@ -6,9 +6,11 @@ const nextConfig = {
   // overwrites the .next directory a running `next dev` is serving from.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
 
-  // No redirects on purpose (30 Nov 2026): every address answers as itself.
-  // Old-site and moved-page redirects are handled by the SEO team, outside
-  // this codebase; the old list is in git history (src/data/legacyRedirects.mjs).
+  // Redirects (SEO go-live, 18 Dec 2026): old-site addresses, capital letters,
+  // trailing slashes and www/http all go to the final address in one 301, in
+  // src/proxy.js (the list: src/data/legacyRedirects.mjs). Next.js's own
+  // trailing-slash 308 is off so it cannot add a second step in front.
+  skipTrailingSlashRedirect: true,
 };
 
 export default nextConfig;

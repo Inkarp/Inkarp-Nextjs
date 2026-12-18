@@ -59,7 +59,40 @@
   }
 }
 
-/* With motion: the readouts power on one after another. */
+/* Light tone (core-style preview): the same cards in light grey, dark
+   figures, a short red line on top in place of the green light. */
+.light .readout {
+  border-color: var(--line-light);
+  background: #f5f5f5;
+  box-shadow: none;
+}
+
+.light .readout::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  width: 28px;
+  height: 3px;
+  background: var(--red);
+  transform-origin: left center;
+}
+
+.light .readoutLabel {
+  color: var(--ink-soft);
+}
+
+.light .readoutValue {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.light .readoutLed {
+  display: none;
+}
+
+/* With motion: the readouts power on one after another (light: they rise
+   in and the red line draws). */
 @media (prefers-reduced-motion: no-preference) {
   .readout {
     animation: powerOn 700ms steps(1, end) calc(var(--i) * 180ms) both;
@@ -67,6 +100,34 @@
 
   .readoutLed {
     animation: blink 2.4s ease-in-out calc(var(--i) * 300ms) infinite;
+  }
+
+  .light .readout {
+    animation: riseIn 520ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 140ms) both;
+  }
+
+  .light .readout::before {
+    animation: drawLine 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(250ms + var(--i) * 140ms) both;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

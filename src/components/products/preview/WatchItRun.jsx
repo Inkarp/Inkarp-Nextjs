@@ -10,10 +10,12 @@ import styles from "./WatchItRun.module.css";
  * src/components/products/sections/WorkflowStage.jsx.
  */
 
-export function HeroReadouts({ stats }) {
+// tone "light" (the core-style preview): light grey cards with dark figures
+// and a short red line on top, in place of the dark display panels.
+export function HeroReadouts({ stats, tone }) {
   if (!stats?.length) return null;
   return (
-    <dl className={styles.readouts}>
+    <dl className={`${styles.readouts} ${tone === "light" ? styles.light : ""}`}>
       {stats.map((stat, index) => (
         <div className={styles.readout} key={stat.label} style={{ "--i": index }}>
           <dt className={styles.readoutLabel}>{stat.label}</dt>

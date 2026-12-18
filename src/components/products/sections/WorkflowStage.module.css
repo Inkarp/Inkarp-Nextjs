@@ -314,6 +314,19 @@
   }
 }
 
+/* Compact (core-style preview only): shorter steps, about two to a screen. */
+.stage[data-compact] .step {
+  min-height: 0;
+  padding: 22px 0 22px 22px;
+}
+
+@media (min-width: 1024px) {
+  .stage[data-compact] .step {
+    min-height: 36vh;
+    padding: 28px 0 28px 28px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rail li {
     transition: border-color 300ms ease, color 300ms ease;

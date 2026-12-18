@@ -199,10 +199,19 @@ export const catalystCards = [
   },
 ];
 
+// An issue's web address is its slug in lower case (clean URLs for SEO, 18 Dec
+// 2026). The slug as written stays the PDF's file name and the issue's theme.
+// The old mixed-case addresses go to these in one step (src/proxy.js).
+export function getCatalystPath(card) {
+  return `/catalystcue/${card.slug.toLowerCase()}`;
+}
+
 export function getCatalystCardBySlug(slug) {
-  return catalystCards.find((card) => card.slug === slug);
+  const wanted = String(slug ?? "").toLowerCase();
+  return catalystCards.find((card) => card.slug.toLowerCase() === wanted);
 }
 
 export function getCatalystPdfPath(slug) {
-  return `/assets/catalyst/pdfs/${slug}.pdf`;
+  const card = getCatalystCardBySlug(slug);
+  return `/assets/catalyst/pdfs/${card?.slug ?? slug}.pdf`;
 }

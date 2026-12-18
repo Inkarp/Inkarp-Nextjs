@@ -33,7 +33,7 @@ function DexterNotFound() {
             <Link className={secondary} href="/workflows">
               Workflows
             </Link>
-            <Link className={secondary} href="/contactUs">
+            <Link className={secondary} href="/contact-us">
               Contact us
             </Link>
             <Link className={secondary} href="/">

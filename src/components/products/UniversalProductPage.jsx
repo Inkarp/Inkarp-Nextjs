@@ -28,6 +28,8 @@ import WhyLabsChoose from './sections/WhyLabsChoose';
 import StandardsCerts from './sections/StandardsCerts';
 import ServiceMap from './sections/ServiceMap';
 import FAQSection from './sections/FAQSection';
+import CoreFAQ from './preview/core/CoreFAQ';
+import CoreComparison from './preview/core/CoreComparison';
 import DemoBooking from './sections/DemoBooking';
 import SupportStrip from './sections/SupportStrip';
 import ProductMicrositeLayer from './ProductMicrositeLayer';
@@ -37,7 +39,10 @@ import RecTag from '@/components/home/RecTag';
 
 // `sectionOverrides` (previews only): a node to show in place of a section, by
 // its key below ("stats" for the stats bar). The live pages pass none.
-export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false, sectionOverrides = null }) {
+// `reviewedLayout` (data/products/reviewedLayout.js): no stats bar (the route
+// shows the figures in the hero), shorter workflow steps, and the method
+// comparison and FAQ with their headings on the left.
+export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false, sectionOverrides = null, reviewedLayout = false }) {
   if (!product) return null;
 
   const lf = product.longForm ?? {};
@@ -66,7 +71,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     workflowSection?.steps?.length > 0 && {
       key: 'workflow',
-      node: <WorkflowStage diagram={workflowDiagram} metrics={performanceSection?.metrics} section={workflowSection} />,
+      node: <WorkflowStage compact={reviewedLayout} diagram={workflowDiagram} metrics={performanceSection?.metrics} section={workflowSection} />,
     },
     product.orbitVisualizer && {
       key: 'orbit-visualizer',
@@ -138,7 +143,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     product.comparison && {
       key: 'method-comparison',
-      node: <MethodComparison data={product.comparison} />,
+      node: reviewedLayout ? <CoreComparison data={product.comparison} /> : <MethodComparison data={product.comparison} />,
     },
     product.quiz && {
       key: 'fit-quiz',
@@ -162,7 +167,11 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     product.faqs?.length > 0 && {
       key: 'faq',
-      node: <FAQSection faqs={product.faqs} intro={product.faqIntro} productName={product.name} title={product.faqTitle} />,
+      node: reviewedLayout ? (
+        <CoreFAQ faqs={product.faqs} intro={product.faqIntro} productName={product.name} title={product.faqTitle} />
+      ) : (
+        <FAQSection faqs={product.faqs} intro={product.faqIntro} productName={product.name} title={product.faqTitle} />
+      ),
     },
     product.booking && {
       key: 'demo-booking',
@@ -180,7 +189,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
 
       {/* Stats bar: a 360° stage round a drawn model of the product where one is made (turn/turnModels.js), the same figures it would show */}
       {sectionOverrides?.stats ??
-        (hasTurnModel(product.slug) ? (
+        (reviewedLayout ? null : hasTurnModel(product.slug) ? (
           <TurnStats
             intro={lf.statsIntro}
             model={product.slug}
@@ -230,7 +239,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href={lf.cta.href ?? '/contactUs'}
+              href={lf.cta.href ?? '/contact-us'}
               className="inline-flex w-full items-center justify-center border border-rose-200 bg-rose-50 px-5 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 sm:w-auto sm:px-6"
             >
               {lf.cta.label}
@@ -241,7 +250,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
             {lf.cta.secondaryLabel && (
               <a
                 className="inline-flex w-full items-center justify-center border border-line-light bg-white px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-rose-300 hover:text-rose-700 sm:w-auto sm:px-6"
-                href={lf.cta.secondaryHref ?? '/contactUs'}
+                href={lf.cta.secondaryHref ?? '/contact-us'}
               >
                 {lf.cta.secondaryLabel}
               </a>
@@ -249,7 +258,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
             {lf.cta.tertiaryLabel && (
               <a
                 className="inline-flex w-full items-center justify-center border border-line-light bg-white px-5 py-3.5 text-sm font-semibold text-ink transition hover:border-rose-300 hover:text-rose-700 sm:w-auto sm:px-6"
-                href={lf.cta.tertiaryHref ?? '/contactUs'}
+                href={lf.cta.tertiaryHref ?? '/contact-us'}
               >
                 {lf.cta.tertiaryLabel}
               </a>

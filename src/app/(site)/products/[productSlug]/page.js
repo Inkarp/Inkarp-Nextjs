@@ -29,6 +29,8 @@ import CatalogueDownloadButton from "@/components/products/CatalogueDownloadButt
 import { getProductCatalogue } from "@/data/productCatalogues";
 import { getHeroDrawingKind, getWorkflowDiagramKind } from "@/data/products/heroDrawings";
 import HeroDrawing from "@/components/products/HeroDrawing";
+import { HeroReadouts } from "@/components/products/preview/WatchItRun";
+import { hasReviewedLayout } from "@/data/products/reviewedLayout";
 
 const DEFAULT_AUTHORIZED_REGION = "India";
 
@@ -97,13 +99,16 @@ export default async function ProductPage({ params }) {
     (overviewIsString ? product.overview : product.subhead) ??
     "";
   const heroParagraphs = product.longForm?.heroParagraphs ?? [];
-  const ctaHref = isRichPage ? "#booking" : "/contactUs";
+  const ctaHref = isRichPage ? "#booking" : "/contact-us";
   const heroHookMatch = overviewIsString
     ? product.overview.match(/^(.*?)(?=\s+(?:The Hei-FLOW|The Heidolph)\b)/)
     : null;
   const heroHook = product.longForm?.heroHook ?? heroHookMatch?.[1]?.trim();
   const showHeroHook = Boolean(heroHook && heroLead && !heroLead.startsWith(heroHook));
   const heroDrawingKind = getHeroDrawingKind(product.slug);
+  // Reviewed layout (data/products/reviewedLayout.js): the key figures sit in
+  // the hero as light grey cards, in place of the stats stage under it.
+  const reviewedLayout = hasReviewedLayout(product.slug);
 
   const faqJsonLd = product.faqs?.length > 0 ? {
     "@context": "https://schema.org",
@@ -224,6 +229,7 @@ export default async function ProductPage({ params }) {
                 </span>
               ))}
             </div>
+            {reviewedLayout ? <HeroReadouts stats={product.longForm?.stats ?? product.stats ?? []} tone="light" /> : null}
             {showHeroHook ? (
               <p className="mt-5 text-lg font-normal leading-7 tracking-tight text-ink sm:text-xl">
                 {heroHook}
@@ -307,7 +313,7 @@ export default async function ProductPage({ params }) {
       </section>
 
       <div id="product-details">
-        {isRichPage ? <UniversalProductPage hasCatalogue={Boolean(productCatalogue)} product={product} workflowDiagram={getWorkflowDiagramKind(product)} workflowSection={productWorkflows[product.slug]} /> : <LegacyProductContent product={product} />}
+        {isRichPage ? <UniversalProductPage hasCatalogue={Boolean(productCatalogue)} product={product} reviewedLayout={reviewedLayout} workflowDiagram={getWorkflowDiagramKind(product)} workflowSection={productWorkflows[product.slug]} /> : <LegacyProductContent product={product} />}
       </div>
 
       <FinderProductPrompt
@@ -374,7 +380,7 @@ function ProductImageActions({ catalogue, href, product, secondary }) {
       ) : null}
       {secondary?.label && (
         <Link
-          href={secondary.href ?? "/contactUs"}
+          href={secondary.href ?? "/contact-us"}
           className="inline-flex h-14 w-full items-center justify-center border border-line-light bg-white px-6 text-base font-semibold text-ink transition hover:-translate-y-0.5 hover:border-red hover:text-red"
         >
           {secondary.label}
@@ -463,7 +469,7 @@ function LegacyProductContent({ product }) {
               <h2 className="text-[26px] font-semibold tracking-tight text-ink sm:text-4xl">{lf.cta.title}</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-ink-soft">{lf.cta.description}</p>
             </div>
-            <Link href={lf.cta.href ?? "/contactUs"} className="inline-flex items-center justify-center border border-rose-200 bg-rose-50 px-6 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100">
+            <Link href={lf.cta.href ?? "/contact-us"} className="inline-flex items-center justify-center border border-rose-200 bg-rose-50 px-6 py-3.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100">
               {lf.cta.label} <FiArrowRight className="ml-2" />
             </Link>
           </div>

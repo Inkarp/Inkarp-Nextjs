@@ -1,5 +1,5 @@
 ﻿import { posts } from "@/data/blogs";
-import { catalystCards } from "@/data/catalystCue";
+import { catalystCards, getCatalystPath } from "@/data/catalystCue";
 import { pageSeo, SITE_URL } from "@/data/pageSeo";
 import { getAllProducts } from "@/data/products/principals";
 import { workflowIndustries } from "@/data/homeShowcase";
@@ -66,7 +66,7 @@ export default function sitemap() {
   const magazineEntries = catalystCards
     .filter((card) => card?.slug)
     .map((card) =>
-      entry(`/catalystcue/${card.slug}`, {
+      entry(getCatalystPath(card), {
         lastModified: parseDate(card.Date),
         changeFrequency: "yearly",
         priority: 0.6,

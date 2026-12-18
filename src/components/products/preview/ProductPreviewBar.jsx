@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { PREVIEW_SLUG } from "./previewProduct";
 
-// Three ways to make one product page (Hei-VAP Core) more alive, for the
-// team to choose from, and the live page as it is.
+// The Hei-VAP Core previews for the team to choose from (three ways to make
+// the page more alive, and the Core style restyle), and the live page as it is.
 const OPTIONS = [
   { key: "a", label: "A · Watch it run", href: "/products-preview/watch-it-run" },
   { key: "b", label: "B · Check your method", href: "/products-preview/check-your-method" },
   { key: "c", label: "C · Recovery race", href: "/products-preview/recovery-race" },
+  { key: "core", label: "Core style", href: "/products-preview/core-style" },
   { key: "live", label: "Live page now", href: `/products/${PREVIEW_SLUG}` },
 ];
 

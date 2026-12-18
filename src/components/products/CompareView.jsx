@@ -234,7 +234,7 @@ function ProductColumnHeader({ col }) {
       </div>
 
       <div className="flex gap-1.5">
-        <RequestQuoteButton className={HEADER_REQUEST_QUOTE_CLASS} href="/contactUs" product={product} />
+        <RequestQuoteButton className={HEADER_REQUEST_QUOTE_CLASS} href="/contact-us" product={product} />
         <AddToQuoteButton product={product} variant="card" />
       </div>
 

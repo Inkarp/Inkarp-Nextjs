@@ -1,7 +1,7 @@
 // Affinité Instruments SPR, drawn from the product photos: the P4PRO with
 // AffiPump (white housing with blue edge lines, black top, sample caps,
-// front fluid connectors) and the low P4SPR. The Affilabs.core page shows
-// software only, so it has no model. No lettering, logos or readings.
+// front fluid connectors) and the low P4SPR. Affilabs.core (software)
+// is drawn as its two displays in software.js. No lettering, logos or readings.
 
 import { cabinet, painter, range } from "./archetypes";
 import { along, box, collector, describe, disc, frontPatch, lathe } from "./kit";

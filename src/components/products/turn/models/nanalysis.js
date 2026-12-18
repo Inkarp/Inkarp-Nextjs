@@ -1,9 +1,10 @@
 // Nanalysis benchtop NMR, drawn from the product photos: the 60 and 100
 // MHz spectrometers and the 60Teach (a housing that rises from a sloping
 // touchscreen front to a sample port on top, with its green light ring),
-// and the Autosample-60 with its tube carousel and tall hood. The software
-// pages (Experiment Designer, NMReady-connect, Remote Access) have no
-// instrument to draw. No lettering, logos or readings.
+// and the Autosample-60 with its tube carousel and tall hood. NMReady-CONNECT
+// is the light grey spectrometer in its connection diagram; Experiment
+// Designer and Remote Access are screens (software.js). No lettering, logos
+// or readings.
 
 import { painter, range, topPatch, wedge } from "./archetypes";
 import { along, box, collector, describe, disc, frontPatch, lathe, MATERIALS, moveTo, torus } from "./kit";
@@ -43,6 +44,7 @@ const BUILDERS = {
   nmr60: (put) => spectrometer(put, { w: 0.42, d: 0.48, back: 0.3, body: "#55595e", glow: "edge" }),
   nmr100: (put) => spectrometer(put, { w: 0.5, d: 0.56, back: 0.36, body: "#4a4e53", glow: "edge" }),
   teach: (put) => spectrometer(put, { w: 0.42, d: 0.5, back: 0.32, body: "#3f4a63" }),
+  connect: (put) => spectrometer(put, { w: 0.42, d: 0.48, back: 0.3, body: "#e2e4e6", top: "#c8ccd0", bezel: "#b4b9be", glow: "edge" }),
   autosample,
 };
 

@@ -29,7 +29,7 @@ import StandardsCerts from './sections/StandardsCerts';
 import ServiceMap from './sections/ServiceMap';
 import FAQSection from './sections/FAQSection';
 import CoreFAQ from './preview/core/CoreFAQ';
-import CoreComparison from './preview/core/CoreComparison';
+import MirrorComparison from './preview/core/MirrorComparison';
 import DemoBooking from './sections/DemoBooking';
 import SupportStrip from './sections/SupportStrip';
 import ProductMicrositeLayer from './ProductMicrositeLayer';
@@ -40,8 +40,9 @@ import RecTag from '@/components/home/RecTag';
 // `sectionOverrides` (previews only): a node to show in place of a section, by
 // its key below ("stats" for the stats bar). The live pages pass none.
 // `reviewedLayout` (data/products/reviewedLayout.js): no stats bar (the route
-// shows the figures in the hero), shorter workflow steps, and the method
-// comparison and FAQ with their headings on the left.
+// shows the figures in the hero), a datasheet backdrop on Product information,
+// shorter workflow steps, the method comparison as a mirror round a centre
+// spine (MirrorComparison) and the FAQ with its heading on the left.
 export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false, sectionOverrides = null, reviewedLayout = false }) {
   if (!product) return null;
 
@@ -67,7 +68,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
   const productSections = [
     {
       key: 'product-info',
-      node: <ProductInfoTabs product={product} />,
+      node: <ProductInfoTabs datasheet={reviewedLayout} product={product} />,
     },
     workflowSection?.steps?.length > 0 && {
       key: 'workflow',
@@ -143,7 +144,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     product.comparison && {
       key: 'method-comparison',
-      node: reviewedLayout ? <CoreComparison data={product.comparison} /> : <MethodComparison data={product.comparison} />,
+      node: reviewedLayout ? <MirrorComparison data={product.comparison} /> : <MethodComparison data={product.comparison} />,
     },
     product.quiz && {
       key: 'fit-quiz',

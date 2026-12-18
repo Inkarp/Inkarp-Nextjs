@@ -1,0 +1,440 @@
+/* Method comparison as a mirror (MirrorComparison.jsx, reviewed layout): the
+   parameters run down a centre spine and the two approaches read out to either
+   side, styled exactly alike, so neither column is presented as the weak one.
+   Rows reveal from the centre outwards on both sides at once. */
+
+.board {
+  --spine: 16rem;
+  /* Equal to the tiles' side padding, so head text and value text line up. */
+  --gap: 18px;
+  position: relative;
+  margin-top: 8px;
+}
+
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--spine) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* DOM order is parameter, left, right (reading order for screen readers);
+   the grid places them left | parameter | right. */
+.mid {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.left {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.right {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* ── Heads: the two approaches in one identical style ── */
+.headRow {
+  margin-bottom: 14px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.head.left {
+  justify-content: flex-end;
+  margin-right: var(--gap);
+}
+
+.head.right {
+  justify-content: flex-start;
+  margin-left: var(--gap);
+}
+
+/* The same small red square on both approaches' heads. */
+.head.left::after,
+.head.right::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+}
+
+.head.mid {
+  align-self: end;
+  justify-content: center;
+  padding-bottom: 14px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* ── Spine: a drawing's centre line (long dash, dot) through the beads ── */
+.spine {
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  bottom: 6px;
+  width: 1px;
+  margin-left: -0.5px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #b4b9be 0 14px,
+    transparent 14px 18px,
+    #b4b9be 18px 21px,
+    transparent 21px 25px
+  );
+  transform-origin: 50% 0;
+}
+
+/* ── Rows ── */
+/* Extra room on top for the parameter name written above each bead. */
+.row {
+  position: relative;
+  padding: 16px 0 4px;
+}
+
+/* Each value is a raised white tile hugging the spine, the same on both sides. */
+.value {
+  display: flex;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.value.left {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.value.right {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.tile {
+  display: block;
+  max-width: 100%;
+  padding: 12px var(--gap);
+  background: #fff;
+  border: 1px solid var(--line-light);
+  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.04), 0 8px 18px -10px rgba(22, 22, 22, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.row:hover .tile {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(22, 22, 22, 0.05), 0 14px 26px -12px rgba(22, 22, 22, 0.3);
+}
+
+/* The shared parameter, drawn like a dimension line: a numbered bead on the
+   centre line, the name written just above it (no box), and an arrow out of
+   the bead to each side, pointing at the two values. The arrows carry the
+   colour; both sides' tiles stay alike. Each arm is a 14 px box: a line drawn
+   as a background (fading in from the bead) and a chevron head, so the
+   reveal's clip-path keeps the head whole. */
+.param {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.arm {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: 14px;
+  color: var(--red);
+  background-repeat: no-repeat;
+  background-size: calc(100% - 3px) 2px;
+  transition: transform 0.25s ease;
+}
+
+.armLeft {
+  background-image: linear-gradient(270deg, rgba(190, 0, 16, 0.3), var(--red));
+  background-position: right center;
+}
+
+.armRight {
+  background-image: linear-gradient(90deg, rgba(190, 0, 16, 0.3), var(--red));
+  background-position: left center;
+}
+
+.arm::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-top: 2.5px solid currentColor;
+  border-right: 2.5px solid currentColor;
+}
+
+.armLeft::after {
+  left: 2px;
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+.armRight::after {
+  right: 2px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.bead {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--red);
+  background: #fff;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--parchment-alt);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* The name sits above the bead like a dimension's text, on a strip of the
+   section's own grey so the centre line breaks behind it. */
+.name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + 17px);
+  z-index: 1;
+  max-width: calc(var(--spine) - 12px);
+  padding: 0 8px;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--parchment-alt);
+  transform: translateX(-50%);
+  transition: color 0.2s ease;
+}
+
+.row:hover .bead {
+  color: #fff;
+  background: var(--red);
+  transform: scale(1.08);
+}
+
+.row:hover .name {
+  color: var(--red);
+}
+
+/* On hover both arrows reach a little further towards their values. */
+.row:hover .armLeft::after {
+  transform: translate(-3px, -50%) rotate(-135deg);
+}
+
+.row:hover .armRight::after {
+  transform: translate(3px, -50%) rotate(45deg);
+}
+
+.arm::after {
+  transition: transform 0.25s ease;
+}
+
+/* Column name inside each value: only on phones, where the heads are hidden. */
+.cellLabel {
+  display: none;
+}
+
+/* ── Reveal (only once script has armed it; no script = all shown) ── */
+.board[data-reveal] .spine {
+  transition: transform 0.9s ease;
+}
+
+.board[data-reveal] .value {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 80ms + 150ms);
+}
+
+/* The arrows grow out from the tag to both sides at once. */
+.board[data-reveal] .arm {
+  clip-path: inset(0 -6px 0 -6px);
+  transition: clip-path 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 80ms + 150ms);
+}
+
+.board[data-reveal="off"] .spine {
+  transform: scaleY(0);
+}
+
+.board[data-reveal="off"] .armLeft {
+  clip-path: inset(0 0 0 100%);
+}
+
+.board[data-reveal="off"] .armRight {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Beads pop onto the centre line first, then the arrows grow out of them.
+   The pop uses `scale`, so the hover's `transform` stays instant. */
+.board[data-reveal] .bead {
+  transition: opacity 0.4s ease, scale 0.4s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition-delay: calc(var(--i, 0) * 80ms + 60ms), calc(var(--i, 0) * 80ms + 60ms), 0s, 0s, 0s;
+}
+
+.board[data-reveal] .name {
+  transition: opacity 0.4s ease, color 0.2s ease;
+  transition-delay: calc(var(--i, 0) * 80ms + 60ms), 0s;
+}
+
+.board[data-reveal="off"] .bead {
+  opacity: 0;
+  scale: 0.5;
+}
+
+.board[data-reveal="off"] .name {
+  opacity: 0;
+}
+
+.board[data-reveal="off"] .value {
+  opacity: 0;
+}
+
+.board[data-reveal="off"] .value.left {
+  transform: translateX(10px);
+}
+
+.board[data-reveal="off"] .value.right {
+  transform: translateX(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board[data-reveal] .spine,
+  .board[data-reveal] .arm,
+  .board[data-reveal] .bead,
+  .board[data-reveal] .name,
+  .board[data-reveal] .value {
+    transition: none;
+  }
+}
+
+/* ── Phones and small tablets: one card per parameter, the two values as
+      equal halves side by side ── */
+@media (max-width: 819px) {
+  .headRow,
+  .spine {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    margin-bottom: 12px;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--line-light);
+    box-shadow: 0 1px 2px rgba(22, 22, 22, 0.04), 0 8px 18px -10px rgba(22, 22, 22, 0.2);
+  }
+
+  .mid {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .arm {
+    display: none;
+  }
+
+  /* The parameter heads the card: bead then name, on one line. */
+  .param {
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .bead {
+    order: 0;
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+    box-shadow: none;
+  }
+
+  .name {
+    position: static;
+    order: 1;
+    max-width: none;
+    padding: 0;
+    white-space: normal;
+    text-align: left;
+    background: none;
+    transform: none;
+  }
+
+  .value.left,
+  .value.right {
+    display: block;
+    padding: 10px 14px 13px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  /* The card itself is the raised surface on phones. */
+  .tile {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .row:hover .tile {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .value.left {
+    border-right: 1px solid var(--line-light);
+  }
+
+  .cellLabel {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .board[data-reveal="off"] .value.left,
+  .board[data-reveal="off"] .value.right {
+    transform: none;
+  }
+}

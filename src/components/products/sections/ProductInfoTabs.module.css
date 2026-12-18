@@ -1,0 +1,107 @@
+/* "Datasheet" backdrop for the Product information section (ProductInfoTabs
+   with `datasheet`, reviewed layout only). A sibling of the workflow stage's
+   graph paper (WorkflowStage.module.css): dots instead of lines, a graduated
+   scale along the top edge, and a faint control dial in the top-right corner
+   whose short red arc stands for the instrument's LED ring. Everything sits on
+   one absolutely placed layer that clips itself, so the section never gets
+   overflow:hidden (the specs video inside it is sticky). */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(22, 22, 22, 0.13) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 11px 18px;
+  /* Full strength by the hero, fading out before the workflow's grid begins. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
+}
+
+/* Graduated scale: a hairline with minor ticks every 8 px and major ones every 40 px. */
+.scale {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-top: 1px solid var(--line-light);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(22, 22, 22, 0.22) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(22, 22, 22, 0.12) 0 1px, transparent 1px 8px);
+  background-size: 100% 12px, 100% 6px;
+  background-repeat: no-repeat;
+}
+
+/* Low behind the tab panel (which is white and covers its lower half): only
+   the top of the dial rises above the panel, in the free space right of the
+   tab row and below the description, so it never sits behind text. */
+.dial {
+  position: absolute;
+  top: 110px;
+  right: -190px;
+  width: 440px;
+  height: 440px;
+  transform-origin: 50% 50%;
+}
+
+.ring {
+  fill: none;
+  stroke: rgba(22, 22, 22, 0.08);
+  stroke-width: 1;
+}
+
+.ringDashed {
+  fill: none;
+  stroke: rgba(22, 22, 22, 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+.tick {
+  stroke: rgba(22, 22, 22, 0.14);
+  stroke-width: 1;
+}
+
+.tickMajor {
+  stroke: rgba(22, 22, 22, 0.24);
+  stroke-width: 1.5;
+}
+
+.led {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.38;
+}
+
+/* Phones and tablets: the description and tabs fill the width, so the dial
+   would sit behind words. */
+@media (max-width: 1023px) {
+  .dial {
+    display: none;
+  }
+}
+
+/* The dial turns a little as the section scrolls in, like a knob being set.
+   Browsers without scroll-linked animation just show it still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dial {
+      animation: dialTurn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes dialTurn {
+  from {
+    transform: rotate(-40deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}

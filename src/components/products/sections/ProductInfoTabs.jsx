@@ -12,6 +12,52 @@ import {
 import SectionHeader from './SectionHeader';
 import LeadText from './LeadText';
 import TechnicalSpecsTable from '../TechnicalSpecsTable';
+import styles from './ProductInfoTabs.module.css';
+
+/* ── Datasheet backdrop (reviewed layout) ───────────────
+   Dot grid, a graduated scale on the top edge and a faint control dial
+   whose red arc stands for the LED ring. Drawn, decorative only. */
+const DIAL_C = 220;
+const dialPoint = (r, deg) => {
+  const a = (deg * Math.PI) / 180;
+  return [Number((DIAL_C + r * Math.cos(a)).toFixed(2)), Number((DIAL_C + r * Math.sin(a)).toFixed(2))];
+};
+const DIAL_TICKS = Array.from({ length: 60 }, (_, i) => {
+  const major = i % 5 === 0;
+  const [x1, y1] = dialPoint(major ? 170 : 178, i * 6);
+  const [x2, y2] = dialPoint(major ? 194 : 190, i * 6);
+  return { major, x1, y1, x2, y2 };
+});
+const LED_R = 162;
+const LED_CIRC = 2 * Math.PI * LED_R;
+// A 90° arc over the top of the dial (205° to 295°), the part that shows above
+// the tab panel.
+const LED_START = 205;
+const LED_DASH = `${(LED_CIRC * (90 / 360)).toFixed(1)} ${LED_CIRC.toFixed(1)}`;
+
+function DatasheetBackdrop() {
+  return (
+    <div aria-hidden="true" className={styles.backdrop}>
+      <div className={styles.scale} />
+      <svg className={styles.dial} focusable="false" viewBox="0 0 440 440">
+        <circle className={styles.ring} cx={DIAL_C} cy={DIAL_C} r={200} />
+        <circle className={styles.ring} cx={DIAL_C} cy={DIAL_C} r={150} />
+        <circle className={styles.ringDashed} cx={DIAL_C} cy={DIAL_C} r={118} />
+        {DIAL_TICKS.map((t, i) => (
+          <line className={t.major ? styles.tickMajor : styles.tick} key={i} x1={t.x1} x2={t.x2} y1={t.y1} y2={t.y2} />
+        ))}
+        <circle
+          className={styles.led}
+          cx={DIAL_C}
+          cy={DIAL_C}
+          r={LED_R}
+          strokeDasharray={LED_DASH}
+          transform={`rotate(${LED_START} ${DIAL_C} ${DIAL_C})`}
+        />
+      </svg>
+    </div>
+  );
+}
 
 /* ── Tab config ─────────────────────────────────────── */
 const TABS = [
@@ -325,7 +371,7 @@ function SpecsVideo({ video, className = '' }) {
    MAIN COMPONENT
    ════════════════════════════════════════════════════════ */
 
-export default function ProductInfoTabs({ product }) {
+export default function ProductInfoTabs({ product, datasheet = false }) {
   const [active, setActive] = useState('overview');
   const lf = product.longForm ?? {};
   const storageKey = `inkarp-product-last-tab:${product.name ?? 'product'}`;
@@ -782,8 +828,11 @@ export default function ProductInfoTabs({ product }) {
   }
 
   return (
-    <section id="overview" className="scroll-mt-32 border-b border-line-light bg-parchment px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-      <div className="mx-auto w-full max-w-[1180px]">
+    <section id="overview" className={`scroll-mt-32 border-b border-line-light bg-parchment px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16${datasheet ? ' relative' : ''}`}>
+      {datasheet ? <DatasheetBackdrop /> : null}
+      {/* Full width, like the hero above it (same px-4/6/8 padding), so the
+          two line up edge to edge instead of this section sitting narrower. */}
+      <div className={datasheet ? 'relative w-full' : 'w-full'}>
 
         <SectionHeader
           number="01"

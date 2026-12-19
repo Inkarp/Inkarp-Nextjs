@@ -12,6 +12,7 @@ import {
 import SectionHeader from './SectionHeader';
 import LeadText from './LeadText';
 import TechnicalSpecsTable from '../TechnicalSpecsTable';
+import SpecsVideo from './SpecsVideo';
 import styles from './ProductInfoTabs.module.css';
 
 /* ── Datasheet backdrop (reviewed layout) ───────────────
@@ -336,37 +337,6 @@ function ContentGroups({ groups }) {
 }
 
 
-/* A product video beside the specification table (opt-in: the specs
-   section's `video` — { src, poster, label, note }). It plays muted on a loop;
-   with reduced motion it waits on its first frame with controls instead. */
-function SpecsVideo({ video, className = '' }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const player = ref.current;
-    if (!player || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    player.pause();
-    player.controls = true;
-  }, []);
-  return (
-    <figure className={`border border-line-light bg-white xl:sticky xl:top-32 ${className}`}>
-      <video
-        aria-label={video.label}
-        autoPlay
-        className="block aspect-video w-full bg-parchment-alt object-cover"
-        loop
-        muted
-        playsInline
-        poster={video.poster}
-        preload="metadata"
-        ref={ref}
-        src={video.src}
-      />
-      {video.note ? <figcaption className="px-4 py-3 text-xs leading-5 text-ink-soft">{video.note}</figcaption> : null}
-    </figure>
-  );
-}
-
-
 /* ════════════════════════════════════════════════════════
    MAIN COMPONENT
    ════════════════════════════════════════════════════════ */
@@ -614,7 +584,7 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
             ))}
             {/* With a product video, the table and the video sit side by side on wide screens (video first on narrow ones). */}
             {specsSec?.video?.src ? (
-              <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
+              <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start 2xl:grid-cols-[minmax(0,1fr)_420px]">
                 <div className="order-2 min-w-0 xl:order-1">
                   <TechnicalSpecsTable
                     columns={specsSec?.columns}

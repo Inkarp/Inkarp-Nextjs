@@ -17,7 +17,6 @@ import LeadText from "@/components/products/sections/LeadText";
 // import CustomerReviews from "@/components/products/sections/CustomerReviews";
 import TechnicalSpecsTable from "@/components/products/TechnicalSpecsTable";
 import ProductImageGallery from "@/components/products/ProductImageGallery";
-import HeiVapSpin from "@/components/products/HeiVapSpin";
 import ProductImageZoom from "@/components/products/ProductImageZoom";
 import RequestQuoteButton from "@/components/products/RequestQuoteButton";
 import CompareSiblings from "@/components/products/CompareSiblings";
@@ -276,7 +275,6 @@ export default async function ProductPage({ params }) {
                 <ProductImageZoom alt={product.imageAlt ?? product.name} src={product.image} />
               </div>
             )}
-            {product.slug === "hei-vap-core-rotary-evaporator" && <HeiVapSpin />}
             {product.slug === "refrigerated-heated-circulating-bath" && product.principalSlug === "polyscience" ? (
               <details id="product-360-view" open className="mt-3 scroll-mt-36 border border-red/30 bg-white">
                 <summary className="cursor-pointer bg-red px-4 py-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-red">

@@ -1,0 +1,606 @@
+/* The product video beside the spec table as a turntable bay (SpecsVideo.jsx).
+   Dark like the spec table's header; its header band starts red where the
+   table's ends, so on wide screens the two read as one strip. */
+
+.panel {
+  container-type: inline-size;
+  overflow: hidden;
+  color: #fff;
+  background: #161616;
+  border: 1px solid #161616;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+}
+
+@media (min-width: 1280px) {
+  .inlinePanel {
+    position: sticky;
+    top: 8rem;
+  }
+}
+
+/* ── Header: same build as the spec table's (chip, eyebrow, title) ── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: linear-gradient(135deg, #be0010 0%, #242424 38%, #161616 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+/* The 360 icon turns while the video turns. */
+.spin {
+  animation: turn 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.panel[data-playing="true"] .spin {
+  animation-play-state: running;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.heading {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.title {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.iconButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.iconButton:hover {
+  color: var(--ink);
+  background: #fff;
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.iconPlay {
+  display: none;
+  margin-left: 2px;
+}
+
+.panel[data-playing="false"] .iconPause {
+  display: none;
+}
+
+.panel[data-playing="false"] .iconPlay {
+  display: block;
+}
+
+/* ── Stage: the video framed by red viewfinder corners, lit from below ── */
+.stage {
+  position: relative;
+  padding: 18px;
+  background: radial-gradient(120% 70% at 50% 100%, rgba(190, 0, 16, 0.3), transparent 62%);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #2a3036;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 30px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* The small video opens the big view on click. */
+.zoomable {
+  cursor: zoom-in;
+}
+
+/* "Enlarge" chip, shown over the video on hover (always on touch screens). */
+.enlargeHint {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  pointer-events: none;
+  background: rgba(22, 22, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.stage:hover .enlargeHint {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .enlargeHint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--red);
+  border-style: solid;
+  border-width: 0;
+  transition: transform 0.25s ease;
+}
+
+.tl {
+  top: 6px;
+  left: 6px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.tr {
+  top: 6px;
+  right: 6px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.bl {
+  bottom: 6px;
+  left: 6px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.br {
+  right: 6px;
+  bottom: 6px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+/* On hover the corners close in on the video, like a camera focusing. */
+.stage:hover .tl {
+  transform: translate(3px, 3px);
+}
+
+.stage:hover .tr {
+  transform: translate(-3px, 3px);
+}
+
+.stage:hover .bl {
+  transform: translate(3px, -3px);
+}
+
+.stage:hover .br {
+  transform: translate(-3px, -3px);
+}
+
+/* ── Turn ruler: ticks across one turn, a playhead that follows the video ── */
+.dial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 2px 18px 14px;
+}
+
+.track {
+  position: relative;
+  height: 18px;
+  background:
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px 25%) left bottom / calc(100% + 1px) 12px no-repeat,
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 2.5%) left bottom / calc(100% + 1px) 6px no-repeat;
+}
+
+.fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(var(--turn, 0));
+  transform-origin: left center;
+}
+
+.headRail {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--turn, 0) * 100%));
+}
+
+.head {
+  position: absolute;
+  top: 2px;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: #fff;
+}
+
+.head::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #161616;
+}
+
+.time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.panel[data-playing="true"] .dot {
+  background: var(--red);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.caption {
+  display: block;
+  padding: 12px 18px 16px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.note {
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── The big view: a modal <dialog> over a dimmed page ── */
+.modal {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  color: #fff;
+  background: transparent;
+  border: 0;
+}
+
+/* Centred by auto margins, so a panel taller than the screen scrolls from
+   its top instead of being cut off above. */
+.modal[open] {
+  display: grid;
+}
+
+.modal::backdrop {
+  background: rgba(10, 10, 10, 0.84);
+  backdrop-filter: blur(4px);
+}
+
+.modal[open]::backdrop {
+  animation: fade 0.28s ease both;
+}
+
+/* As wide as the screen's height lets the 16:9 video be, up to 1180 px. */
+.zoomPanel {
+  width: min(1180px, 100%, calc((100dvh - 300px) * 16 / 9 + 48px));
+  min-width: min(100%, 320px);
+  margin: auto;
+  animation: zoomIn 0.28s ease both;
+}
+
+.zoomPanel .stage {
+  padding: 24px;
+}
+
+.zoomPanel .corner {
+  width: 18px;
+  height: 18px;
+}
+
+.zoomPanel .tl,
+.zoomPanel .tr {
+  top: 8px;
+}
+
+.zoomPanel .bl,
+.zoomPanel .br {
+  bottom: 8px;
+}
+
+.zoomPanel .tl,
+.zoomPanel .bl {
+  left: 8px;
+}
+
+.zoomPanel .tr,
+.zoomPanel .br {
+  right: 8px;
+}
+
+/* The big video pauses and plays on click. */
+.zoomVideo {
+  cursor: pointer;
+}
+
+.zoomPanel .dial {
+  align-items: center;
+  padding: 0 24px 6px;
+}
+
+.zoomPanel .caption {
+  padding: 12px 24px 16px;
+}
+
+/* The ruler as a slider: ticks centred on the line, a red knob to drag. */
+.scrubTrack {
+  height: 28px;
+  background:
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px 25%) left center / calc(100% + 1px) 16px no-repeat,
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 2.5%) left center / calc(100% + 1px) 8px no-repeat;
+}
+
+/* Starts and ends at the knob's centre (8 px in from each end). */
+.scrubTrack .fill {
+  top: 50%;
+  bottom: auto;
+  left: 8px;
+  width: calc(100% - 16px);
+  margin-top: -1px;
+}
+
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: grab;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.range:active {
+  cursor: grabbing;
+}
+
+.range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.range::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+  background: var(--red);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(190, 0, 16, 0.3);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  background: var(--red);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(190, 0, 16, 0.3);
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 2px 24px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.keys kbd {
+  display: inline-block;
+  padding: 0 5px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+/* No keyboard hints on touch screens. */
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+
+/* Narrow panels (phones): drop the icon chip so the title stays on one line. */
+@container (max-width: 340px) {
+  .chip {
+    display: none;
+  }
+
+  .bar {
+    padding: 16px;
+  }
+}
+
+/* Short screens (phones on their side): a slimmer header and no hint line,
+   so the video gets the height. */
+@media (max-height: 560px) {
+  .modal {
+    padding: 8px;
+  }
+
+  .zoomPanel {
+    width: min(1180px, 100%, calc((100dvh - 136px) * 16 / 9 + 28px));
+  }
+
+  .zoomPanel .bar {
+    padding: 8px 14px;
+  }
+
+  .zoomPanel .chip,
+  .zoomPanel .eyebrow,
+  .zoomPanel .hint,
+  .zoomPanel .caption {
+    display: none;
+  }
+
+  .zoomPanel .title {
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  .zoomPanel .stage {
+    padding: 14px;
+  }
+
+  .zoomPanel .corner {
+    width: 12px;
+    height: 12px;
+  }
+
+  .zoomPanel .tl,
+  .zoomPanel .tr {
+    top: 4px;
+  }
+
+  .zoomPanel .bl,
+  .zoomPanel .br {
+    bottom: 4px;
+  }
+
+  .zoomPanel .tl,
+  .zoomPanel .bl {
+    left: 4px;
+  }
+
+  .zoomPanel .tr,
+  .zoomPanel .br {
+    right: 4px;
+  }
+
+  .zoomPanel .dial {
+    padding: 0 14px 8px;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .panel[data-playing="true"] .spin,
+  .panel[data-playing="true"] .dot,
+  .zoomPanel,
+  .modal[open]::backdrop {
+    animation: none;
+  }
+
+  .corner,
+  .enlargeHint {
+    transition: none;
+  }
+}

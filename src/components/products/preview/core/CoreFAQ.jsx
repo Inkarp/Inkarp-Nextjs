@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import LeadText from '../../sections/LeadText';
 import s from './core.module.css';
 
-// The FAQ in the /core-preview look (preview only): the same questions,
+// The FAQ of every product page (the look reviewed on Hei-VAP Core): the same questions,
 // search, categories and closing line as FAQSection. Heading, intro, search
 // and categories stay in view on the left; the questions open on the right.
 

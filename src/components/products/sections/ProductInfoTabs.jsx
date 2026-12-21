@@ -800,9 +800,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
   return (
     <section id="overview" className={`scroll-mt-32 border-b border-line-light bg-parchment px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16${datasheet ? ' relative' : ''}`}>
       {datasheet ? <DatasheetBackdrop /> : null}
-      {/* Full width, like the hero above it (same px-4/6/8 padding), so the
-          two line up edge to edge instead of this section sitting narrower. */}
-      <div className={datasheet ? 'relative w-full' : 'w-full'}>
+      {/* The reviewed layout (Hei-VAP Core) runs full width, like the hero above
+          it; every other page keeps the section at 1180px. */}
+      <div className={datasheet ? 'relative w-full' : 'mx-auto w-full max-w-[1180px]'}>
 
         <SectionHeader
           number="01"

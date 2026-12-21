@@ -6,8 +6,8 @@ import WorkflowDiagram from './WorkflowDiagram';
 import styles from './WorkflowStage.module.css';
 
 /**
- * The workflow section as a stage you scroll through (chosen 15 Dec 2026 from
- * preview A, /products-preview/watch-it-run). The drawing of the instrument
+ * The workflow section of every product page, as a stage you scroll through.
+ * The drawing of the instrument
  * (WorkflowDiagram, when the product has one) stays on screen and runs; the
  * step you are reading lights its part and the rail under the drawing. On
  * wide screens the drawing holds beside the steps, on phones at the top of
@@ -52,8 +52,8 @@ const fitsPhoneRail = (steps) => steps.length <= 5 && steps.every((step) => Stri
 const fitsWideRail = (steps) =>
   steps.length <= 5 && steps.every((step) => String(step.title).split(/\s+/).every((word) => word.length <= 12));
 
-// `compact` (core-style preview only): shorter steps, about two to a screen,
-// so the section takes less scrolling. Live pages don't pass it.
+// `compact` (every product page, as reviewed on Hei-VAP Core): shorter steps,
+// about two to a screen, so the section takes less scrolling.
 export default function WorkflowStage({ section = {}, metrics, diagram = null, compact = false }) {
   const steps = section.steps ?? [];
   const figures = metrics ?? section.metrics ?? [];

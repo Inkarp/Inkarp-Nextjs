@@ -4,13 +4,12 @@ import CountUp from "./CountUp";
 import styles from "./WatchItRun.module.css";
 
 /**
- * Preview A, "Watch it run": the page's key figures (the stats bar on the live
- * page) as the instrument's own readouts in the hero, powering on one after
- * another. The preview's workflow stage is now live on every product page:
- * src/components/products/sections/WorkflowStage.jsx.
+ * The key figures as the instrument's own readouts in the hero (the reviewed
+ * layout, Hei-VAP Core), powering on one after another, in place of the stats
+ * bar under the hero.
  */
 
-// tone "light" (the core-style preview): light grey cards with dark figures
+// tone "light" (the reviewed layout): light grey cards with dark figures
 // and a short red line on top, in place of the dark display panels.
 export function HeroReadouts({ stats, tone }) {
   if (!stats?.length) return null;

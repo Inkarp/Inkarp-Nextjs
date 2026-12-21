@@ -1,8 +1,6 @@
 'use client';
 import { Fragment } from 'react';
 import StatsBar from './sections/StatsBar';
-import TurnStats from './turn/TurnStats';
-import { hasTurnModel } from './turn/turnModels';
 import ProductInfoTabs from './sections/ProductInfoTabs';
 import WorkflowStage from './sections/WorkflowStage';
 import OrbitVisualizer from './sections/OrbitVisualizer';
@@ -27,7 +25,6 @@ import VacuumChillerPairing from './sections/VacuumChillerPairing';
 import WhyLabsChoose from './sections/WhyLabsChoose';
 import StandardsCerts from './sections/StandardsCerts';
 import ServiceMap from './sections/ServiceMap';
-import FAQSection from './sections/FAQSection';
 import CoreFAQ from './preview/core/CoreFAQ';
 import MirrorComparison from './preview/core/MirrorComparison';
 import DemoBooking from './sections/DemoBooking';
@@ -37,13 +34,14 @@ import ProductEngagementPopups from './ProductEngagementPopups';
 import RecTag from '@/components/home/RecTag';
 
 
-// `sectionOverrides` (previews only): a node to show in place of a section, by
-// its key below ("stats" for the stats bar). The live pages pass none.
-// `reviewedLayout` (data/products/reviewedLayout.js): no stats bar (the route
-// shows the figures in the hero), a datasheet backdrop on Product information,
-// shorter workflow steps, the method comparison as a mirror round a centre
-// spine (MirrorComparison) and the FAQ with its heading on the left.
-export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false, sectionOverrides = null, reviewedLayout = false }) {
+// Every product page has the Hei-VAP Core workflow (the compact scroll stage)
+// and FAQ (heading, search and categories on the left, questions on the right).
+// `reviewedLayout` (data/products/reviewedLayout.js, Hei-VAP Core only) adds:
+// no stats bar (the route shows the figures in the hero), a full-width Product
+// information with a datasheet backdrop and the method comparison as a mirror
+// round a centre spine (MirrorComparison). Every other page keeps the stats
+// bar, the 1180px Product information and the comparison table.
+export default function UniversalProductPage({ product, workflowSection: providedWorkflow, workflowDiagram = null, hasCatalogue = false, reviewedLayout = false }) {
   if (!product) return null;
 
   const lf = product.longForm ?? {};
@@ -72,7 +70,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     workflowSection?.steps?.length > 0 && {
       key: 'workflow',
-      node: <WorkflowStage compact={reviewedLayout} diagram={workflowDiagram} metrics={performanceSection?.metrics} section={workflowSection} />,
+      node: <WorkflowStage compact diagram={workflowDiagram} metrics={performanceSection?.metrics} section={workflowSection} />,
     },
     product.orbitVisualizer && {
       key: 'orbit-visualizer',
@@ -168,11 +166,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     product.faqs?.length > 0 && {
       key: 'faq',
-      node: reviewedLayout ? (
-        <CoreFAQ faqs={product.faqs} intro={product.faqIntro} productName={product.name} title={product.faqTitle} />
-      ) : (
-        <FAQSection faqs={product.faqs} intro={product.faqIntro} productName={product.name} title={product.faqTitle} />
-      ),
+      node: <CoreFAQ faqs={product.faqs} intro={product.faqIntro} productName={product.name} title={product.faqTitle} />,
     },
     product.booking && {
       key: 'demo-booking',
@@ -188,23 +182,14 @@ export default function UniversalProductPage({ product, workflowSection: provide
       />
       <ProductEngagementPopups hasCatalogue={hasCatalogue} productName={product.name} popups={product.popups} />
 
-      {/* Stats bar: a 360° stage round a drawn model of the product where one is made (turn/turnModels.js), the same figures it would show */}
-      {sectionOverrides?.stats ??
-        (reviewedLayout ? null : hasTurnModel(product.slug) ? (
-          <TurnStats
-            intro={lf.statsIntro}
-            model={product.slug}
-            note={lf.statsNote}
-            stats={lf.showAllStats ? lf.stats ?? product.stats ?? [] : (lf.stats ?? product.stats ?? []).slice(0, 4)}
-            title={lf.statsTitle}
-          />
-        ) : (
-          <StatsBar intro={lf.statsIntro} note={lf.statsNote} showAll={lf.showAllStats} stats={lf.stats ?? product.stats ?? []} title={lf.statsTitle} />
-        ))}
+      {/* Stats bar (the reviewed layout shows the figures in the hero instead) */}
+      {reviewedLayout ? null : (
+        <StatsBar intro={lf.statsIntro} note={lf.statsNote} showAll={lf.showAllStats} stats={lf.stats ?? product.stats ?? []} title={lf.statsTitle} />
+      )}
 
       {productSections.map(({ key, node }) => (
         <Fragment key={key}>
-          {sectionOverrides && key in sectionOverrides ? sectionOverrides[key] : node}
+          {node}
         </Fragment>
       ))}
 

@@ -248,25 +248,6 @@ a.panelItem:hover {
   background: var(--red);
 }
 
-/* The list */
-.row {
-  display: flex;
-  border-bottom: 1px solid var(--line-light);
-}
-
-.rowInner {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 4px;
-  transition: background 200ms ease;
-}
-
-a.rowInner:hover {
-  background: rgba(190, 0, 16, 0.04);
-}
-
 @media (min-width: 1024px) {
   .counter {
     min-width: 190px;

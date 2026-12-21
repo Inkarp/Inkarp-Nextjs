@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { FiArrowRight, FiCalendar, FiChevronLeft, FiChevronRight, FiMapPin, FiPause, FiPlay } from "react-icons/fi";
+import { FiArrowRight, FiChevronLeft, FiChevronRight, FiMapPin, FiPause, FiPlay } from "react-icons/fi";
 import Eyebrow from "@/components/our-story-preview/Eyebrow";
-import { clamp01, useReducedMotion, useRevealRoot, useScrollFrame } from "@/components/our-story-preview/motion";
+import { clamp01, useReducedMotion, useScrollFrame } from "@/components/our-story-preview/motion";
 import { expoStatusLabel } from "@/data/expoShows";
 import ExpoFlipCalendar from "./ExpoFlipCalendar";
 import { ItemLink, ItemVisual, useExpoStatus } from "./expoParts";
@@ -194,12 +194,12 @@ function PanelItem({ item }) {
  * seconds, with arrows and a pause button, and hold while touched or focused.
  * Below 1280px the panels hold the pictures alone, with the three names in a
  * caption under the drawing; from 1280px they are cards with the words, all
- * the same size. Every instrument is in the list under the stall.
+ * the same size. There is no separate list of the instruments (removed at the
+ * team's request, 21 Dec 2026): the wall and its arrows go through all of them.
  * Reduced motion: the finished stall, no changing until an arrow is used.
  */
 export default function ExpoShellStall({ show }) {
   const sets = setsOf(show.display);
-  const rootRef = useRef(null);
   const sceneRef = useRef(null);
   const reduced = useReducedMotion();
   const scrolling = useSyncExternalStore(subscribeScrolling, scrollingNow, () => false);
@@ -213,7 +213,6 @@ export default function ExpoShellStall({ show }) {
   // "On now" or "Completed" after that.
   const status = useExpoStatus(show);
   const chip = status && status.state !== "upcoming" ? expoStatusLabel(status) : "";
-  useRevealRoot(rootRef);
 
   // Desktop: which three are up follows the scroll through the section.
   useScrollFrame(
@@ -278,7 +277,7 @@ export default function ExpoShellStall({ show }) {
   const autoplay = !reduced && !scrolling && !paused;
 
   return (
-    <div className={styles.root} data-scroll-skip ref={rootRef}>
+    <div className={styles.root} data-scroll-skip>
       <section aria-labelledby="expo-title" className={styles.scene} ref={sceneRef}>
         <div className={styles.pin}>
           <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-4 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-center lg:gap-10 lg:px-8">
@@ -298,14 +297,10 @@ export default function ExpoShellStall({ show }) {
               )}
               <ExpoFlipCalendar className="mt-6" show={show} />
               {chip ? <p className={`${styles.status} mt-3`}>{chip}</p> : null}
-              {/* The only place the dates and venue are given in this section.
-                  No register button: the "Register now" pill at the bottom of
-                  the screen is on the events page for this show. */}
+              {/* The dates are on the calendar page above, so this box gives
+                  the venue only. No register button: the "Register now" pill
+                  at the bottom of the screen is on the events page for this show. */}
               <ul className={`${styles.where} mt-5`}>
-                <li className="flex items-center gap-2.5">
-                  <FiCalendar aria-hidden="true" className="size-[18px] shrink-0 text-red" />
-                  {show.dateLabel}
-                </li>
                 <li className="flex items-start gap-2.5">
                   <FiMapPin aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-red" />
                   {show.venue}
@@ -342,7 +337,7 @@ export default function ExpoShellStall({ show }) {
                   })}
                 </div>
               </div>
-              <ul aria-hidden="true" className={styles.names} data-first={moved ? undefined : ""} key={set}>
+              <ul className={styles.names} data-first={moved ? undefined : ""} key={set}>
                 {(sets[set] ?? []).map((item) => (
                   <li className="min-w-0" key={`${item.brand}-${item.name}`}>
                     <span className="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-ink-soft">{item.brand}</span>
@@ -381,42 +376,6 @@ export default function ExpoShellStall({ show }) {
         <div aria-hidden="true" className={styles.holdRoom} />
       </section>
 
-      <section aria-labelledby="expo-list-title" className="bg-white pb-16 pt-10 sm:pb-20 sm:pt-12" id="expo-list">
-        <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
-          <Eyebrow>Stall {show.stall}</Eyebrow>
-          <h2 className="mt-4 font-display text-[28px] font-semibold tracking-tight text-ink sm:text-[36px]" data-reveal="" id="expo-list-title">
-            What’s at the stall
-          </h2>
-          <ol className="mt-8 grid border-t border-ink sm:grid-cols-2 sm:gap-x-10">
-            {show.display.map((item, index) => {
-              const body = (
-                <>
-                  <span className="w-7 shrink-0 font-mono text-[12px] font-semibold tabular-nums text-red">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="relative block size-12 shrink-0 overflow-hidden border border-line-light bg-white">
-                    <ItemVisual iconClassName="size-5 text-ink-soft/60" item={item} sizes="48px" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">{item.brand}</span>
-                    <span className="block text-[15px] font-semibold leading-snug text-ink">{item.name}</span>
-                  </span>
-                  {item.href ? <FiArrowRight aria-hidden="true" className="size-4 shrink-0 text-red" /> : null}
-                </>
-              );
-              return (
-                <li className={styles.row} data-reveal="" key={`${item.brand}-${item.name}`} style={{ "--i": index % 4 }}>
-                  {item.href ? (
-                    <ItemLink aria-label={`${item.brand} ${item.name}: view product`} className={styles.rowInner} item={item}>
-                      {body}
-                    </ItemLink>
-                  ) : (
-                    <div className={styles.rowInner}>{body}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
     </div>
   );
 }

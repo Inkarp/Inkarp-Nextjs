@@ -257,10 +257,6 @@ export default function FlipbookPage({ file, title }) {
   };
 
   useEffect(() => {
-    document.title = title;
-  }, [title]);
-
-  useEffect(() => {
     setMounted(true);
   }, []);
 

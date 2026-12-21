@@ -1,13 +1,20 @@
-/* The countdown as desk calendar pads, drawn in the same ink line as the
-   stall: rings at the top, a red head with the unit, the number on the page,
-   a stack of pages underneath. The old page flips up over the rings. */
+/* The show's dates on a desk calendar page and the countdown beside it on
+   a matching page, both drawn in the same ink line as the stall. */
 
 .root {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: end;
+  column-gap: 12px;
+  row-gap: 10px;
   max-width: 300px;
 }
 
+.dateOnly {
+  grid-template-columns: 104px;
+}
+
 .caption {
-  margin-bottom: 12px;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -15,19 +22,13 @@
   color: var(--ink-soft);
 }
 
-.pads {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
+/* ---- The calendar page ---- */
 
 .pad {
   position: relative;
-  height: 86px;
-  perspective: 420px;
+  height: 96px;
 }
 
-/* A page: the head and the number. */
 .leaf {
   position: absolute;
   inset: 0 0 8px;
@@ -44,23 +45,32 @@
   padding: 9px 0 3px;
   text-align: center;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.16em;
   color: #fff;
 }
 
-.number {
+.days {
   display: grid;
   flex: 1;
   place-items: center;
   font-family: var(--font-display, "Archivo", sans-serif);
-  font-size: 30px;
+  font-size: 29px;
   font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: #161616;
+}
+
+.weekdays {
+  padding-bottom: 6px;
+  text-align: center;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
 }
 
 /* The pages underneath, two edges showing below the front page. */
@@ -120,70 +130,85 @@
   right: calc(28% - 3.5px);
 }
 
-/* The old page, flipping up over the rings: its front, then its blank back
-   as it goes over the top. */
-.flip {
+/* ---- The countdown: a page in the calendar's style ---- */
+
+.timer {
+  position: relative;
+  height: 96px;
+}
+
+.timerHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-transform: uppercase;
+}
+
+.readout {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.reading {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.value {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--font-display, "Archivo", sans-serif);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #161616;
+}
+
+.unit {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Two red dots between the readings, level with the figures. */
+.colon {
+  position: relative;
+  width: 3px;
+  height: 25px;
+  transition: opacity 150ms ease;
+}
+
+.colon::before,
+.colon::after {
   position: absolute;
-  inset: 0 0 8px;
-  z-index: 1;
-  transform-origin: 50% 0;
-  transform-style: preserve-3d;
-  pointer-events: none;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--red);
+  content: "";
 }
 
-.face {
-  inset: 0;
-  backface-visibility: hidden;
+.colon::before {
+  top: 7px;
 }
 
-.back {
-  transform: rotateX(180deg);
-  background: #ececec;
+.colon::after {
+  top: 15px;
 }
 
-/* The fade is on the faces: opacity on .flip itself would flatten the 3D
-   and show the front's mirror image instead of the back. */
 @media (prefers-reduced-motion: no-preference) {
-  .flip {
-    animation: flip 720ms cubic-bezier(0.4, 0, 0.6, 1) both;
-  }
-
-  .face {
-    animation: away 720ms linear both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip {
-    display: none;
-  }
-}
-
-@keyframes flip {
-  from {
-    transform: rotateX(0deg);
-  }
-  to {
-    transform: rotateX(180deg);
-  }
-}
-
-@keyframes away {
-  0%,
-  75% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@media (min-width: 1024px) {
-  .pad {
-    height: 82px;
-  }
-
-  .number {
-    font-size: 28px;
+  .readout[data-blink] .colon {
+    opacity: 0.25;
   }
 }

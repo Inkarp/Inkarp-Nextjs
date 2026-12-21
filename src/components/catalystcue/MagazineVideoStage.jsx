@@ -172,7 +172,7 @@ export default function MagazineVideoStage({ latest, insideHref }) {
 
         {/* Nothing is written over the film; the page's heading stays for
             search engines and screen readers. */}
-        <h1 className="sr-only">CATALYSTCue, the Inkarp magazine</h1>
+        <h1 className="sr-only">CATALYSTCue – The Inkarp Magazine</h1>
 
         <div className={styles.latest}>
           <Link aria-label={`Read ${latest.label}`} className={styles.cover} href={latest.href}>

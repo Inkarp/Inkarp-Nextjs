@@ -30,11 +30,15 @@ export default function CompanyLogoMedia({
     );
   }
 
+  // Always eager: the header, footer and search copies share one file, and
+  // Next matches its LCP image by file, so a lazy footer copy set off the
+  // "add loading=eager" warning for the header logo. One small SVG, fetched once.
   return (
     <Image
       alt={alt}
       className={className}
       fill
+      loading="eager"
       priority={priority}
       sizes={sizes}
       src={src}

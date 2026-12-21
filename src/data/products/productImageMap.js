@@ -242,7 +242,7 @@ export const productImageMap = {
   "zeiss:axiovert-5-digital-inverted-microscope": "/assets/images/productImages/Zeiss/axiovert-5-digital_product_side.webp",
   "zeiss:axiovert-5-inverted-microscope": "/assets/images/productImages/Zeiss/axiovert-5.webp",
   "zeiss:axiovert-7-inverted-microscope": "/assets/images/productImages/Zeiss/axiovert-7-inverted-microscope.webp",
-  "zeiss:primovert-inverted-microscope": "/assets/images/productImages/Zeiss/primovert_primovert-digital.webp",
+  "zeiss:primovert-inverted-microscope": "/assets/images/productImages/Zeiss/primovert-inverted-microscope-family.webp",
   "zeiss:axio-observer-inverted-microscope": "/assets/images/productImages/Zeiss/axio-observer-ls_product.webp",
   "zeiss:axioscan-7-automated-microscope": "/assets/images/productImages/Zeiss/axioscan7_colibri_prev.webp",
   "zeiss:celldiscoverer-7-automated-microscope": "/assets/images/productImages/Zeiss/celldiscoverer_large_system_1x1.webp",

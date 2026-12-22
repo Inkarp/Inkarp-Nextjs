@@ -9,46 +9,116 @@ concurrency:
   group: deploy-server
   cancel-in-progress: false
 
+# Some GitHub machines can't reach the server's SSH port at all (the server or
+# its hosting firewall blocks their address; 22 Dec 2026), while another machine
+# connects at once. Each job below runs on its own new machine, so a blocked
+# machine just hands over to the next job. The run shows one green entry as soon
+# as any try deploys, and red only if all three machines are blocked or the
+# build itself fails.
+env:
+  SSH_HOST: 72.60.98.245
+  DEPLOY_SCRIPT: |
+    # Stop at the first failing step, so a failed install or build never
+    # restarts the live site on a broken .next folder.
+    set -e
+    export PATH="/home/inkarpnext/.nvm/versions/node/$(ls /home/inkarpnext/.nvm/versions/node)/bin:$PATH"
+    export PM2_HOME="/home/deploy/.pm2"
+    git config --global --add safe.directory /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
+    cd /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
+    git pull origin main
+    npm install
+    npm run build
+    pm2 restart inkarp-next || pm2 start npm --name "inkarp-next" -- run start
+    pm2 save
+  # Sets `reachable` to true or false; never fails the job by itself.
+  PORT_CHECK: |
+    reachable=false
+    for try in 1 2 3; do
+      if timeout 10 bash -c "</dev/tcp/$SSH_HOST/22" 2>/dev/null; then reachable=true; break; fi
+      sleep 5
+    done
+    echo "reachable=$reachable" >> "$GITHUB_OUTPUT"
+    if [ "$reachable" = true ]; then
+      echo "SSH port reachable from this machine."
+    else
+      echo "This GitHub machine ($(curl -s --max-time 5 https://api.ipify.org || echo 'address unknown')) gets no answer from $SSH_HOST:22."
+    fi
+
 jobs:
-  deploy:
+  try1:
+    name: Deploy
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      deployed: ${{ steps.done.outputs.deployed }}
     steps:
-      # Some GitHub machines can't reach the server's SSH port at all (22 Dec 2026:
-      # one machine got no answer for 9 minutes, while a re-run on another machine
-      # worked). So check quickly, log this machine's address for the server's
-      # firewall check, and fail fast; deploy-retry.yml then re-runs the deploy on
-      # a new machine.
       - name: Check the server's SSH port
-        run: |
-          for try in 1 2 3; do
-            if timeout 10 bash -c '</dev/tcp/72.60.98.245/22' 2>/dev/null; then
-              echo "SSH port reachable (try $try)."
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "::error::This GitHub machine ($(curl -s --max-time 5 https://api.ipify.org || echo 'address unknown')) gets no answer from 72.60.98.245:22. The server or its hosting firewall is blocking it. deploy-retry.yml re-runs the deploy on a new machine."
-          exit 1
-
+        id: port
+        run: eval "$PORT_CHECK"
       - name: Deploy via SSH
+        if: steps.port.outputs.reachable == 'true'
         uses: appleboy/ssh-action@v1.0.0
         with:
-          host: 72.60.98.245
+          host: ${{ env.SSH_HOST }}
           username: deploy
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           timeout: 60s
           command_timeout: 20m
-          script: |
-            # Stop at the first failing step, so a failed install or build never
-            # restarts the live site on a broken .next folder.
-            set -e
-            export PATH="/home/inkarpnext/.nvm/versions/node/$(ls /home/inkarpnext/.nvm/versions/node)/bin:$PATH"
-            export PM2_HOME="/home/deploy/.pm2"
-            git config --global --add safe.directory /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
-            cd /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
-            git pull origin main
-            npm install
-            npm run build
-            pm2 restart inkarp-next || pm2 start npm --name "inkarp-next" -- run start
-            pm2 save
+          script: ${{ env.DEPLOY_SCRIPT }}
+      - name: Done
+        id: done
+        if: steps.port.outputs.reachable == 'true'
+        run: echo "deployed=true" >> "$GITHUB_OUTPUT"
+
+  try2:
+    name: Deploy (second machine)
+    needs: try1
+    if: needs.try1.outputs.deployed != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      deployed: ${{ steps.done.outputs.deployed }}
+    steps:
+      - name: Check the server's SSH port
+        id: port
+        run: eval "$PORT_CHECK"
+      - name: Deploy via SSH
+        if: steps.port.outputs.reachable == 'true'
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ env.SSH_HOST }}
+          username: deploy
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          timeout: 60s
+          command_timeout: 20m
+          script: ${{ env.DEPLOY_SCRIPT }}
+      - name: Done
+        id: done
+        if: steps.port.outputs.reachable == 'true'
+        run: echo "deployed=true" >> "$GITHUB_OUTPUT"
+
+  try3:
+    name: Deploy (third machine)
+    needs: [try1, try2]
+    if: needs.try1.outputs.deployed != 'true' && needs.try2.outputs.deployed != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check the server's SSH port
+        id: port
+        run: eval "$PORT_CHECK"
+      # The last machine: if it is blocked too, fail the run so it shows red.
+      - name: Stop if the server can't be reached
+        if: steps.port.outputs.reachable != 'true'
+        run: |
+          echo "::error::Three GitHub machines in a row couldn't reach $SSH_HOST:22. The server or its hosting firewall is blocking GitHub; ask the server admin to check it, then re-run this deploy."
+          exit 1
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ env.SSH_HOST }}
+          username: deploy
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          timeout: 60s
+          command_timeout: 20m
+          script: ${{ env.DEPLOY_SCRIPT }}

@@ -1,3 +1,4 @@
+import FaqJsonLd from "@/components/common/FaqJsonLd";
 import { ORGANIZATION_ID } from "@/components/common/OrganizationSchema";
 import { branches, parseBranchPhones, phoneHref } from "@/data/branches";
 import { contactDirectory } from "@/data/contactDirectory";
@@ -74,21 +75,6 @@ function buildContactJsonLd() {
   };
 }
 
-// Google only shows FAQ rich results for a few authoritative government and
-// health sites, so this won't add search dropdowns; it still describes the
-// page's Q&A to search engines and AI answer tools.
-function buildFaqJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: CONTACT_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
-}
-
 export default function ContactJsonLd() {
   return (
     <>
@@ -96,10 +82,10 @@ export default function ContactJsonLd() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildContactJsonLd()) }}
         type="application/ld+json"
       />
-      <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd()) }}
-        type="application/ld+json"
-      />
+      {/* Google only shows FAQ rich results for a few authoritative government and
+          health sites, so this won't add search dropdowns; it still describes the
+          page's Q&A to search engines and AI answer tools. */}
+      <FaqJsonLd faqs={CONTACT_FAQS} path="/contact-us" />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { notFound } from"next/navigation";
 import BlogDetailsPage from"@/components/blogs/BlogDetailsPage";
+import FaqJsonLd from"@/components/common/FaqJsonLd";
 import { BreadcrumbJsonLd } from"@/components/common/PageBreadcrumbs";
 import { getPostBySlug, posts } from"@/data/blogs";
 import { buildDynamicMetadata } from"@/data/pageSeo";
@@ -46,6 +47,11 @@ export default async function BlogDetails({ params }) {
       <script
         dangerouslySetInnerHTML={{ __html: blogPostingJsonLdHtml(post) }}
         type="application/ld+json"
+      />
+      {/* FAQPage schema from the post's FAQ sections ({ q, a } items); none when it has none. */}
+      <FaqJsonLd
+        faqs={post.sections?.filter((section) => section.type === "faq").flatMap((section) => section.content ?? [])}
+        path={`/blogs/${post.slug}`}
       />
       <BlogDetailsPage post={post} />
     </>

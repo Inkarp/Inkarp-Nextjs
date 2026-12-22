@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FaqJsonLd from "@/components/common/FaqJsonLd";
 import { productWorkflows } from "@/data/productWorkflows";
 import AddToQuoteButton from "@/components/products/AddToQuoteButton";
 import Image from "next/image";
@@ -110,16 +111,6 @@ export default async function ProductPage({ params }) {
   // the hero as light grey cards, in place of the stats stage under it.
   const reviewedLayout = hasReviewedLayout(product.slug);
 
-  const faqJsonLd = product.faqs?.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: product.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  } : null;
-
   return (
     <main className="bg-white text-ink" data-scroll-skip>
       <RecordProductView product={product} />
@@ -129,12 +120,8 @@ export default async function ProductPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: productJsonLdHtml(product) }}
       />
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
-      )}
+      {/* FAQPage schema from the same FAQ list the page shows; none when it is empty. */}
+      <FaqJsonLd faqs={product.faqs} path={`/products/${product.slug}`} />
 
       <nav aria-label="Breadcrumb" className="border-y border-line-light bg-parchment-alt px-4 py-3 text-sm text-ink-soft sm:px-6 lg:px-8">
         <div className="flex items-center gap-2">

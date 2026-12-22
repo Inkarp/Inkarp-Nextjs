@@ -25,7 +25,31 @@ env:
     export PM2_HOME="/home/deploy/.pm2"
     git config --global --add safe.directory /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
     cd /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
+    # The site's passwords are never in git. On the server they live in
+    # .env.production, which .gitignore keeps out of git and Next.js reads.
+    git fetch origin main
+    # The first time the pulled code no longer has .env (it left git on
+    # 22 Dec 2026), keep the server's copy before git pull deletes it. Keys
+    # already in .env.production come last, so they still win.
+    if [ -f .env ] && ! git cat-file -e FETCH_HEAD:.env 2>/dev/null; then
+      { cat .env; echo; cat .env.production 2>/dev/null || true; } > .env.production.new
+      chmod --reference=.env .env.production.new
+      mv .env.production.new .env.production
+      echo "Kept the server's passwords: .env copied to .env.production."
+    fi
     git pull origin main
+    # New passwords from the ENV_FILE GitHub secret, when one is set: it then
+    # replaces the whole file, so it must hold every line.
+    if [ -n "${ENV_FILE_B64:-}" ]; then
+      printf '%s' "$ENV_FILE_B64" | base64 -d > .env.production.new
+      if [ -f .env.production ]; then chmod --reference=.env.production .env.production.new; fi
+      mv .env.production.new .env.production
+      echo "Wrote .env.production from the ENV_FILE secret."
+    fi
+    if [ ! -s .env.production ] && [ ! -s .env.local ] && [ ! -s .env ]; then
+      echo "No passwords file on the server (.env.production). Add the ENV_FILE secret in GitHub (Settings > Secrets and variables > Actions), then re-run this deploy."
+      exit 1
+    fi
     npm install
     npm run build
     pm2 restart inkarp-next || pm2 start npm --name "inkarp-next" -- run start
@@ -43,6 +67,17 @@ env:
     else
       echo "This GitHub machine ($(curl -s --max-time 5 https://api.ipify.org || echo 'address unknown')) gets no answer from $SSH_HOST:22."
     fi
+  # The optional ENV_FILE secret (the whole passwords file) as one hidden line
+  # (base64), so any character in a password reaches the server unchanged.
+  ENV_FILE_PREP: |
+    if [ -n "$ENV_FILE" ]; then
+      b64=$(printf '%s\n' "$ENV_FILE" | base64 -w0)
+      echo "::add-mask::$b64"
+      echo "ENV_FILE_B64=$b64" >> "$GITHUB_ENV"
+      echo "The ENV_FILE secret will replace the server's .env.production."
+    else
+      echo "No ENV_FILE secret: the server keeps its own .env.production."
+    fi
 
 jobs:
   try1:
@@ -55,6 +90,10 @@ jobs:
       - name: Check the server's SSH port
         id: port
         run: eval "$PORT_CHECK"
+      - name: Prepare the passwords secret
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: eval "$ENV_FILE_PREP"
       - name: Deploy via SSH
         if: steps.port.outputs.reachable == 'true'
         uses: appleboy/ssh-action@v1.0.0
@@ -64,6 +103,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           timeout: 60s
           command_timeout: 20m
+          envs: ENV_FILE_B64
           script: ${{ env.DEPLOY_SCRIPT }}
       - name: Done
         id: done
@@ -82,6 +122,10 @@ jobs:
       - name: Check the server's SSH port
         id: port
         run: eval "$PORT_CHECK"
+      - name: Prepare the passwords secret
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: eval "$ENV_FILE_PREP"
       - name: Deploy via SSH
         if: steps.port.outputs.reachable == 'true'
         uses: appleboy/ssh-action@v1.0.0
@@ -91,6 +135,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           timeout: 60s
           command_timeout: 20m
+          envs: ENV_FILE_B64
           script: ${{ env.DEPLOY_SCRIPT }}
       - name: Done
         id: done
@@ -113,6 +158,10 @@ jobs:
         run: |
           echo "::error::Three GitHub machines in a row couldn't reach $SSH_HOST:22. The server or its hosting firewall is blocking GitHub; ask the server admin to check it, then re-run this deploy."
           exit 1
+      - name: Prepare the passwords secret
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: eval "$ENV_FILE_PREP"
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.0
         with:
@@ -121,4 +170,5 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           timeout: 60s
           command_timeout: 20m
+          envs: ENV_FILE_B64
           script: ${{ env.DEPLOY_SCRIPT }}

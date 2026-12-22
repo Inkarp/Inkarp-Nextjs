@@ -7,6 +7,9 @@
 // Finder, search requests, blog comments, feedback) use DEFAULT_RECIPIENTS, the
 // live site's product-enquiry list.
 //
+// On top of the live site's lists, shatodeep@ gets every form except Careers
+// (22 Dec 2026).
+//
 // mailer.js also adds MAIL_TO from the server's .env and sharath@inkarp.co.in
 // to every notification, so nobody who gets them today drops off.
 
@@ -23,14 +26,15 @@ export const DEFAULT_RECIPIENTS = PRODUCT_ENQUIRY;
 export const FORM_RECIPIENTS = {
   // Live site: /api/contact. It sends to the old server's own mail account
   // (EMAIL_USER in its .env); info@ is the company inbox that stands in for it.
-  contact: [INFO, PAVAN, SHARATH],
-  // Live site: /api/service.
-  service: [INFO, "service@inkarp.co.in", PAVAN, SHARATH],
+  // Shatodeep added (not on the live list).
+  contact: [INFO, PAVAN, SHATODEEP, SHARATH],
+  // Live site: /api/service, plus Shatodeep.
+  service: [INFO, "service@inkarp.co.in", PAVAN, SHATODEEP, SHARATH],
   // Live site: /api/webinar.
   webinar: [INFO, PAVAN, SHATODEEP, SHARATH],
   // Live site: /api/catalyst (CATALYSTCue physical copy).
   catalyst: ["apoorva@inkarp.co.in", INFO, PAVAN, SHATODEEP, SHARATH],
-  // Live site: /api/careers.
+  // Live site: /api/careers (no Shatodeep: these carry the applicant's resume).
   career: ["recruit@inkarp.co.in", INFO, PAVAN, SHARATH],
   // The product enquiry form and the multi-product quote list.
   "demo-booking": PRODUCT_ENQUIRY,

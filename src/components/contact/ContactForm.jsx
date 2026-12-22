@@ -26,7 +26,7 @@ const linkClass =
   "font-semibold text-ink underline decoration-line-light underline-offset-2 transition-colors hover:text-red hover:decoration-red/40";
 
 // Required fields in on-screen order, so the first error gets focus.
-const REQUIRED_ORDER = ["name", "email", "phone", "company", "inquiryType"];
+const REQUIRED_ORDER = ["name", "email", "phone", "company", "inquiryType", "state", "city", "jobTitle"];
 
 function getInitialFormData() {
   return {
@@ -62,6 +62,9 @@ function validate(values, department) {
   }
   if (!values.company.trim()) errors.company = "Please enter your company or institution.";
   if (!department) errors.inquiryType = "Please choose what you need help with.";
+  if (!values.state) errors.state = "Please select your state.";
+  if (!values.city.trim()) errors.city = "Please enter your city.";
+  if (!values.jobTitle.trim()) errors.jobTitle = "Please enter your designation.";
   return errors;
 }
 
@@ -374,8 +377,8 @@ export default function ContactForm({ department, onDepartmentChange }) {
         </fieldset>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <Field id="contact-state" label="State" optional>
-            <select autoComplete="address-level1" {...fieldProps("state")} onChange={handleChange}>
+          <Field error={errors.state} id="contact-state" label="State">
+            <select autoComplete="address-level1" required {...fieldProps("state")} onChange={handleChange}>
               <option value="">Select your state</option>
               {STATE_OPTIONS.map((state) => (
                 <option key={state} value={state}>
@@ -384,15 +387,15 @@ export default function ContactForm({ department, onDepartmentChange }) {
               ))}
             </select>
           </Field>
-          <Field id="contact-city" label="City" optional>
-            <input autoComplete="address-level2" type="text" {...fieldProps("city")} onChange={handleChange} />
+          <Field error={errors.city} id="contact-city" label="City">
+            <input autoComplete="address-level2" required type="text" {...fieldProps("city")} onChange={handleChange} />
           </Field>
           {nearestBranch ? <NearestBranch branch={nearestBranch} /> : null}
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <Field id="contact-jobTitle" label="Designation" optional>
-            <input autoComplete="organization-title" type="text" {...fieldProps("jobTitle")} onChange={handleChange} />
+          <Field error={errors.jobTitle} id="contact-jobTitle" label="Designation">
+            <input autoComplete="organization-title" required type="text" {...fieldProps("jobTitle")} onChange={handleChange} />
           </Field>
           <Field id="contact-application" label="Product or application" optional>
             <input

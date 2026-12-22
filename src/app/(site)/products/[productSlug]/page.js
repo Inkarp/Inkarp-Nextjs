@@ -12,6 +12,7 @@ import RecTag from "@/components/home/RecTag";
 import { getAllProducts, getProductBySlug } from "@/data/products/principals";
 import { getCountryFlagCodes } from "@/data/products/countryFlags";
 import { buildDynamicMetadata } from "@/data/pageSeo";
+import { productJsonLdHtml } from "@/lib/productJsonLd";
 import UniversalProductPage from "@/components/products/UniversalProductPage";
 import LeadText from "@/components/products/sections/LeadText";
 // import CustomerReviews from "@/components/products/sections/CustomerReviews";
@@ -123,6 +124,11 @@ export default async function ProductPage({ params }) {
     <main className="bg-white text-ink" data-scroll-skip>
       <RecordProductView product={product} />
       <CompareSiblings category={product.category} items={categorySiblings.map(toCompareItem)} product={toCompareItem(product)} />
+      {/* Product schema, built on the server from this product's data (src/lib/productJsonLd.js). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: productJsonLdHtml(product) }}
+      />
       {faqJsonLd && (
         <script
           type="application/ld+json"

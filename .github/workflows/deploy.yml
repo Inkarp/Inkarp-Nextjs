@@ -12,43 +12,26 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      # The deploy itself, shared by the three tries below. Every command is
-      # safe to run again, so a retry after a dropped connection just starts over.
-      DEPLOY_SCRIPT: |
-        # Stop at the first failing step, so a failed install or build never
-        # restarts the live site on a broken .next folder.
-        set -e
-        export PATH="/home/inkarpnext/.nvm/versions/node/$(ls /home/inkarpnext/.nvm/versions/node)/bin:$PATH"
-        export PM2_HOME="/home/deploy/.pm2"
-        git config --global --add safe.directory /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
-        cd /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
-        git pull origin main
-        npm install
-        npm run build
-        pm2 restart inkarp-next || pm2 start npm --name "inkarp-next" -- run start
-        pm2 save
+    timeout-minutes: 30
     steps:
-      # Deploys used to fail now and then after exactly 30 s: the GitHub machine
-      # couldn't reach the server's SSH port (a re-run, on another machine, worked).
-      # Wait for the port first, up to about 3 minutes, and log the machine's
-      # address when it can't connect, so the server's firewall can be checked.
-      - name: Wait for the server's SSH port
+      # Some GitHub machines can't reach the server's SSH port at all (22 Dec 2026:
+      # one machine got no answer for 9 minutes, while a re-run on another machine
+      # worked). So check quickly, log this machine's address for the server's
+      # firewall check, and fail fast; deploy-retry.yml then re-runs the deploy on
+      # a new machine.
+      - name: Check the server's SSH port
         run: |
-          for try in 1 2 3 4 5 6 7 8 9; do
+          for try in 1 2 3; do
             if timeout 10 bash -c '</dev/tcp/72.60.98.245/22' 2>/dev/null; then
               echo "SSH port reachable (try $try)."
               exit 0
             fi
-            echo "Try $try: no answer from 72.60.98.245:22 from this GitHub machine ($(curl -s --max-time 5 https://api.ipify.org || echo 'address unknown')). Waiting 20 s."
-            sleep 20
+            sleep 5
           done
-          echo "SSH port still not reachable; the deploy tries below will report the error."
+          echo "::error::This GitHub machine ($(curl -s --max-time 5 https://api.ipify.org || echo 'address unknown')) gets no answer from 72.60.98.245:22. The server or its hosting firewall is blocking it. deploy-retry.yml re-runs the deploy on a new machine."
+          exit 1
 
       - name: Deploy via SSH
-        id: try1
-        continue-on-error: true
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: 72.60.98.245
@@ -56,37 +39,16 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           timeout: 60s
           command_timeout: 20m
-          script: ${{ env.DEPLOY_SCRIPT }}
-
-      - name: Wait before the second try
-        if: steps.try1.outcome == 'failure'
-        run: sleep 30
-
-      - name: Deploy via SSH (second try)
-        id: try2
-        if: steps.try1.outcome == 'failure'
-        continue-on-error: true
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: 72.60.98.245
-          username: deploy
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          timeout: 60s
-          command_timeout: 20m
-          script: ${{ env.DEPLOY_SCRIPT }}
-
-      - name: Wait before the last try
-        if: steps.try1.outcome == 'failure' && steps.try2.outcome == 'failure'
-        run: sleep 60
-
-      # No continue-on-error here: if all three tries fail, the run shows as failed.
-      - name: Deploy via SSH (last try)
-        if: steps.try1.outcome == 'failure' && steps.try2.outcome == 'failure'
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: 72.60.98.245
-          username: deploy
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          timeout: 60s
-          command_timeout: 20m
-          script: ${{ env.DEPLOY_SCRIPT }}
+          script: |
+            # Stop at the first failing step, so a failed install or build never
+            # restarts the live site on a broken .next folder.
+            set -e
+            export PATH="/home/inkarpnext/.nvm/versions/node/$(ls /home/inkarpnext/.nvm/versions/node)/bin:$PATH"
+            export PM2_HOME="/home/deploy/.pm2"
+            git config --global --add safe.directory /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
+            cd /home/inkarpnext/htdocs/nextapp.72.60.98.245.nip.io
+            git pull origin main
+            npm install
+            npm run build
+            pm2 restart inkarp-next || pm2 start npm --name "inkarp-next" -- run start
+            pm2 save

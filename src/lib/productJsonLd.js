@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/data/pageSeo";
+import { absoluteUrl, jsonLdHtml } from "@/lib/jsonLd";
 
 // Product schema for every /products/<slug> page: step 3 of the SEO team's
 // schema plan (22 Dec 2026), their template filled from the product's own data,
@@ -13,15 +14,6 @@ import { SITE_URL } from "@/data/pageSeo";
 // - `sku` is the slug: the catalogue has no SKU or model numbers.
 
 const SKIPPED_SPEC_LABELS = new Set(["product name"]);
-
-// "/assets/x y.webp" -> "https://inkarp.co.in/assets/x%20y.webp": one slash
-// after the domain, spaces encoded. Absolute URLs are kept as they are.
-function absoluteUrl(path) {
-  if (!path) return null;
-  const value = String(path).trim();
-  if (/^https?:\/\//i.test(value)) return encodeURI(value);
-  return `${SITE_URL}/${encodeURI(value.replace(/^\/+/, ""))}`;
-}
 
 // The page's opening paragraph: the overview, else the hero lead.
 function shortDescription(product) {
@@ -114,8 +106,6 @@ export function buildProductJsonLd(product) {
   };
 }
 
-// For a <script type="application/ld+json">: "<" escaped so product text can
-// never close the script tag early.
 export function productJsonLdHtml(product) {
-  return JSON.stringify(buildProductJsonLd(product)).replace(/</g, "\\u003c");
+  return jsonLdHtml(buildProductJsonLd(product));
 }

@@ -19,7 +19,8 @@ const GLOBE_SIZE = 320;
 const GLOBE_RADIUS = 150;
 const AUTO_SPIN_SPEED = 0.05;
 const LAND_TOPOLOGY_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json";
-const STATIC_PRINCIPAL_COUNT = 3;
+// The logo-only tiles below the catalog cards: Being and Lumicks.
+const STATIC_PRINCIPAL_COUNT = 2;
 
 function useCountryGroups(productPrincipals) {
   return useMemo(() => {
@@ -521,7 +522,6 @@ export default function PrincipalsGlobe({ principals = [], flask = false }) {
               <>
                 <StaticPrincipalLogo href={BEING_WEBSITE} name="Being" logo={getPrincipalLogo("being")} />
                 <StaticPrincipalLogo name="Lumicks" logo={getPrincipalLogo("lumicks")} />
-                <StaticPrincipalLogo name="RotaChrom" logo={getPrincipalLogo("rotachrom")} />
               </>
             ) : activeCountry.name === "China" ? (
               <StaticPrincipalLogo href={BEING_WEBSITE} name="Being" logo={getPrincipalLogo("being")} />

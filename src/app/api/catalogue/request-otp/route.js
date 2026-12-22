@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { getDb } from "@/lib/mongodb";
 import { sendCatalogueOtp } from "@/lib/mailer";
 import { sendFormNotification } from "@/lib/mailer";
+import { recipientsFor } from "@/lib/formRecipients";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import {
   createDownloadToken,
@@ -62,7 +63,7 @@ export async function POST(request) {
           subject: `Verified catalogue download: ${details.productName}`,
           fields: details,
           replyTo: details.email,
-          to: "info@inkarp.co.in",
+          to: recipientsFor("catalogue-download"),
           tracking,
         });
       } catch (error) {

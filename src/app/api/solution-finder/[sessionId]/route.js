@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/mongodb";
+import { recipientsFor } from "@/lib/formRecipients";
 import { sendFormNotification, sendUserAcknowledgement } from "@/lib/mailer";
 import { normalizeTracking } from "@/lib/serverTracking";
 import { recommendFinderProducts, sanitizeFinderAnswers, validateFinderAnswers, finderLabels } from "@/lib/solutionFinder";
@@ -100,6 +101,7 @@ async function emailReport({ db, existing, request, sessionId, email, tracking }
         resultUrl: reportUrl,
       },
       replyTo: email,
+      to: recipientsFor("solution-finder"),
       tracking,
     });
   } catch (error) {

@@ -1,8 +1,8 @@
+import { ORGANIZATION_ID } from "@/components/common/OrganizationSchema";
 import { branches, parseBranchPhones, phoneHref } from "@/data/branches";
 import { contactDirectory } from "@/data/contactDirectory";
 import { CONTACT_FAQS } from "@/data/contactFaqs";
 import { pageSeo, SITE_URL } from "@/data/pageSeo";
-import { siteConfig } from "@/data/siteConfig";
 
 const DIRECTORY_CONTACT_TYPES = {
   sales: "sales",
@@ -51,48 +51,24 @@ function branchSchema(branch) {
   };
 }
 
+// The company itself (name, logo, address, main phone, socials) is described
+// once, in the root layout's OrganizationSchema. This page doesn't repeat it:
+// `mainEntity` points at that block by its @id and only adds what is on this
+// page, the department phone numbers and the branch offices.
 function buildContactJsonLd() {
-  const { contact, company, socials } = siteConfig;
-
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     url: `${SITE_URL}/contact-us`,
     name: pageSeo["/contact-us"].title,
     mainEntity: {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Inkarp Instruments Pvt Ltd",
-      alternateName: company.name,
-      url: SITE_URL,
-      logo: `${SITE_URL}${company.originalLogo}`,
-      foundingDate: "1985",
-      email: contact.email,
-      telephone: toTel(contact.phone),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: contact.address.replace(/,\s*Hyderabad.*$/, ""),
-        addressLocality: "Hyderabad",
-        addressRegion: "Telangana",
-        postalCode: postalCode(contact.address),
-        addressCountry: "IN",
-      },
-      sameAs: Object.values(socials),
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          contactType: "customer service",
-          telephone: toTel(contact.phone),
-          email: contact.email,
-          areaServed: "IN",
-        },
-        ...contactDirectory.map((entry) => ({
-          "@type": "ContactPoint",
-          contactType: DIRECTORY_CONTACT_TYPES[entry.id],
-          telephone: toTel(entry.phone),
-          email: entry.email,
-        })),
-      ],
+      "@id": ORGANIZATION_ID,
+      contactPoint: contactDirectory.map((entry) => ({
+        "@type": "ContactPoint",
+        contactType: DIRECTORY_CONTACT_TYPES[entry.id],
+        telephone: toTel(entry.phone),
+        email: entry.email,
+      })),
       department: branches.map(branchSchema),
     },
   };

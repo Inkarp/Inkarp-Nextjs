@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/mongodb";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
+import { recipientsFor } from "@/lib/formRecipients";
 import { sendFormNotification, sendUserAcknowledgement } from "@/lib/mailer";
 import { normalizeTracking, omitTrackingFields } from "@/lib/serverTracking";
 import {
@@ -15,9 +16,9 @@ import {
 const PHONE_FIELDS = ["phone", "contact", "contactNumber", "mobileNumber"];
 
 // Product-page "pick something, then send it to Inkarp" tools. They all
-// share the same required fields (name/email/configuration) and all route
-// to info@inkarp.co.in, so they're declared together rather than repeated
-// across the three maps below.
+// share the same required fields (name/email/configuration), so they're
+// declared together rather than repeated across the maps below. Who gets each
+// form's email is in src/lib/formRecipients.js.
 const PRODUCT_TOOL_LABELS = {
   "setup-configurator": "Setup configurator submission",
   "scenario-picker": "Scenario planner submission",
@@ -63,12 +64,6 @@ const REQUIRED_FIELDS = {
   "demo-booking": PRODUCT_ENQUIRY_FIELDS,
   // Items are validated separately against the live catalogue.
   "quote-basket": QUOTE_REQUEST_FIELDS,
-};
-
-const FORM_RECIPIENTS = {
-  "product-search-no-results": "info@inkarp.co.in",
-  "quote-basket": "info@inkarp.co.in",
-  ...Object.fromEntries(Object.keys(PRODUCT_TOOL_LABELS).map((formType) => [formType, "info@inkarp.co.in"])),
 };
 
 function validate(formType, fields) {
@@ -241,7 +236,7 @@ export async function POST(request) {
       fields: submission,
       tracking,
       replyTo: fields.email,
-      to: FORM_RECIPIENTS[formType],
+      to: recipientsFor(formType),
     });
     notificationSent = true;
   } catch (error) {

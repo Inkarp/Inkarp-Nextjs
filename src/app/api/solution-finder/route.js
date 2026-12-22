@@ -3,6 +3,7 @@ import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import { ensureInstitutionSeeds } from "@/lib/institutionStore";
 import { isFinderOption } from "@/lib/finderOptionStore";
 import { cacheFinderSession } from "@/lib/finderSessionFallback";
+import { recipientsFor } from "@/lib/formRecipients";
 import { sendFormNotification } from "@/lib/mailer";
 import { normalizeTracking } from "@/lib/serverTracking";
 import {
@@ -54,6 +55,7 @@ async function notifyFinderLead(session, tracking) {
       resultUrl: session.resultUrl,
     },
     replyTo: session.contactEmail,
+    to: recipientsFor("solution-finder"),
     tracking,
   });
 }

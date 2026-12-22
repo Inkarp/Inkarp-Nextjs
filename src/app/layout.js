@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import OrganizationSchema from "@/components/common/OrganizationSchema";
 import ScrollAnimations from "@/components/common/ScrollAnimations";
 import TrackingCapture from "@/components/common/TrackingCapture";
 import { LAB_INTRO_SEEN_SCRIPT } from "@/components/home/labIntroSession";
@@ -79,6 +80,8 @@ export default function RootLayout({ children }) {
       <head>
         {/* Hides the homepage intro before first paint once it has played this session. */}
         <script dangerouslySetInnerHTML={{ __html: LAB_INTRO_SEEN_SCRIPT }} />
+        {/* The company schema, once for every page. */}
+        <OrganizationSchema />
       </head>
       <body
         className="min-h-full flex flex-col bg-parchment text-ink"

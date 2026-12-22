@@ -96,9 +96,12 @@ export const siteConfig = {
     address: "Plot No - 5A/10-11 3rd Floor, IDA Nacharam Road, 1, Chilka Nagar Main Rd, Nacharam, Hyderabad, Telangana 500076",
     addressNav: "Hyderabad, Telangana 500076",
   },
+  // The footer's four socials, also the company schema's `sameAs` (see
+  // OrganizationSchema.jsx), so keep only real, working profile links here.
+  // Written the way each network writes its own address.
   socials: {
-    linkedin: "https://www.linkedin.com/company/inkarp",
-    facebook: "https://www.facebook.com/inkarp",
+    linkedin: "https://www.linkedin.com/company/inkarp/",
+    facebook: "https://www.facebook.com/Inkarp/",
     instagram: "https://www.instagram.com/inkarpinstruments/",
     youtube: "https://www.youtube.com/@InkarpInstrument",
   },

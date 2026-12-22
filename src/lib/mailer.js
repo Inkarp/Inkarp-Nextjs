@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { mergeRecipients } from "./formRecipients";
 import { buildTrackingEmailHtml, buildTrackingEmailText } from "./serverTracking";
 
 let transporter;
@@ -49,16 +50,11 @@ function renderRow([key, value]) {
   return `<tr><td style="padding:6px 12px;font-weight:600;color:#444;white-space:nowrap;vertical-align:top;border:1px solid #e6e6e6;background:#fafafa;">${escapeHtml(labelize(key))}</td><td style="padding:6px 12px;color:#111;border:1px solid #e6e6e6;white-space:pre-wrap;">${escapeHtml(value ?? "")}</td></tr>`;
 }
 
+// `to` is the form's own list (recipientsFor in formRecipients.js). MAIL_TO
+// from .env and NOTIFICATION_RECIPIENT are added to it, never replaced by it,
+// so a form's list only ever adds people.
 export async function sendFormNotification({ subject, fields, tracking, to, replyTo, attachments = [] }) {
-  const configuredRecipients = to || process.env.MAIL_TO || NOTIFICATION_RECIPIENT;
-  const recipients = Array.from(
-    new Set(
-      `${configuredRecipients},${NOTIFICATION_RECIPIENT}`
-        .split(",")
-        .map((address) => address.trim())
-        .filter(Boolean)
-    )
-  );
+  const recipients = mergeRecipients(to, process.env.MAIL_TO, NOTIFICATION_RECIPIENT);
   const from = process.env.MAIL_FROM || process.env.SMTP_USER;
   const rows = Object.entries(fields).filter(
     ([, value]) => value !== undefined && value !== "" && typeof value !== "object"

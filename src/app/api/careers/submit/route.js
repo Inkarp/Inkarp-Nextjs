@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import { getDb } from "@/lib/mongodb";
+import { recipientsFor } from "@/lib/formRecipients";
 import { sendFormNotification, sendUserAcknowledgement } from "@/lib/mailer";
 import { TRACKING_FIELD_KEYS, normalizeTracking } from "@/lib/serverTracking";
 
@@ -35,6 +36,7 @@ async function sendCareerEmails({ fields, submission, tracking, resume, resumeBu
       fields: submission,
       tracking,
       replyTo: fields.email,
+      to: recipientsFor("career"),
       attachments: [
         {
           filename: resume.name,

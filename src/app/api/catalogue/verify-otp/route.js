@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/mongodb";
+import { recipientsFor } from "@/lib/formRecipients";
 import { sendFormNotification } from "@/lib/mailer";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import {
@@ -82,7 +83,7 @@ export async function POST(request) {
           contact: record.contact,
         },
         replyTo: record.email,
-        to: "info@inkarp.co.in",
+        to: recipientsFor("catalogue-download"),
         tracking: record.tracking,
       });
     } catch (error) {

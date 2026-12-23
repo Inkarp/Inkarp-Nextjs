@@ -262,7 +262,8 @@ export default function Footer() {
       <FooterLabBench />
 
       <div className="relative border-t border-line-light bg-parchment px-4 py-5 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+        {/* Room at the right for the chat button, until the page is wide enough. */}
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:pr-16 min-[1440px]:pr-0">
           <p className="font-mono text-[11px] tracking-wide">
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>

@@ -31,9 +31,10 @@ import { collectTracking } from "@/lib/browserTracking";
 import SubmitButton from "@/components/common/SubmitButton";
 import { pushEvent } from "@/lib/analytics";
 import DexterCurtain from "@/components/dexter/puppet/DexterCurtain";
+import DexterEdge from "@/components/dexter/puppet/DexterEdge";
 import DexterPuppet from "@/components/dexter/puppet/DexterPuppet";
 import chatWindow from "@/components/dexter/puppet/DexterPuppet.module.css";
-import { festiveToday, Lights, showsChatStage } from "@/components/dexter/puppet/Festive";
+import { chatLook, festiveToday, Lights } from "@/components/dexter/puppet/Festive";
 import { useChatFit } from "@/components/dexter/puppet/useChatFit";
 
 // 16px on phones: iPhones zoom the page in when a smaller field is tapped.
@@ -179,9 +180,10 @@ function Field({ field, category, values, errors, onChange, blankOption }) {
 export default function FloatingChatbot() {
   const pathname = usePathname();
   const [isMounted, setIsMounted] = useState(false);
-  // The chat button as Dexter's little stage (else the previous button), and
-  // his festival look; both known once the page is in the browser.
-  const [onStage, setOnStage] = useState(false);
+  // How the chat button looks (chatLook) and Dexter's festival look, both known
+  // once the page is in the browser. `onStage`: he moves, there and in the chat.
+  const [look, setLook] = useState("previous");
+  const onStage = look !== "previous";
   const [festive, setFestive] = useState({});
   const [isOpen, setIsOpen] = useState(false);
   const [isLaunching, setIsLaunching] = useState(false);
@@ -218,10 +220,9 @@ export default function FloatingChatbot() {
 
   useEffect(() => {
     const mountTimer = window.setTimeout(() => {
-      if (showsChatStage()) {
-        setOnStage(true);
-        setFestive(festiveToday());
-      }
+      const today = chatLook();
+      setLook(today);
+      if (today !== "previous") setFestive(festiveToday());
       setIsMounted(true);
     }, 0);
     return () => {
@@ -505,6 +506,7 @@ export default function FloatingChatbot() {
 
   if (!isMounted) return null;
 
+  const DexterLauncher = look === "edge" ? DexterEdge : DexterCurtain;
   const showBackButton = step === "form";
 
   return createPortal(
@@ -513,7 +515,11 @@ export default function FloatingChatbot() {
         <div
           data-floating-widget
           className={`fixed max-w-[220px] rounded-2xl rounded-br-sm border border-line-light bg-white px-4 py-3 pr-9 text-sm font-semibold leading-5 text-ink shadow-xl shadow-zinc-900/15 ${
-            onStage ? "bottom-9 right-[5.75rem] sm:bottom-12 sm:right-28" : "bottom-[5.25rem] right-4 sm:bottom-9 sm:right-48"
+            {
+              edge: "bottom-8 right-20 sm:bottom-9 sm:right-24",
+              stage: "bottom-9 right-[5.75rem] sm:bottom-12 sm:right-28",
+              previous: "bottom-[5.25rem] right-4 sm:bottom-9 sm:right-48",
+            }[look]
           }`}
           role="status"
           style={{ zIndex: TOP_LAYER }}
@@ -535,7 +541,7 @@ export default function FloatingChatbot() {
       ) : null}
 
       {onStage ? (
-        <DexterCurtain
+        <DexterLauncher
           buttonRef={launcherRef}
           calling={helperPromptPath === pathname}
           festive={festive}

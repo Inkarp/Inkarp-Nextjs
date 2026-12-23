@@ -63,11 +63,11 @@ export const DEXTER_PLACES = {
   quoteList: false,
   solutionFinder: false,
   headerSearch: false,
-  // The chat button as a tiny stage: Dexter peeks through the curtains, then
-  // greets the visitor when clicked. Off = the "Ask Dexter" button as before.
-  // To see the previous button: any page with ?chat=previous; ?chat=stage goes
-  // back to this one (showsChatStage).
-  chatCurtain: true,
+  // The chat button: "edge" (Dexter leans out from the edge of the screen),
+  // "stage" (he peeks through the curtains of a tiny stage) or "previous" (the
+  // "Ask Dexter" button as before). See any of them on any page with
+  // ?chat=edge, ?chat=stage or ?chat=previous (chatLook in Festive.jsx).
+  chat: "edge",
   homeIntro: false,
   footer: false,
 };

@@ -17,22 +17,24 @@ export function festiveToday() {
 }
 
 const LOOK_KEY = "inkarp-chat-look";
+const LOOKS = ["edge", "stage", "previous"];
 
 /**
- * Whether the chat button is Dexter's little stage or the previous button: the
- * switch in DEXTER_PLACES, unless a preview link (?chat=stage, ?chat=previous)
- * chose one. The choice lasts for that browser tab. Browser only.
+ * How the chat button looks: Dexter behind the edge of the screen ("edge"),
+ * Dexter on his little stage ("stage") or the previous button ("previous"). It
+ * is the one set in DEXTER_PLACES, unless a preview link (?chat=stage) chose
+ * another. The choice lasts for that browser tab. Browser only.
  */
-export function showsChatStage() {
+export function chatLook() {
   const asked = new URLSearchParams(window.location.search).get("chat");
-  let look = ["stage", "previous"].includes(asked) ? asked : null;
+  let look = LOOKS.includes(asked) ? asked : null;
   try {
     if (look) window.sessionStorage.setItem(LOOK_KEY, look);
     else look = window.sessionStorage.getItem(LOOK_KEY);
   } catch {
     // Private mode: the link still works, for that page.
   }
-  return look ? look === "stage" : DEXTER_PLACES.chatCurtain;
+  return LOOKS.includes(look) ? look : DEXTER_PLACES.chat;
 }
 
 const SWAG = 34; // width of one loop of the wire, in the svg's own units

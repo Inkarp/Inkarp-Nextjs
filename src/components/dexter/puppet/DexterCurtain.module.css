@@ -5,26 +5,18 @@
   --u: .56px;
   --plate: 19px;
   --grow: 2;
-  position: fixed;
+  --say: calc((148 * var(--u) + var(--plate)) * var(--grow));
+  --tail: calc(45 * var(--u) * var(--grow) - 6px);
   right: 1rem;
   bottom: 1.25rem;
-  z-index: 2147483647;
   width: calc(136 * var(--u));
-  color: var(--color-ink);
   transform-origin: 100% 100%;
   transition: transform 420ms cubic-bezier(.3, 1.35, .5, 1), opacity 260ms ease;
 }
 .stage {
-  display: block;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
   transform-origin: 100% 100%;
   transition: transform 520ms cubic-bezier(.3, 1.35, .5, 1);
-  -webkit-tap-highlight-color: transparent;
 }
 .stage:focus-visible { outline: 2px solid var(--color-red); outline-offset: 4px; border-radius: 12px; }
 /* Real pointers only: a tap on a phone would leave the hover look stuck on. */
@@ -32,6 +24,7 @@
   .launcher:not([data-greeting]) .stage:hover { transform: scale(1.12); }
   .stage:hover .plate { color: var(--color-red); }
 }
+.launcher[data-hat] { --say: calc((160 * var(--u) + var(--plate)) * var(--grow)); }
 .launcher[data-greeting] .stage { transform: scale(var(--grow)); }
 .launcher[data-away] { opacity: 0; pointer-events: none; transform: translateY(12px) scale(.75); }
 
@@ -109,56 +102,11 @@
 }
 .dot { width: 5px; height: 5px; border-radius: 50%; background: #10b981; }
 
-/* What he says, above his head once he has grown. */
-.bubbleArea {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: calc((148 * var(--u) + var(--plate)) * var(--grow));
-  width: max-content;
-}
-.launcher[data-hat] .bubbleArea { bottom: calc((160 * var(--u) + var(--plate)) * var(--grow)); }
-.bubble {
-  position: relative;
-  max-width: 200px;
-  margin: 0;
-  padding: 9px 12px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(25, 10, 12, .22);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: left;
-  transform-origin: 65% 110%;
-  animation: say 420ms cubic-bezier(.3, 1.5, .5, 1) both;
-}
-.bubble strong { display: block; color: var(--color-red); font-size: 14.5px; font-weight: 800; }
-.bubble::after {
-  position: absolute;
-  right: calc(45 * var(--u) * var(--grow) - 6px);
-  bottom: -5px;
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-  background: #fff;
-  content: "";
-  transform: rotate(45deg);
-}
-@keyframes say {
-  from { opacity: 0; transform: translateY(10px) scale(.6); }
-  to { opacity: 1; transform: none; }
-}
-
 /* Phones: exactly as wide as the round button it replaces. */
 @media (max-width: 639px) {
   .launcher { --u: .412px; --plate: 15px; --grow: 2.3; }
   .plate { border-radius: 5px; font-size: 9.5px; letter-spacing: -.01em; }
   .dot { display: none; }
-}
-/* Phones, upright or on their side: out of the way while the visitor fills in a form. */
-@media (max-width: 639px), (max-height: 500px) {
-  .launcher[data-typing]:not([data-greeting], [data-away]) { opacity: 0; pointer-events: none; transform: translateY(16px) scale(.8); }
 }
 /* On its side a phone is so short that the scroll button reaches the bottom row. */
 @media (min-width: 640px) and (max-height: 500px) {
@@ -167,5 +115,4 @@
 @media (prefers-reduced-motion: reduce) {
   .launcher, .stage, .launcher .cloth { transition: none; }
   .launcher:not([data-greeting]) .stage:hover { transform: none; }
-  .bubble { animation: none; }
 }

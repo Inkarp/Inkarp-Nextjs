@@ -1,0 +1,108 @@
+/* The chat button in the bottom right corner of the screen, attached to its
+   edges. Everything is sized in --u, so one number per screen size scales it. */
+.edge {
+  --u: 1px;
+  --say: calc(178 * var(--u));
+  --tail: calc(75 * var(--u) - 14px);
+  right: 0;
+  bottom: 0;
+  width: calc(76 * var(--u));
+  height: calc(98 * var(--u));
+  transition: transform 380ms ease, opacity 260ms ease;
+}
+.edge[data-hat] { --say: calc(192 * var(--u)); }
+.edge[data-away] { opacity: 0; pointer-events: none; transform: translateX(calc(90 * var(--u))); }
+.edge > div { right: 8px; }
+.corner { position: absolute; right: 0; bottom: 0; width: 100%; height: 100%; }
+/* While he greets, a click anywhere on him skips to the chat. */
+.edge[data-greeting] .corner { width: calc(176 * var(--u)); height: calc(180 * var(--u)); }
+.corner:focus-visible { outline: 2px solid var(--color-red); outline-offset: -2px; border-radius: 12px; }
+
+.canvas,
+.still {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(200 * var(--u));
+  height: calc(210 * var(--u));
+  pointer-events: none;
+}
+/* Not `visibility`: a visible child would show through while the widgets are hidden. */
+.canvas { opacity: 0; }
+.edge[data-status="ready"] .canvas { opacity: 1; }
+
+/* The plain picture where he can't be animated: the same lean, without the raised arm. */
+.still { overflow: hidden; }
+.figure {
+  position: absolute;
+  top: calc(103.3 * var(--u));
+  left: calc(77.5 * var(--u));
+  width: calc(140 * var(--u));
+  clip-path: polygon(0 -20%, 110% -20%, 110% 100%, 35% 100%, 35% 29%, 0 29%);
+  transform: rotate(-.45rad);
+  transform-origin: 56.8% 31.9%;
+}
+
+.rim {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(76 * var(--u));
+  height: calc(82 * var(--u));
+  overflow: visible;
+  filter: drop-shadow(-1px -1px 3px rgba(20, 8, 10, .28));
+  pointer-events: none;
+}
+.twinkle { animation: twinkle 1.9s ease-in-out infinite; }
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* His fingers over the rim; he lets go to come out. */
+.hand {
+  position: absolute;
+  right: calc(-1.5 * var(--u));
+  bottom: calc(30 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(19.15 * var(--u));
+  background: url("/assets/dexter/dexter-grip.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45));
+  opacity: 0;
+  transform: translateX(130%);
+  transition: transform 220ms ease-in, opacity 60ms linear 200ms;
+}
+.edge:is([data-status="ready"], [data-status="still"]):not([data-greeting], [data-away]) .hand {
+  opacity: 1;
+  transform: none;
+  transition: transform 420ms cubic-bezier(.3, 1.4, .5, 1) 450ms, opacity 60ms linear 450ms;
+}
+
+.label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: calc(75 * var(--u));
+  height: calc(17 * var(--u));
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.dot { width: 5px; height: 5px; border-radius: 50%; background: #10b981; }
+.flurry { right: 0; bottom: 0; width: calc(176 * var(--u)); height: calc(190 * var(--u)); }
+
+@media (max-width: 639px), (max-height: 500px) {
+  .edge { --u: .82px; }
+  .label { font-size: 9px; letter-spacing: -.01em; }
+  .dot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge, .edge .hand { transition: none; }
+  .twinkle { animation: none; }
+}

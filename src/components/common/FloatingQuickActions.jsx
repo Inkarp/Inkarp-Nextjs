@@ -74,8 +74,9 @@ export default function FloatingQuickActions() {
 
   return (
     // Phones: the whole stack at 80%, shrinking towards the right edge, so it
-    // covers less of the page and keeps its proportions.
-    <div className="fixed right-0 top-2/3 z-50 flex origin-right -translate-y-1/2 flex-col items-end gap-3 max-sm:scale-[0.8]" data-floating-widget>
+    // covers less of the page and keeps its proportions. On its side a phone is
+    // so short that it is smaller still, between the header and the chat button.
+    <div className="fixed right-0 top-2/3 z-50 flex origin-right -translate-y-1/2 flex-col items-end gap-3 max-sm:scale-[0.8] [@media(max-height:500px)]:top-[54%] [@media(max-height:500px)]:scale-[0.7]" data-floating-widget>
       {/* Hidden buttons keep their space, so the DNA below doesn't jump when
           they arrive; `inert` keeps them out of reach until then. */}
       <div

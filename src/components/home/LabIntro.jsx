@@ -89,7 +89,7 @@ function ChristmasGreeting() {
         <p className={styles.merry}>Merry Christmas</p>
         <p className={styles.newYear}>&amp; a Happy New Year 2027</p>
       </div>
-      <DexterSanta className={styles.dexter} hatClassName={styles.dexterHat} imageClassName={styles.dexterImage} priority />
+      <DexterSanta animated className={styles.dexter} hatClassName={styles.dexterHat} imageClassName={styles.dexterImage} priority />
     </div>
   );
 }

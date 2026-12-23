@@ -248,6 +248,8 @@
     radial-gradient(ellipse 26% 86% at 36% 100%, #f4f9ff 97%, transparent 100%),
     radial-gradient(ellipse 24% 78% at 64% 100%, #f4f9ff 97%, transparent 100%),
     radial-gradient(ellipse 26% 100% at 51% 100%, #ffffff 97%, transparent 100%);
+  /* Repeated, a sliver of the next row would show as a thin line on top. */
+  background-repeat: no-repeat;
   filter: drop-shadow(0 -2px 5px rgba(10, 30, 60, 0.28));
 }
 

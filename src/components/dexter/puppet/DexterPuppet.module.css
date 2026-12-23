@@ -1,0 +1,39 @@
+/* The chat window, for the parts that depend on Dexter and on a phone's
+   keyboard. useChatFit.js sets --chat-view (the height left above the keyboard)
+   and --chat-lift (how far the keyboard covers the bottom). */
+.window {
+  --gap: 1.25rem;
+  --dexter-room: 75px;
+  --chat-room: calc(var(--chat-view, 100dvh) - var(--gap) - var(--dexter-room) - 74px);
+  --chat-body: min(70dvh, 620px, var(--chat-room));
+  bottom: calc(var(--gap) + var(--chat-lift, 0px));
+}
+.window[data-expanded] { --chat-body: min(78dvh, 760px, var(--chat-room)); }
+.window[data-stage] { --dexter-room: 112px; }
+.window[data-hat] { --dexter-room: 130px; }
+.window[data-lifted] { --gap: .5rem; }
+.body { max-height: var(--chat-body); }
+
+/* On the window's top edge, as if Dexter stood behind it. */
+.place {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 194px;
+  height: 134px;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.canvas { width: 100%; height: 100%; opacity: 0; }
+.place[data-status="ready"] .canvas { opacity: 1; }
+.still { position: absolute; top: 16%; left: 4%; width: 81%; }
+@media (max-width: 639px) {
+  .window { --dexter-room: 65px; }
+  .window[data-stage] { --dexter-room: 94px; }
+  .window[data-hat] { --dexter-room: 110px; }
+  .place { width: 162px; height: 112px; }
+}
+/* Not enough height for both: Dexter ducks down and the chat gets the room. */
+.window.window[data-cramped] { --dexter-room: 0px; }
+.window[data-cramped] .portrait { display: none; }

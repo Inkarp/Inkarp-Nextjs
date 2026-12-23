@@ -1,0 +1,18 @@
+/* The moving Dexter lies exactly over the still picture, with room around it
+   for his waving hand (SETTINGS in DexterSanta.jsx: 620 × 530 around 500). */
+.canvas {
+  position: absolute;
+  top: -6%;
+  left: -19%;
+  width: 124%;
+  height: 106%;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+.canvas[data-moving] { opacity: 1; }
+.swapped { opacity: 0; }
+
+/* The hat turns with his head, around the neck. */
+.hat { transform-origin: 58.6% 61.4%; }

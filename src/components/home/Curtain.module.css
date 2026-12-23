@@ -36,6 +36,11 @@
   animation: stripOpen 1.2s cubic-bezier(0.65, 0, 0.35, 1) var(--hold, 3.2s) both;
 }
 
+/* Dexter is waving and wishing in it (DexterSanta): time to see him do it. */
+.opening:has([data-dexter-wish]) {
+  --hold: 4.4s;
+}
+
 @keyframes stripOpen {
   from {
     --strip-open: 1;

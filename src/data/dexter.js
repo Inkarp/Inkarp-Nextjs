@@ -63,6 +63,42 @@ export const DEXTER_PLACES = {
   quoteList: false,
   solutionFinder: false,
   headerSearch: false,
+  // The chat button as a tiny stage: Dexter peeks through the curtains, then
+  // greets the visitor when clicked. Off = the "Ask Dexter" button as before.
+  // To see the previous button: any page with ?chat=previous; ?chat=stage goes
+  // back to this one (showsChatStage).
+  chatCurtain: true,
   homeIntro: false,
   footer: false,
 };
+
+// The one picture the moving Dexter is made from: his "hello" pose, unchanged.
+export const DEXTER_PUPPET = "/assets/dexter/dexter-puppet.webp";
+
+// How his chat stage and chat window dress up while a campaign runs, by the
+// campaign's `variant` (src/data/campaigns.js): coloured lights, and for
+// Christmas snow and his Santa hat as well. `box` is where the hat's picture
+// lies on his own (x, y, width, height in its 1254 px space). Any other day
+// the stage is plain red velvet.
+const LAMPS = ["#ffc62e", "#ff8a1f"];
+export const DEXTER_FESTIVE = {
+  christmas: {
+    hat: { src: "/assets/dexter/santa/hat.webp", box: [380, -120, 750, 450] },
+    lights: ["#ffc62e", "#ff4d4d", "#2fc27a", "#4aa6ff"],
+    snow: true,
+  },
+  diwali: { lights: LAMPS },
+  dussehra: { lights: LAMPS },
+  navratri: { lights: LAMPS },
+  "ganesh-chaturthi": { lights: LAMPS },
+  "flag-wave": { lights: ["#ff9933", "#ffffff", "#1fa345"] },
+};
+
+/** What Dexter says when he steps out: the time of day, plus the festival when one is on. */
+export function dexterWish(hour, festival) {
+  const partOfDay = hour >= 5 && hour < 12 ? "morning" : hour >= 12 && hour < 17 ? "afternoon" : "evening";
+  return {
+    title: `Good ${partOfDay}!`,
+    text: festival ? `${festival} from all of us at Inkarp.` : "I'm Dexter. What are you looking for?",
+  };
+}

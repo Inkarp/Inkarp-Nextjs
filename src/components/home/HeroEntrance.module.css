@@ -29,6 +29,10 @@
 main:has([data-strip-curtain]) .stage {
   --hero-start: 3.9s;
 }
+/* The same 0.7s after the longer hold of Dexter's Christmas greeting. */
+main:has([data-strip-curtain] [data-dexter-wish]) .stage {
+  --hero-start: 5.1s;
+}
 
 /* ---- "About Inkarp" ------------------------------------------------------ */
 .tag {

@@ -106,7 +106,7 @@ export default function ChristmasCelebration({ campaign }) {
           <p className={styles.cheer}>
             <span aria-hidden="true">❄</span> Season&rsquo;s Greetings &amp; a Happy New Year <span aria-hidden="true">❄</span>
           </p>
-          <DexterSanta className={styles.dexter} hatClassName={styles.dexterHat} imageClassName={styles.dexterImage} priority />
+          <DexterSanta animated className={styles.dexter} hatClassName={styles.dexterHat} imageClassName={styles.dexterImage} priority />
           <span aria-hidden="true" className={styles.drift} />
         </div>
 

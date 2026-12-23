@@ -87,7 +87,7 @@ function ContactActions({ label = "Talk to a person:" }) {
   );
 }
 
-export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
+export default function DexterChat({ onFallback, askRequest, onAskUsed, onStatus }) {
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState("");
   const [typedPrompt, setTypedPrompt] = useState("");
@@ -99,8 +99,28 @@ export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
 
   useEffect(() => {
     const node = scrollRef.current;
-    if (node) node.scrollTop = node.scrollHeight;
+    if (node && messages.length) node.scrollTop = node.scrollHeight;
   }, [messages, activity]);
+
+  // A phone's keyboard makes the list shorter: keep the latest message in view.
+  useEffect(() => {
+    const node = scrollRef.current;
+    let height = node.clientHeight;
+    const resized = new ResizeObserver(() => {
+      const wasAtEnd = node.scrollHeight - node.scrollTop - height < 40;
+      height = node.clientHeight;
+      if (wasAtEnd && node.scrollTop > 0) node.scrollTop = node.scrollHeight;
+    });
+    resized.observe(node);
+    return () => resized.disconnect();
+  }, []);
+
+  // Tells the chat window whether Dexter is looking something up or answering.
+  const status = activity ? "thinking" : streaming ? "talking" : "idle";
+  useEffect(() => {
+    onStatus?.(status);
+    return () => onStatus?.("idle");
+  }, [onStatus, status]);
 
   useEffect(() => {
     const prompt = SUGGESTIONS.at(-1);
@@ -232,7 +252,8 @@ export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
           ? current.slice(0, -1)
           : current
       );
-      inputRef.current?.focus();
+      // On a phone this would slide the keyboard over the answer.
+      if (!window.matchMedia("(pointer: coarse)").matches) inputRef.current?.focus();
     }
   };
 
@@ -250,8 +271,9 @@ export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
   }, [askRequest]);
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="min-h-[300px] flex-1 space-y-3 overflow-y-auto px-1 py-2" ref={scrollRef}>
+    <div className="flex min-h-0 flex-1 flex-col">
+      {/* The messages scroll and the question box stays in view, however short the window. */}
+      <div className="min-h-[min(300px,calc(var(--chat-body,100dvh)-8.25rem))] flex-1 space-y-3 overflow-y-auto overscroll-contain px-1 py-2" ref={scrollRef}>
         {messages.length === 0 ? (
           <div className="space-y-3">
             <div className="max-w-[88%] rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-sm leading-6 text-ink shadow-[0_6px_22px_rgba(0,0,0,0.08)]">
@@ -369,7 +391,8 @@ export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
           <div className="flex items-end gap-2 rounded-[13px] bg-white px-3 py-1.5">
             <textarea
               aria-label="Message Dexter"
-              className="max-h-28 min-h-[42px] flex-1 resize-none bg-transparent px-1 py-2.5 text-sm text-ink outline-none placeholder:text-ink-soft/80"
+              className="max-h-28 min-h-[42px] flex-1 resize-none bg-transparent px-1 py-2.5 text-sm text-ink outline-none placeholder:whitespace-nowrap placeholder:text-sm placeholder:text-ink-soft/80 max-sm:text-base pointer-coarse:text-base"
+              enterKeyHint="send"
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey) {

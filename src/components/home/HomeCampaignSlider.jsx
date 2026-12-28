@@ -17,6 +17,7 @@ import DiwaliCelebration from "./DiwaliCelebration";
 import DussehraCelebration from "./DussehraCelebration";
 import GaneshCelebration from "./GaneshCelebration";
 import NavratriCelebration from "./NavratriCelebration";
+import NewYearCelebration from "./NewYearCelebration";
 import StripCurtain from "./StripCurtain";
 
 const AUTO_ROTATE_MS = 6000;
@@ -526,6 +527,9 @@ function CampaignSlide({ campaign, today }) {
   if (campaign.variant === "christmas") {
     return <ChristmasCelebration campaign={campaign} />;
   }
+  if (campaign.variant === "new-year") {
+    return <NewYearCelebration campaign={campaign} />;
+  }
   if (campaign.variant === "diwali") {
     return <DiwaliCelebration campaign={campaign} />;
   }
@@ -562,7 +566,7 @@ function sameCampaigns(a, b) {
 
 // Designs with their own full-screen layout (container units) for when the
 // strip is stretched; the rest are magnified (Curtain.module.css `.zoom`).
-const OWN_TALL_LAYOUT = new Set(["christmas"]);
+const OWN_TALL_LAYOUT = new Set(["christmas", "new-year"]);
 
 /**
  * `initialSlides` and `initialToday` come from the server, which re-renders the

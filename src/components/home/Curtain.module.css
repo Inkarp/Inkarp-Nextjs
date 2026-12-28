@@ -84,6 +84,12 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 4C7 4 13 12 20 12S33 4 40 4V0H0Z'/%3E%3C/svg%3E") center bottom / var(--wave-w) 12px repeat-x;
 }
 
+/* A design can ask for a gold ribbon instead of the candy cane. */
+.skin:has([data-strip-hem="gold"]) {
+  --hem-a: #e9a520;
+  --hem-b: #fff3cf;
+}
+
 /* The hem replaces a design's own straight bottom border. */
 .hemmed [data-strip-border] {
   display: none;
@@ -133,7 +139,7 @@
   inset: auto 0 -3px;
   z-index: 2;
   height: 16px;
-  background: repeating-linear-gradient(-45deg, #c8102e 0 7px, #ffffff 7px 14px);
+  background: repeating-linear-gradient(-45deg, var(--hem-a, #c8102e) 0 7px, var(--hem-b, #ffffff) 7px 14px);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16' preserveAspectRatio='none'%3E%3Cpath d='M0 5C7 5 13 13 20 13S33 5 40 5' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom / var(--wave-w) 100% repeat-x;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16' preserveAspectRatio='none'%3E%3Cpath d='M0 5C7 5 13 13 20 13S33 5 40 5' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom / var(--wave-w) 100% repeat-x;
   pointer-events: none;
@@ -196,7 +202,7 @@
   width: 58px;
   height: 22px;
   border-radius: 0 0 12px 12px;
-  background: repeating-linear-gradient(-45deg, #c8102e 0 6px, #ffffff 6px 12px);
+  background: repeating-linear-gradient(-45deg, var(--hem-a, #c8102e) 0 6px, var(--hem-b, #ffffff) 6px 12px);
   box-shadow: 0 6px 14px rgba(8, 20, 40, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
 }
 

@@ -165,12 +165,12 @@ function MovingDexter({ hatRef, onMoving }) {
 }
 
 /**
- * Waving Dexter in his Santa hat. `imageClassName`/`hatClassName` style the
- * two layers; the wrapper should be `position: relative`. With `animated` the
- * still picture is swapped for the moving one as soon as it can be drawn; both
- * use the lighter 640px copy, which the chat button loads as well.
+ * Waving Dexter, with an optional `hat` drawn over him. `imageClassName`/
+ * `hatClassName` style the two layers; the wrapper should be `position:
+ * relative`. With `animated` the still picture is swapped for the moving one as
+ * soon as it can be drawn; both use the lighter 640px copy.
  */
-export function DexterSanta({ className, imageClassName, hatClassName, animated = false, priority = false }) {
+export function WavingDexter({ className, imageClassName, hat: Hat, hatClassName, animated = false, priority = false }) {
   const hatRef = useRef(null);
   const [moving, setMoving] = useState(false);
 
@@ -187,7 +187,12 @@ export function DexterSanta({ className, imageClassName, hatClassName, animated 
         width={1254}
       />
       {animated ? <MovingDexter hatRef={hatRef} onMoving={setMoving} /> : null}
-      <SantaHat className={`${hatClassName ?? ""} ${live.hat}`} ref={hatRef} />
+      {Hat ? <Hat className={`${hatClassName ?? ""} ${live.hat}`} ref={hatRef} /> : null}
     </div>
   );
+}
+
+/** Waving Dexter in his Santa hat. */
+export function DexterSanta(props) {
+  return <WavingDexter hat={SantaHat} {...props} />;
 }

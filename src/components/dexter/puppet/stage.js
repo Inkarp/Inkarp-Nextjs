@@ -324,8 +324,8 @@ function texture(gl, image) {
 /**
  * Sets the stage on a canvas. `frame` is the visible window inside the canvas
  * in css px ({ x, y, w, h, radius }); the canvas may be bigger, so Dexter can
- * rise out of it. `hat` is an optional festival hat ({ src, box }, see
- * DEXTER_FESTIVE in src/data/dexter.js). Runs in a worker (stage.worker.js), so it touches no page
+ * rise out of it. `hat` is an optional festival hat ({ src, box }, with the
+ * box in the picture's 1254 px space). Runs in a worker (stage.worker.js), so it touches no page
  * globals. Throws when WebGL 2 is missing: the still picture is shown then.
  */
 export async function createDexterStage(canvas, { src, width, height, frame, density = 1, curtain = true, hat = null, pose = "hidden" }) {

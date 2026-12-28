@@ -4,6 +4,7 @@ import SectionHeader from './SectionHeader';
 import FormBeaker, { fillPercent } from './FormBeaker';
 import { collectTracking } from '@/lib/browserTracking';
 import SubmitButton from '@/components/common/SubmitButton';
+import useShowWhenSent from '@/components/common/useShowWhenSent';
 import { normaliseGstin, validateProductEnquiry } from '@/lib/formValidation';
 import { workflowIndustries } from '@/data/homeShowcase';
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
@@ -12,7 +13,7 @@ const DEFAULT_WHY_ITEMS = [
   { title: 'See it with your solvents', body: 'Discuss real distillation conditions, evaporation rate and recovery expectations for your samples.' },
   { title: 'Get the right package', body: 'Confirm glassware set, vacuum pump, chiller, coating and Woulff bottle requirements.' },
   { title: 'Safety and training built in', body: 'Review safe operation, glassware handling, bath setup and consistent results.' },
-  { title: 'Reach us directly', body: '+91 40 2717 2293 - info@inkarp.com - Mon-Sat, 9am-6pm IST' },
+  { title: 'Reach us directly', body: '+91 40 2717 2293 - info@inkarp.co.in - Mon-Sat, 9am-6pm IST' },
 ];
 
 // Every field is required; the enquiry is only useful to sales when complete.
@@ -76,6 +77,7 @@ export default function DemoBooking({ data, productName }) {
   // Each newly completed field drops a bead into the beaker (see FormBeaker).
   const [drop, setDrop] = useState({ id: 0 });
   const errorRef = useRef(null);
+  const sentRef = useShowWhenSent(submitted);
   const drainTimer = useRef(null);
 
   useEffect(() => () => window.clearTimeout(drainTimer.current), []);
@@ -186,7 +188,7 @@ export default function DemoBooking({ data, productName }) {
           {/* With the beaker on, the form's box is a beaker that fills as the fields are completed. */}
           <FormBox drop={drop} filled={filledCount} state={beakerState} total={FILLABLE.length}>
             {submitted ? (
-              <div className="flex min-h-[420px] flex-col items-center justify-center py-8 text-center">
+              <div className="flex min-h-[420px] flex-col items-center justify-center py-8 text-center" ref={sentRef}>
                 <div className="mx-auto mb-4 flex size-16 items-center justify-center bg-emerald-100">
                   <svg className="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />

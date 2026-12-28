@@ -97,20 +97,6 @@ export default function SearchNoResultsForm({
         </div>
       </div>
 
-      {status.message ? (
-        <div
-          className={`mt-4 flex items-start gap-2 border px-3 py-2.5 text-sm ${
-            status.type === "success"
-              ? "border-green-200 bg-green-50 text-green-700"
-              : "border-red/20 bg-red/5 text-red"
-          }`}
-          role="status"
-        >
-          {status.type === "success" ? <FiCheckCircle className="mt-0.5 size-4 shrink-0" /> : null}
-          <span>{status.message}</span>
-        </div>
-      ) : null}
-
       <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={handleSubmit}>
         <label className="sm:col-span-2">
           <span className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-soft">
@@ -202,6 +188,21 @@ export default function SearchNoResultsForm({
             value={form.message}
           />
         </label>
+
+        {/* Above the button, so it shows where the visitor has just tapped. */}
+        {status.message ? (
+          <div
+            className={`flex items-start gap-2 border px-3 py-2.5 text-sm sm:col-span-2 ${
+              status.type === "success"
+                ? "border-green-200 bg-green-50 text-green-700"
+                : "border-red/20 bg-red/5 text-red"
+            }`}
+            role="status"
+          >
+            {status.type === "success" ? <FiCheckCircle className="mt-0.5 size-4 shrink-0" /> : null}
+            <span>{status.message}</span>
+          </div>
+        ) : null}
 
         <SubmitButton
           className="inline-flex h-11 items-center justify-center gap-2 border border-rose-200 bg-rose-50 px-5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2 sm:w-fit"

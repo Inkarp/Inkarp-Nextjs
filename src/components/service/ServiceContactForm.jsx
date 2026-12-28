@@ -158,17 +158,6 @@ export default function ServiceContactForm({ flask = false } = {}) {
               </a>
             </div>
 
-            {status.message ? (
-              <div
-                className={`mt-6 border p-4 text-sm leading-6 ${
-                  status.type === "success"
-                    ? "border-green-300 bg-green-50 text-green-800"
-                    : "border-red/30 bg-red/8 text-red"
-                }`}
-              >
-                {status.message}
-              </div>
-            ) : null}
             <DexterFormBuddy
               avatarSize={176}
               className="mt-6 flex-1 flex-col justify-center bg-parchment-alt px-4 py-6 text-center"
@@ -210,6 +199,20 @@ export default function ServiceContactForm({ flask = false } = {}) {
                 value={form.message}
               />
             </div>
+
+            {/* Above the button, so it shows where the visitor has just tapped. */}
+            {status.message ? (
+              <div
+                role="status"
+                className={`border p-4 text-sm leading-6 ${
+                  status.type === "success"
+                    ? "border-green-300 bg-green-50 text-green-800"
+                    : "border-red/30 bg-red/8 text-red"
+                }`}
+              >
+                {status.message}
+              </div>
+            ) : null}
 
             <SubmitButton
               className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 bg-red px-7 text-sm font-semibold text-white shadow-lg shadow-red/15 transition hover:bg-[#a3000e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:cursor-not-allowed disabled:opacity-70"

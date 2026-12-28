@@ -11,6 +11,7 @@ import useQuoteBasket from "./useQuoteBasket";
 import { clearBasket, itemKey, pushBasketEvent, removeFromBasket } from "@/lib/quoteBasket";
 import { collectTracking } from "@/lib/browserTracking";
 import SubmitButton from "@/components/common/SubmitButton";
+import useShowWhenSent from "@/components/common/useShowWhenSent";
 import { validateQuoteRequest } from "@/lib/formValidation";
 import { workflowIndustries } from "@/data/homeShowcase";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
@@ -50,6 +51,7 @@ export default function QuoteRequest() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const errorRef = useRef(null);
+  const sentRef = useShowWhenSent(submitted);
 
   const liveErrors = useMemo(() => validateQuoteRequest(form), [form]);
 
@@ -127,7 +129,7 @@ export default function QuoteRequest() {
             reference={sent.reference}
           />
         )}
-      <div className="mx-auto max-w-2xl border border-line-light bg-parchment p-8 text-center">
+      <div className="mx-auto max-w-2xl border border-line-light bg-parchment p-8 text-center" ref={sentRef}>
         <div className="mx-auto mb-4 flex size-16 items-center justify-center bg-emerald-100">
           <svg className="h-8 w-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />

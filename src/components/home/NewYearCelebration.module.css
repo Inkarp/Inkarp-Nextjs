@@ -12,6 +12,7 @@
   /* Strip sizes; the breakpoints below change them. */
   --eyebrow: 9px;
   --title: 28px;
+  --title-fit: 1;
   --message: 11px;
   /* How much bigger the glassware gets when the strip is fully stretched. */
   --scene-max: 2.3;
@@ -174,7 +175,7 @@
 .title {
   margin: max(2px, 1.4cqh) 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: min(96px, max(var(--title), min(11cqh, 11cqw)));
+  font-size: max(var(--title), var(--title-fit) * min(96px, 11cqh, 11cqw));
   font-weight: 500;
   line-height: 1.1;
   text-wrap: balance;
@@ -268,11 +269,15 @@
   .flask { width: 56px; }
   .cylinder { width: 21px; }
 }
+/* The longer wish before the day fits the same places. */
+.advance { --title-fit: 0.78; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .content { gap: 14px; }
+  .banner.advance { --title: 21px; }
 }
 @media (max-width: 639px) {
   .banner { --eyebrow: 8px; --title: clamp(17px, 5vw, 24px); }
+  .banner.advance { --title: clamp(12px, 3.6vw, 20px); }
   /* Stretched, the balloons need some room at the screen's edges. */
   .content { gap: 6px; padding: 6px calc(10px + 16px * var(--strip-open, 0)) 4px; }
   .eyebrow { letter-spacing: 0.08em; }

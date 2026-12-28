@@ -26,8 +26,8 @@ const LEGACY_SECTIONS = [
   ["/insights-and-updates/", "/blogs"],
 ];
 
-// Addresses whose capitals are data, not page names (session ids).
-const KEEP_CASE = /^\/solution-finder\/results\//;
+// Addresses whose capitals are data, not page names (session ids, PDF file names).
+const KEEP_CASE = /^\/solution-finder\/results\/|\.pdf$/i;
 
 const firstHeader = (request, name) => request.headers.get(name)?.split(",")[0].trim();
 
@@ -61,7 +61,13 @@ export function proxy(request) {
 }
 
 // Pages only: not Next.js files, API routes, or files with an extension (an
-// old .php or .html address is still matched).
+// old .php or .html address is still matched). The old site kept its PDFs at the
+// top level and in /ProductProfile, so only those two places are matched for
+// PDFs; this site's own PDFs (/assets, /catalogues) never come through here.
 export const config = {
-  matcher: ["/((?!_next/|api/|assets/|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|mjs|map|txt|xml|json|woff2?|ttf|otf|mp4|webm|mp3|pdf|zip)$).*)"],
+  matcher: [
+    "/:file([^/]+\\.pdf)",
+    "/:folder([Pp]roduct[Pp]rofile)/:file([^/]+\\.pdf)",
+    "/((?!_next/|api/|assets/|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|css|js|mjs|map|txt|xml|json|woff2?|ttf|otf|mp4|webm|mp3|pdf|zip)$).*)",
+  ],
 };

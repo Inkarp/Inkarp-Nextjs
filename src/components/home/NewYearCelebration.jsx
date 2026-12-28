@@ -74,11 +74,12 @@ function Fireworks({ className = "", list }) {
  * flasks on either side of him.
  */
 export default function NewYearCelebration({ campaign }) {
-  // The year being welcomed is the one the campaign ends in.
-  const year = String(campaign.end).slice(0, 4);
+  const { title, year } = campaign;
+  // "Advance Happy New Year", the wish before the day, needs a smaller size.
+  const isAdvance = title.startsWith("Advance");
 
   return (
-    <div className={styles.banner} data-strip-hem="gold">
+    <div className={`${styles.banner} ${isAdvance ? styles.advance : ""}`} data-strip-hem="gold">
       <NewYearDefs className={styles.defs} />
       <div aria-hidden="true" className={styles.sky}>
         {STARS.map(([x, y, size], index) => (
@@ -100,10 +101,10 @@ export default function NewYearCelebration({ campaign }) {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span className={styles.byTeam}>Team Inkarp</span>
-            <span className={styles.byDexter}>Dr. Dexter</span> wishes you a
+            <span className={styles.byDexter}>Dr. Dexter</span> wishes you {isAdvance ? "an" : "a"}
           </p>
           <p className={styles.title}>
-            {campaign.title} <span className={styles.year}>{year}</span>
+            {title} <span className={styles.year}>{year}</span>
           </p>
           <p className={styles.message}>{campaign.message}</p>
           <WavingDexter animated className={styles.dexter} imageClassName={styles.dexterImage} priority />

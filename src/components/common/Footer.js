@@ -261,7 +261,9 @@ export default function Footer() {
       {/* A lab bench of instruments at work along the bottom. */}
       <FooterLabBench />
 
-      <div className="relative border-t border-line-light bg-parchment px-4 py-5 sm:px-6 lg:px-8">
+      {/* The space below keeps these links clear of the floating buttons (Ask
+          Dexter reaches 76px up from the bottom of the screen). */}
+      <div className="relative border-t border-line-light bg-parchment px-4 pb-22 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[11px] tracking-wide">
             © {new Date().getFullYear()} {company.name}. All rights reserved.

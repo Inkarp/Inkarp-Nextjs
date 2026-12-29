@@ -8,6 +8,9 @@
 }
 
 .shelf {
+  /* Room for the names under the bench line. */
+  --names: 28px;
+
   position: relative;
   display: flex;
   max-width: 80rem;
@@ -28,14 +31,14 @@
 }
 
 .shelf::after {
-  bottom: 28px;
+  bottom: var(--names);
   height: 2px;
   border-radius: 2px;
   background: rgb(22 22 22 / 0.18);
 }
 
 .shelf::before {
-  bottom: 18px;
+  bottom: calc(var(--names) - 10px);
   height: 10px;
   background: linear-gradient(rgb(22 22 22 / 0.06), transparent);
 }
@@ -63,7 +66,7 @@
 
 .caption {
   display: block;
-  height: 28px;
+  height: var(--names);
   padding-top: 11px;
   color: var(--ink-soft);
   font-family: var(--font-mono, ui-monospace, monospace);
@@ -81,6 +84,24 @@
 .item[data-active] .caption {
   color: #be0010;
   opacity: 1;
+}
+
+/* Phones: a longer name takes two lines, so it never runs into the next one,
+   and the bench ends early enough that the last name clears the buttons on the
+   right edge of the screen. */
+@media (max-width: 639.98px) {
+  .bench {
+    padding-right: 28px;
+  }
+
+  .shelf {
+    --names: 38px;
+  }
+
+  .caption {
+    line-height: 12px;
+    white-space: normal;
+  }
 }
 
 @media (min-width: 640px) {

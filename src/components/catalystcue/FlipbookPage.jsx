@@ -1,7 +1,7 @@
 "use client";
 
 import Link from"next/link";
-import { useEffect, useRef, useState } from"react";
+import { useCallback, useEffect, useRef, useState } from"react";
 import { createPortal } from"react-dom";
 
 const DFLIP_BASE ="/assets/vendor/dflip";
@@ -46,12 +46,91 @@ function loadScript(src) {
   });
 }
 
-function MobileMagazineReader({ file, title }) {
+// One piece of the PDF. A dropped connection is tried again until it works;
+// only a real refusal (the file is gone) gives up.
+async function fetchPart(file, begin, end, signal) {
+  for (let wait = 500; ; wait = Math.min(wait * 2, 8000)) {
+    try {
+      const response = await fetch(file, { headers: { Range: `bytes=${begin}-${end - 1}` }, signal });
+      if (response.status === 206) {
+        return {
+          data: new Uint8Array(await response.arrayBuffer()),
+          total: Number(response.headers.get("Content-Range")?.split("/")[1]),
+        };
+      }
+      // This server only sends whole files.
+      if (response.ok) return null;
+      if (response.status < 500) throw new Error(`HTTP ${response.status}`, { cause:"refused" });
+    } catch (error) {
+      if (signal.aborted || error.cause ==="refused") throw error;
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, wait));
+  }
+}
+
+// What pdf.js opens, without downloading the PDF whole: it asks for the parts
+// each page needs, when it needs them (an issue is 13 to 60 MB).
+async function pdfSource(pdfjsLib, file, signal, onRefused) {
+  const first = await fetchPart(file, 0, 1, signal);
+  if (!first?.total) return { url: file };
+
+  const range = new pdfjsLib.PDFDataRangeTransport(first.total, null);
+  range.requestDataRange = (begin, end) => {
+    fetchPart(file, begin, end, signal)
+      .then((part) => (part ? range.onDataRange(begin, part.data) : onRefused()))
+      .catch(() => {
+        if (!signal.aborted) onRefused();
+      });
+  };
+  return { disableAutoFetch: true, disableStream: true, range };
+}
+
+// Draws one page on a canvas of its own, so the page being read stays on screen
+// until the next one is complete.
+function drawPage(pdfDoc, number, stageWidth) {
+  let cancelled = false;
+  let task = null;
+
+  const draw = async () => {
+    const page = await pdfDoc.getPage(number);
+    if (cancelled) return null;
+
+    const baseViewport = page.getViewport({ scale: 1 });
+    const cssScale = stageWidth / baseViewport.width;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const viewport = page.getViewport({ scale: cssScale * pixelRatio });
+    const canvas = document.createElement("canvas");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await task.promise;
+    page.cleanup();
+    return { canvas, height: baseViewport.height * cssScale };
+  };
+
+  const sheet = draw();
+  // Whoever shows the page deals with a failure; one drawn ahead may never be shown.
+  sheet.catch(() => {});
+
+  return {
+    cancel: () => {
+      cancelled = true;
+      task?.cancel();
+    },
+    number,
+    sheet,
+    stageWidth,
+  };
+}
+
+function MobileMagazineReader({ file, onOpen, title }) {
   const canvasRef = useRef(null);
   const stageRef = useRef(null);
-  const renderTaskRef = useRef(null);
+  const aheadRef = useRef(null);
   const [pdfDoc, setPdfDoc] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
+  const [drawnPage, setDrawnPage] = useState(0);
   const [pageCount, setPageCount] = useState(0);
   const [stageWidth, setStageWidth] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -77,12 +156,8 @@ function MobileMagazineReader({ file, title }) {
 
   useEffect(() => {
     let cancelled = false;
-
-    setLoading(true);
-    setError("");
-    setPdfDoc(null);
-    setPageNumber(1);
-    setPageCount(0);
+    let documentTask = null;
+    const downloads = new AbortController();
 
     const loadPdf = async () => {
       try {
@@ -93,7 +168,13 @@ function MobileMagazineReader({ file, title }) {
         }
 
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${DFLIP_BASE}/js/libs/pdf.worker.min.js`;
-        const documentTask = window.pdfjsLib.getDocument(file);
+        const source = await pdfSource(window.pdfjsLib, file, downloads.signal, () => {
+          if (!cancelled) setError("Could not load this magazine page.");
+        });
+        if (cancelled) {
+          return;
+        }
+        documentTask = window.pdfjsLib.getDocument(source);
         const loadedPdf = await documentTask.promise;
 
         if (!cancelled) {
@@ -115,7 +196,11 @@ function MobileMagazineReader({ file, title }) {
 
     return () => {
       cancelled = true;
-      renderTaskRef.current?.cancel?.();
+      aheadRef.current?.cancel();
+      aheadRef.current = null;
+      // Leaving the magazine stops its downloads.
+      downloads.abort();
+      documentTask?.destroy();
     };
   }, [file]);
 
@@ -125,34 +210,34 @@ function MobileMagazineReader({ file, title }) {
     }
 
     let cancelled = false;
+    const ahead = aheadRef.current;
+    aheadRef.current = null;
+    const isReady = ahead?.number === pageNumber && ahead.stageWidth === stageWidth;
+    if (!isReady) ahead?.cancel();
+    const drawing = isReady ? ahead : drawPage(pdfDoc, pageNumber, stageWidth);
 
-    const renderPage = async () => {
+    const showPage = async () => {
       try {
-        renderTaskRef.current?.cancel?.();
-
-        const page = await pdfDoc.getPage(pageNumber);
-        if (cancelled) {
+        const sheet = await drawing.sheet;
+        const canvas = canvasRef.current;
+        if (cancelled || !sheet || !canvas) {
           return;
         }
 
-        const baseViewport = page.getViewport({ scale: 1 });
-        const cssScale = stageWidth / baseViewport.width;
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        const viewport = page.getViewport({ scale: cssScale * pixelRatio });
-        const canvas = canvasRef.current;
-        const context = canvas.getContext("2d");
-
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
+        canvas.width = sheet.canvas.width;
+        canvas.height = sheet.canvas.height;
         canvas.style.width = `${stageWidth}px`;
-        canvas.style.height = `${baseViewport.height * cssScale}px`;
+        canvas.style.height = `${sheet.height}px`;
+        canvas.getContext("2d").drawImage(sheet.canvas, 0, 0);
+        // Hands the memory back now: phones allow little for canvases.
+        sheet.canvas.width = 0;
+        setDrawnPage(pageNumber);
+        onOpen();
 
-        renderTaskRef.current = page.render({
-          canvasContext: context,
-          viewport,
-        });
-
-        await renderTaskRef.current.promise;
+        // The next page, ready for when it is turned to.
+        if (pageNumber < pdfDoc.numPages) {
+          aheadRef.current = drawPage(pdfDoc, pageNumber + 1, stageWidth);
+        }
       } catch (renderError) {
         if (!cancelled && renderError?.name !=="RenderingCancelledException") {
           setError("Could not render this page.");
@@ -160,13 +245,20 @@ function MobileMagazineReader({ file, title }) {
       }
     };
 
-    renderPage();
+    showPage();
 
     return () => {
       cancelled = true;
-      renderTaskRef.current?.cancel?.();
+      drawing.cancel();
     };
-  }, [pdfDoc, pageNumber, stageWidth]);
+  }, [onOpen, pdfDoc, pageNumber, stageWidth]);
+
+  // A magazine that cannot be shown says so; there is nothing left to wait for.
+  useEffect(() => {
+    if (error) onOpen();
+  }, [error, onOpen]);
+
+  const isTurning = drawnPage > 0 && drawnPage !== pageNumber;
 
   const goToPrevious = () => {
     setPageNumber((current) => Math.max(current - 1, 1));
@@ -190,8 +282,9 @@ function MobileMagazineReader({ file, title }) {
           ) : null}
           {!error ? (
             <canvas
+              aria-busy={isTurning}
               aria-label={`${title} page ${pageNumber}`}
-              className="block max-w-full bg-parchment"
+              className={`block max-w-full bg-parchment transition-opacity duration-200 ${isTurning ?"opacity-45 delay-150" :""}`}
               ref={canvasRef}
             />
           ) : null}
@@ -213,7 +306,7 @@ function MobileMagazineReader({ file, title }) {
             {loading ?"Loading..." : `${pageNumber} / ${pageCount ||"-"}`}
           </p>
           <p className="mt-0.5 text-[11px] uppercase tracking-wide text-parchment/50">
-            Mobile Reader
+            {isTurning ?"Loading page..." :"Mobile Reader"}
           </p>
         </div>
         <button
@@ -235,8 +328,12 @@ export default function FlipbookPage({ file, title }) {
   const [fallbackMode, setFallbackMode] = useState(false);
   const [isMobileViewer, setIsMobileViewer] = useState(false);
   const [mounted, setMounted] = useState(false);
+  // The page loader stays up until the book is open (`data-page-busy`).
+  const [bookOpen, setBookOpen] = useState(false);
+  const markOpen = useCallback(() => setBookOpen(true), []);
   const shellRef = useRef(null);
   const initedRef = useRef(false);
+  const coverTimerRef = useRef(0);
 
   const recenterBook = () => {
     const shell = shellRef.current;
@@ -375,6 +472,19 @@ export default function FlipbookPage({ file, title }) {
           paddingLeft: 44,
           hideControls:"outline,thumbnail,sound,pageMode,download,search,startPage,endPage",
           onReady: () => {
+            // The book is laid out, but its cover is still blank paper: it is
+            // open once the cover has been drawn.
+            const readyAt = Date.now();
+            let drawing = false;
+            window.clearInterval(coverTimerRef.current);
+            coverTimerRef.current = window.setInterval(() => {
+              if (shell.querySelector(".df-cover-page .df-page-loading")) {
+                drawing = true;
+              } else if (drawing || Date.now() - readyAt > 1000) {
+                window.clearInterval(coverTimerRef.current);
+                markOpen();
+              }
+            }, 80);
             window.setTimeout(recenterBook, 120);
             window.setTimeout(recenterBook, 680);
           },
@@ -405,7 +515,9 @@ export default function FlipbookPage({ file, title }) {
     return () => {
       cancelled = true;
     };
-  }, [file, fallbackMode, mounted, isMobileViewer]);
+  }, [file, fallbackMode, mounted, isMobileViewer, markOpen]);
+
+  useEffect(() => () => window.clearInterval(coverTimerRef.current), []);
 
   useEffect(() => {
     const shell = shellRef.current;
@@ -430,9 +542,9 @@ export default function FlipbookPage({ file, title }) {
   const content = (
     <main
       className="fixed inset-0 z-[9999] flex flex-col bg-navy text-parchment"
+      data-page-busy={bookOpen || fallbackMode ? undefined : ""}
       id="flipbook-page"
       style={{
-        backgroundImage:"url('/assets/catalyst/BgCatalyst.jpg')",
         backgroundPosition:"center center",
         backgroundRepeat:"no-repeat",
         backgroundSize:"cover",
@@ -444,6 +556,16 @@ export default function FlipbookPage({ file, title }) {
       />
 
       <style jsx global>{`
+        #flipbook-page {
+          background-image: url("/assets/catalyst/BgCatalyst.jpg");
+        }
+
+        @media (max-width: 767px) {
+          #flipbook-page {
+            background-image: url("/assets/catalyst/BgCatalyst-phone.webp");
+          }
+        }
+
         #flipbook-page .df-container {
           height: 100% !important;
           min-height: 0 !important;
@@ -522,7 +644,7 @@ export default function FlipbookPage({ file, title }) {
 
       <div className="relative z-10 grid min-h-0 w-full flex-1 place-items-center overflow-hidden">
         {isMobileViewer ? (
-          <MobileMagazineReader file={file} title={title} />
+          <MobileMagazineReader file={file} key={file} onOpen={markOpen} title={title} />
         ) : !fallbackMode ? (
           <div
             className="h-full min-h-0 w-full overflow-hidden"
@@ -537,5 +659,5 @@ export default function FlipbookPage({ file, title }) {
     </main>
   );
 
-  return mounted ? createPortal(content, document.body) : null;
+  return mounted ? createPortal(content, document.body) : <span data-page-busy="" hidden />;
 }

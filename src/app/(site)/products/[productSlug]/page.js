@@ -1,9 +1,9 @@
 import Link from "next/link";
+import NotFound from "@/app/not-found";
 import FaqJsonLd from "@/components/common/FaqJsonLd";
 import { productWorkflows } from "@/data/productWorkflows";
 import AddToQuoteButton from "@/components/products/AddToQuoteButton";
 import Image from "next/image";
-import { notFound } from "next/navigation";
 import { FiArrowRight, FiCheck, FiChevronRight, FiGlobe, FiMail, FiShield } from "react-icons/fi";
 import { FaHome } from "react-icons/fa";
 import { LuFlaskRound } from "react-icons/lu";
@@ -45,7 +45,7 @@ const DEFAULT_PRODUCT_SERVICE_PILLS = [
 export async function generateMetadata({ params }) {
   const { productSlug } = await params;
   const product = getProductBySlug(productSlug);
-  if (!product) return { title: "Product Not Found - Inkarp" };
+  if (!product) return { title: "Product Not Found - Inkarp", robots: { index: false, follow: true } };
   const principalName = product.principalName || product.brand || "Inkarp";
   return buildDynamicMetadata({
     path: `/products/${product.slug}`,
@@ -64,7 +64,9 @@ export async function generateMetadata({ params }) {
 export default async function ProductPage({ params }) {
   const { productSlug } = await params;
   const product = getProductBySlug(productSlug);
-  if (!product) notFound();
+  // Drawn here, not with notFound(): that sends an empty page, white until the
+  // scripts have run, without the page loader.
+  if (!product) return <NotFound />;
   const productCatalogue = getProductCatalogue(product);
 
   const categorySiblings = getAllProducts()

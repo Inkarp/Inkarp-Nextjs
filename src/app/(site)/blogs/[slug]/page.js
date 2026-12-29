@@ -6,6 +6,9 @@ import { getPostBySlug, posts } from"@/data/blogs";
 import { buildDynamicMetadata } from"@/data/pageSeo";
 import { blogPostingJsonLdHtml } from"@/lib/blogJsonLd";
 
+// Any other address gets the ready-made page-not-found page and a 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }

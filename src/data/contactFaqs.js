@@ -1,5 +1,6 @@
 import { branches } from "@/data/branches";
 import { directoryEntry, SERVICE_DESK } from "@/data/contactDirectory";
+import { SHOW_NEAREST_BRANCH } from "@/data/indiaStates";
 
 const importDesk = directoryEntry("import");
 const accounts = directoryEntry("accounts");
@@ -27,8 +28,12 @@ export const CONTACT_FAQS = [
   },
   {
     question: "Which branch covers my city?",
-    answer: `Inkarp has ${branches.length} branches across India. Use "Find my nearest branch" in the branch network above, or pick your state in the form, to see the nearest one and its numbers. Inkarp covers all major cities and institutes across India; if your city isn't listed, contact us to confirm availability in your location.`,
-    link: { href: "#coverage-network", label: "Find my nearest branch" },
+    answer: `Inkarp has ${branches.length} branches across India. ${
+      SHOW_NEAREST_BRANCH
+        ? 'Use "Find my nearest branch" in the branch network above, or pick your state in the form, to see the nearest one and its numbers.'
+        : "Pick your region in the branch network above and open a branch to see its numbers."
+    } Inkarp covers all major cities and institutes across India; if your city isn't listed, contact us to confirm availability in your location.`,
+    link: { href: "#coverage-network", label: SHOW_NEAREST_BRANCH ? "Find my nearest branch" : "See our branches" },
   },
   {
     question: "Where do I send import, customs or invoice queries?",

@@ -20,6 +20,9 @@ export async function generateMetadata({ params }) {
   });
 }
 
+// Any other address gets the ready-made page-not-found page and a 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return workflowIndustries.map((item) => ({ industry: item.cat }));
 }

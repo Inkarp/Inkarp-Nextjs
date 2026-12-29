@@ -81,6 +81,9 @@ export async function generateMetadata({ params }) {
   });
 }
 
+// Any other address gets the ready-made page-not-found page and a 404.
+export const dynamicParams = false;
+
 // One page per workflow stage (nine industries x eight stages). Old topic
 // addresses are not redirected (no redirects on this site; the SEO team
 // handles moved addresses).

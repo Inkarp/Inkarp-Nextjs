@@ -12,7 +12,7 @@ import {
   HR_DEPARTMENT,
   SERVICE_DEPARTMENT,
 } from "@/data/contactDirectory";
-import { nearestBranchForState, STATE_OPTIONS } from "@/data/indiaStates";
+import { nearestBranchForState, SHOW_NEAREST_BRANCH, STATE_OPTIONS } from "@/data/indiaStates";
 import { gmailComposeHref } from "@/data/siteConfig";
 import { pushEvent } from "@/lib/analytics";
 import { collectTracking } from "@/lib/browserTracking";
@@ -183,7 +183,7 @@ export default function ContactForm({ department, onDepartmentChange }) {
   const [suggestions, setSuggestions] = useState([]);
   const searchRef = useRef({ timer: 0, controller: null });
 
-  const nearestBranch = nearestBranchForState(formData.state);
+  const nearestBranch = SHOW_NEAREST_BRANCH ? nearestBranchForState(formData.state) : null;
 
   const clearError = (key) => {
     setErrors((current) => {

@@ -1,5 +1,5 @@
 import { Fragment } from"react";
-import { notFound } from"next/navigation";
+import NotFound from"@/app/not-found";
 import FlipbookPage from"@/components/catalystcue/FlipbookPage";
 import {
   getCatalystCardBySlug,
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const slug = slugFromParams(resolvedParams);
   const card = getCatalystCardBySlug(slug);
-  if (!card) return { title:"Page not found - Inkarp Instruments" };
+  if (!card) return { title:"Page not found - Inkarp Instruments", robots: { index: false, follow: true } };
 
   return buildDynamicMetadata({
     path: getCatalystPath(card),
@@ -90,7 +90,9 @@ export default async function CatalystFlipbook({ params }) {
   const resolvedParams = await params;
   const slug = slugFromParams(resolvedParams);
   const card = getCatalystCardBySlug(slug);
-  if (!card) notFound();
+  // Drawn here, not with notFound(): that sends an empty page, white until the
+  // scripts have run, without the page loader.
+  if (!card) return <NotFound />;
   const issueText = getCatalystCueContents(card.slug);
 
   return (

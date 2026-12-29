@@ -70,10 +70,8 @@ export default function ServicePage() {
                   muted
                   playsInline
                   preload="metadata"
-                >
-                  <source media="(min-width: 768px)" src="/assets/home/inkarp-workflow-wheel.mp4" type="video/mp4" />
-                  <source src="/assets/home/inkarp-workflow-wheel-720.mp4" type="video/mp4" />
-                </video>
+                  src="/assets/home/inkarp-workflow-wheel-720.mp4"
+                />
               </div>
               <div className="mt-4 flex flex-wrap justify-between gap-4 text-[11px] uppercase tracking-wide text-ink-soft">
                 <span>Installation / AMC / Spares</span>

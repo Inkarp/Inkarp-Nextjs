@@ -1,5 +1,11 @@
 import { branches } from "@/data/branches";
 
+// "Nearest branch" on /contact-us is off for now (29 Dec 2026), to come back
+// later. true brings back all of it: the line under State and City in the form,
+// the "Find my nearest branch" bar with "Use my location" above the India map,
+// and the FAQ answer that points to them.
+export const SHOW_NEAREST_BRANCH = false;
+
 // States and union territories for the contact form's State picker. Each
 // carries its capital's coordinates, which is what "nearest branch" is
 // measured from — a proxy, since a large state can be closer to another

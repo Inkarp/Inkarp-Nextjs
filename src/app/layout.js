@@ -1,5 +1,8 @@
 import localFont from "next/font/local";
 import OrganizationSchema from "@/components/common/OrganizationSchema";
+import PageLoader from "@/components/common/PageLoader";
+import PageLoaderSignal from "@/components/common/PageLoaderSignal";
+import { PAGE_LOADER_SCRIPT } from "@/components/common/pageLoaderScript";
 import ScrollAnimations from "@/components/common/ScrollAnimations";
 import TrackingCapture from "@/components/common/TrackingCapture";
 import { LAB_INTRO_SEEN_SCRIPT } from "@/components/home/labIntroSession";
@@ -76,8 +79,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${roboto.variable} ${archivo.variable} h-full antialiased`}>
+    // The page loader's script sets a flag on <html> before React starts.
+    <html
+      lang="en"
+      className={`${roboto.variable} ${archivo.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Brings the page loader up before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: PAGE_LOADER_SCRIPT }} />
         {/* Hides the homepage intro before first paint once it has played this session. */}
         <script dangerouslySetInnerHTML={{ __html: LAB_INTRO_SEEN_SCRIPT }} />
         {/* The company schema, once for every page. */}
@@ -87,9 +97,13 @@ export default function RootLayout({ children }) {
         className="min-h-full flex flex-col bg-parchment text-ink"
         suppressHydrationWarning
       >
+        <PageLoader />
+        <PageLoaderSignal />
         <ScrollAnimations />
         <TrackingCapture />
         {children}
+        {/* Tells the page loader that all of the page has arrived. */}
+        <span data-page-end="" hidden />
       </body>
     </html>
   );

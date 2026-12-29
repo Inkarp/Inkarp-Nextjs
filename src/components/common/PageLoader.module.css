@@ -1,0 +1,279 @@
+/* PageLoader: see PageLoader.jsx. It covers the page while <html> carries
+   data-page-loading (pageLoaderScript.js), and fades out when that goes. */
+
+.loader {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--parchment);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 320ms ease,
+    visibility 0s linear 320ms;
+  visibility: hidden;
+}
+
+:global(html[data-page-loading]) .loader {
+  opacity: 1;
+  pointer-events: auto;
+  /* On at once, never faded in: no flash of a half-built page. */
+  transition: none;
+  visibility: visible;
+}
+
+/* A 16 x 16 em drawing: the tube, with the favicon's ring round it. */
+.mark {
+  position: relative;
+  width: 16em;
+  height: 16em;
+  font-size: clamp(8.5px, 2.4vw, 10.5px);
+}
+
+/* The liquid shows only inside the glass, up to the middle of its outline. The
+   white hides the lower pass of the ring behind the tube: .front draws it. */
+.inside {
+  position: absolute;
+  top: 3.4em;
+  left: 6.5em;
+  width: 3em;
+  height: 9.5em;
+  overflow: hidden;
+  background: linear-gradient(transparent 47%, var(--parchment) 47%);
+  border-radius: 0 0 1.5em 1.5em;
+}
+
+.level,
+.full {
+  position: absolute;
+  background: #be0010;
+  inset: 0;
+}
+
+.level {
+  animation: loader-fill 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wave {
+  position: absolute;
+  top: -0.58em;
+  left: 0;
+  width: calc(100% + 4em);
+  height: 0.95em;
+  animation: loader-wave 0.85s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q10 0 20 4T40 4V9H0Z' fill='%23be0010'/%3E%3C/svg%3E") 0 0 / 4em 100% repeat-x;
+}
+
+/* Ready: the tube fills to the top as the loader leaves. */
+.full {
+  transform: translateY(101%);
+}
+
+:global(html:not([data-page-loading])) .full {
+  transform: translateY(10%);
+  transition: transform 260ms ease-out;
+}
+
+.glass {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  inset: 0;
+  stroke: #161616;
+  stroke-linecap: round;
+  stroke-width: 2.8;
+}
+
+.glint {
+  stroke: #fff;
+  stroke-opacity: 0.8;
+  stroke-width: 3;
+}
+
+/* The favicon's ring round the tube. */
+.orbit {
+  position: absolute;
+  top: 0.28em;
+  left: 0.3em;
+  width: 15.4em;
+  height: 15.44em;
+}
+
+/* Where it passes in front: only the lower part of the tube, to its outer edge. */
+.front {
+  clip-path: inset(7.5em 6.06em 2.68em round 0 0 1.64em 1.64em);
+}
+
+/* Its colour is the favicon's own red. */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #ed1c24;
+  opacity: 0.2;
+  transition: opacity 180ms ease;
+}
+
+/* Ready: the whole ring lights up as the loader leaves. */
+:global(html:not([data-page-loading])) .ring {
+  opacity: 1;
+}
+
+/* The light only shows through the ring's shape... */
+.window {
+  position: absolute;
+  overflow: hidden;
+  inset: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 724 726'%3E%3Cpath d='M626.5 64.4A411.3 137.5 -48.1 1 0 77.1 676.5A411.3 137.5 -48.1 1 0 626.5 64.4ZM641.8 43.8A408.8 114 -48.8 1 0 102.9 658.5A408.8 114 -48.8 1 0 641.8 43.8Z' fill-rule='evenodd'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 724 726'%3E%3Cpath d='M626.5 64.4A411.3 137.5 -48.1 1 0 77.1 676.5A411.3 137.5 -48.1 1 0 626.5 64.4ZM641.8 43.8A408.8 114 -48.8 1 0 102.9 658.5A408.8 114 -48.8 1 0 641.8 43.8Z' fill-rule='evenodd'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* ...and turns on a circle laid flat along the ring's slant, so it runs round
+   the long and the short sides at an even pace. */
+.track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-48.4deg) scaleY(0.31);
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgb(237 28 36 / 0) 12%, rgb(237 28 36 / 0.35) 45%, #ed1c24 88%, #ed1c24 97%, rgb(237 28 36 / 0) 100%);
+  border-radius: 50%;
+  animation: loader-run 1.25s linear infinite;
+  will-change: transform;
+}
+
+.text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  line-height: 1;
+  /* The letter-spacing after the last dot, so the word sits centred. */
+  padding-left: 0.28em;
+  text-transform: uppercase;
+}
+
+.dots i {
+  animation: loader-dot 1.25s ease-in-out infinite;
+  font-style: normal;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+/* Gone: nothing keeps running behind the page. */
+:global(html:not([data-page-loading])) .light,
+:global(html:not([data-page-loading])) .level,
+:global(html:not([data-page-loading])) .wave,
+:global(html:not([data-page-loading])) .dots i {
+  animation-play-state: paused;
+}
+
+/* The first frame is the loader alone (pageLoaderScript.js). */
+:global(html[data-page-loading="first"] body > :not([data-page-loader])) {
+  display: none !important;
+}
+
+/* While it covers the page, the page's own animations wait for the reveal (the
+   homepage's opening would otherwise play unseen), and the floating buttons,
+   which sit above everything, step aside. */
+:global(html[data-page-loading] body > :not([data-page-loader])),
+:global(html[data-page-loading] body > :not([data-page-loader]) *),
+:global(html[data-page-loading] body > :not([data-page-loader]) *::before),
+:global(html[data-page-loading] body > :not([data-page-loader]) *::after) {
+  animation-play-state: paused !important;
+}
+
+:global(html[data-page-loading] [data-floating-widget]) {
+  /* At once: the chat button's own 0.7 s transition would keep it over the loader. */
+  transition: none !important;
+  visibility: hidden !important;
+}
+
+@keyframes loader-run {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes loader-fill {
+  0%,
+  100% {
+    transform: translateY(92%);
+  }
+
+  70%,
+  80% {
+    transform: translateY(16%);
+  }
+}
+
+@keyframes loader-wave {
+  to {
+    transform: translateX(-4em);
+  }
+}
+
+@keyframes loader-dot {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  45% {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: a half-full tube that stays still, and the full ring
+   breathing slowly instead of running. */
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    display: none;
+  }
+
+  .ring {
+    animation: loader-dot 2.4s ease-in-out infinite;
+    opacity: 1;
+  }
+
+  .level {
+    animation: none;
+    transform: translateY(50%);
+  }
+
+  .wave,
+  .dots i {
+    animation: none;
+  }
+
+  .full {
+    display: none;
+  }
+}
+
+@media print {
+  .loader {
+    display: none;
+  }
+}

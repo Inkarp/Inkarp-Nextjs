@@ -5,7 +5,7 @@ import { productPrincipals } from "@/data/products/principals";
 // Principals whose products live only in the JSON catalogue (not in
 // productPrincipals), shown like every other brand: on the globe under their
 // country, counted, and linked to their products.
-const CATALOG_ONLY_PRINCIPALS = ["rotachrom"];
+const CATALOG_ONLY_PRINCIPALS = ["rotachrom", "lumicks"];
 
 /**
  * The globe only needs a name, a country and a slug per principal. Importing the

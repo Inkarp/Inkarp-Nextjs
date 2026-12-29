@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { PAGE_READY_EVENT } from "@/components/common/pageLoaderScript";
 import curtain from "./Curtain.module.css";
 import CurtainTab from "./CurtainTab";
 import { setStripTop } from "./curtainStage";
@@ -134,7 +135,16 @@ export default function StripCurtain({ curtain: enabled = false, empty = false, 
     strip.addEventListener("animationend", onAnimationEnd);
     // In case animationend never comes (the tab hidden, the animation removed).
     const { delay, duration } = animation.effect.getTiming();
-    const fallback = window.setTimeout(end, Number(delay) + Number(duration) + 1000);
+    let fallback = 0;
+    const startFallback = () => {
+      fallback = window.setTimeout(end, Number(delay) + Number(duration) + 1000);
+    };
+    // The opening waits for the page loader to leave, so its clock does too.
+    if (document.documentElement.hasAttribute("data-page-loading")) {
+      window.addEventListener(PAGE_READY_EVENT, startFallback, { once: true });
+    } else {
+      startFallback();
+    }
 
     return () => {
       window.removeEventListener("pointerdown", shrink);
@@ -142,6 +152,7 @@ export default function StripCurtain({ curtain: enabled = false, empty = false, 
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
       strip.removeEventListener("animationend", onAnimationEnd);
+      window.removeEventListener(PAGE_READY_EVENT, startFallback);
       window.clearTimeout(fallback);
       if (!ended) {
         delete body.dataset.curtainDown;

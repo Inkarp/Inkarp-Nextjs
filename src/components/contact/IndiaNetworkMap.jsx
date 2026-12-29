@@ -5,7 +5,7 @@ import { FiChevronDown, FiCrosshair, FiNavigation } from 'react-icons/fi';
 import { branches, parseBranchPhones, phoneHref } from '@/data/branches';
 import { INDIA_MAP, mapPercent, mapPoint, networkArc } from '@/data/indiaMap';
 import IndiaMapFrame from '@/components/maps/IndiaMapFrame';
-import { INDIA_STATES, nearestBranchForState, nearestBranchTo } from '@/data/indiaStates';
+import { INDIA_STATES, nearestBranchForState, nearestBranchTo, SHOW_NEAREST_BRANCH } from '@/data/indiaStates';
 import { gmailComposeHref, siteConfig } from '@/data/siteConfig';
 import { pushEvent } from '@/lib/analytics';
 import RecTag from '@/components/home/RecTag';
@@ -225,8 +225,10 @@ export default function IndiaNetworkMap({ as: Heading = 'h2' }) {
               Inkarp&apos;s network across India
             </Heading>
             <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-              {branches.length} branches spanning {REGIONS.length - 1} regions. Find the branch nearest you,
-              or pick a region to narrow the network.
+              {branches.length} branches spanning {REGIONS.length - 1} regions.{' '}
+              {SHOW_NEAREST_BRANCH
+                ? 'Find the branch nearest you, or pick a region to narrow the network.'
+                : 'Pick a region to narrow the network.'}
             </p>
           </div>
 
@@ -250,37 +252,39 @@ export default function IndiaNetworkMap({ as: Heading = 'h2' }) {
           </div>
         </div>
 
-        {/* Nearest-branch finder */}
-        <div className="mb-6 flex flex-col gap-3 border border-line-light bg-parchment-alt p-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          <label className="text-sm font-semibold text-ink" htmlFor="branch-finder-state">
-            Find my nearest branch
-          </label>
-          <select
-            className="min-h-11 border border-line-light bg-white px-3 text-sm font-medium text-ink outline-none focus:border-red/40 focus:ring-2 focus:ring-red/15 sm:w-64"
-            id="branch-finder-state"
-            onChange={handleFinderState}
-            value={finderState}
-          >
-            <option value="">Select your state</option>
-            {INDIA_STATES.map(({ name }) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-          <span className="hidden text-xs text-ink-soft sm:inline">or</span>
-          <button
-            className="inline-flex min-h-11 items-center justify-center gap-2 border border-line-light bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-red/40 hover:text-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red/40"
-            onClick={locateVisitor}
-            type="button"
-          >
-            <FiCrosshair aria-hidden="true" className="size-4 text-red" />
-            Use my location
-          </button>
-          <p aria-live="polite" className="text-xs font-medium text-ink sm:ml-auto">
-            {finderMessage}
-          </p>
-        </div>
+        {/* Nearest-branch finder (switched off: see SHOW_NEAREST_BRANCH) */}
+        {SHOW_NEAREST_BRANCH ? (
+          <div className="mb-6 flex flex-col gap-3 border border-line-light bg-parchment-alt p-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <label className="text-sm font-semibold text-ink" htmlFor="branch-finder-state">
+              Find my nearest branch
+            </label>
+            <select
+              className="min-h-11 border border-line-light bg-white px-3 text-sm font-medium text-ink outline-none focus:border-red/40 focus:ring-2 focus:ring-red/15 sm:w-64"
+              id="branch-finder-state"
+              onChange={handleFinderState}
+              value={finderState}
+            >
+              <option value="">Select your state</option>
+              {INDIA_STATES.map(({ name }) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <span className="hidden text-xs text-ink-soft sm:inline">or</span>
+            <button
+              className="inline-flex min-h-11 items-center justify-center gap-2 border border-line-light bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-red/40 hover:text-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red/40"
+              onClick={locateVisitor}
+              type="button"
+            >
+              <FiCrosshair aria-hidden="true" className="size-4 text-red" />
+              Use my location
+            </button>
+            <p aria-live="polite" className="text-xs font-medium text-ink sm:ml-auto">
+              {finderMessage}
+            </p>
+          </div>
+        ) : null}
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           {/* Map card. Phones get the branch list first and a smaller map. */}

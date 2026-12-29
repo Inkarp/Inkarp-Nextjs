@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import NotFound from "@/app/not-found";
 import { FiArrowRight, FiBarChart2, FiLayers, FiMessageCircle, FiShield } from "react-icons/fi";
 import { getDb } from "@/lib/mongodb";
 import FinderReportActions from "@/components/solution-finder/FinderReportActions";
@@ -28,7 +28,9 @@ async function getSession(sessionId) {
 export default async function FinderResultsPage({ params }) {
   const { sessionId } = await params;
   const session = await getSession(sessionId);
-  if (!session) notFound();
+  // Drawn here, not with notFound(): that sends an empty page, white until the
+  // scripts have run, without the page loader.
+  if (!session) return <NotFound />;
   const recommendations = session.recommendations ?? [];
   const bestMatch = recommendations[0]?.match ?? 0;
 

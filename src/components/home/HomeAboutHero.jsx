@@ -19,8 +19,8 @@ const ANNIVERSARY_VIDEO = "/assets/41-anniversary-animation.mp4";
 // ring around it (2026-11-25). 1080p for wider screens, a lighter 720p copy for
 // phones; both muted, fast-start. (Dexter's introduction video, which opened the
 // hero before it, was removed on 2026-11-27.)
-const WORKFLOW_WHEEL_VIDEO = "/assets/home/inkarp-workflow-wheel.mp4";
-const WORKFLOW_WHEEL_VIDEO_720 = "/assets/home/inkarp-workflow-wheel-720.mp4";
+// 720p for every screen: the box is never wider than about 610px.
+const WORKFLOW_WHEEL_VIDEO = "/assets/home/inkarp-workflow-wheel-720.mp4";
 const ANALYTICA_EXPO_VIDEO = "/assets/home/analytica-expo-thank-you.mp4";
 const LAB_IMAGE = "/assets/home/inkarp-lab-hero-generated.png";
 // The dedicated stall photo — same asset the home events row uses for this
@@ -157,11 +157,8 @@ function HeroMediaCarousel() {
             onEnded={showNextMedia}
             playsInline
             preload="metadata"
-          >
-            {/* Browsers that ignore `media` take the first source (1080p). */}
-            <source media="(min-width: 768px)" src={WORKFLOW_WHEEL_VIDEO} type="video/mp4" />
-            <source src={WORKFLOW_WHEEL_VIDEO_720} type="video/mp4" />
-          </video>
+            src={WORKFLOW_WHEEL_VIDEO}
+          />
         ) : activeMedia === 1 ? (
           <video
             aria-label="Inkarp at Analytica Expo"

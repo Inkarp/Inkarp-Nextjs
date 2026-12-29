@@ -12,9 +12,9 @@ import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
 const inputClass =
   "w-full border border-line-light bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-red focus:ring-2 focus:ring-red/20";
 
-function Field({ id, label, children }) {
+function Field({ id, label, third = false, children }) {
   return (
-    <div className="min-w-0">
+    <div className={`min-w-0 ${third ? "md:col-span-2" : "md:col-span-3"}`}>
       <label className="mb-1.5 block text-xs font-semibold text-ink" htmlFor={id}>
         {label}
         <span aria-hidden="true" className="ml-0.5 text-red">
@@ -26,6 +26,7 @@ function Field({ id, label, children }) {
   );
 }
 
+// `third`: country, state and city share one row; the rest go two to a row.
 const serviceFields = [
   { name: "customerName", label: "Full name", autoComplete: "name" },
   { name: "companyName", label: "Company", autoComplete: "organization" },
@@ -33,13 +34,12 @@ const serviceFields = [
   { name: "department", label: "Department" },
   { name: "contactNumber", label: "Phone number", type: "tel", autoComplete: "tel" },
   { name: "email", label: "Email", type: "email", autoComplete: "email" },
-  { name: "country", label: "Country", autoComplete: "country-name" },
-  { name: "state", label: "State", autoComplete: "address-level1" },
-  { name: "city", label: "City", autoComplete: "address-level2" },
+  { name: "country", label: "Country", autoComplete: "country-name", third: true },
+  { name: "state", label: "State", autoComplete: "address-level1", third: true },
+  { name: "city", label: "City", autoComplete: "address-level2", third: true },
   { name: "instrumentName", label: "Instrument", placeholder: "Enter instrument name" },
   { name: "selectedModel", label: "Model", placeholder: "Enter model name or number" },
   { name: "serialNumber", label: "Serial number" },
-  { name: "poDate", label: "PO date", type: "date" },
   { name: "purchaseDate", label: "Purchase date", type: "date" },
 ];
 
@@ -168,9 +168,9 @@ export default function ServiceContactForm({ flask = false } = {}) {
           </aside>
 
           <div className="min-w-0 space-y-4 border border-line-light bg-white p-6 sm:p-8">
-            <div className="grid gap-4 md:grid-cols-2">
-              {serviceFields.map(({ name, label, type = "text", autoComplete, placeholder }) => (
-                <Field id={`service-${name}`} key={name} label={label}>
+            <div className="grid gap-4 md:grid-cols-6">
+              {serviceFields.map(({ name, label, type = "text", autoComplete, placeholder, third }) => (
+                <Field id={`service-${name}`} key={name} label={label} third={third}>
                   <input
                     autoComplete={autoComplete}
                     className={inputClass}

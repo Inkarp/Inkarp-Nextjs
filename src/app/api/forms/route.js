@@ -50,7 +50,7 @@ const REQUIRED_FIELDS = {
   service: [
     "customerName", "companyName", "designation", "department", "contactNumber", "email",
     "country", "state", "city", "instrumentName", "selectedModel", "serialNumber",
-    "poDate", "purchaseDate",
+    "purchaseDate",
   ],
   webinar: ["name", "email", "contact", "companyName", "department", "designation", "country", "state", "city"],
   catalyst: ["name", "email", "institutionName", "mobileNumber"],

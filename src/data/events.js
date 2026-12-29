@@ -244,13 +244,13 @@ export const events = [
     collageImage: `${COLLAGE}/PmecIndia2026.webp`,
   },
   {
-    // The team's own invitation (28 Dec 2026); the show's details are in
+    // The team's own invitation (new design, 29 Dec 2026); the show's details are in
     // ./expoShows.js.
     id: 27,
     category: "Exhibition",
     title: "Pharmalab Chem Expo 2027 – Vizag",
     description: "Date: 6th - 8th January 2027\nLocation: Stall No. D-04, Ramky Pharma City Parwada, Vizag",
-    image: `${IMG}/EventNew12.webp`,
+    image: `${IMG}/EventNew13.webp`,
     date: "2027-01-08",
   },
 ];

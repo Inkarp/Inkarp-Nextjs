@@ -249,7 +249,7 @@ export const events = [
     id: 27,
     category: "Exhibition",
     title: "Pharmalab Chem Expo 2027 – Vizag",
-    description: "Date: 6th - 8th January 2027\nLocation: Stall No. D-04, Ramky Pharma City Parwada, Vizag",
+    description: "Date: 6th - 8th January 2027\nLocation: Stall No. D-04, Visakha Pharma City, Parwada, Vizag",
     image: `${IMG}/EventNew13.webp`,
     date: "2027-01-08",
   },

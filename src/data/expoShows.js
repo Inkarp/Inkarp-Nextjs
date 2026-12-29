@@ -27,7 +27,7 @@ export const pharmalabChemExpo = {
   shortDates: "06–08 JAN",
   startsOn: "2027-01-06",
   endsOn: "2027-01-08",
-  venue: "Ramky Pharma City Parwada, Vizag",
+  venue: "Visakha Pharma City, Parwada, Vizag",
   hall: null,
   stall: "D-04",
   layout: "stall",

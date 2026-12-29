@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   FiClock,
   FiChevronDown,
@@ -28,7 +28,22 @@ import { siteConfig } from "@/data/siteConfig";
 import ProductProfileDownloadButton from "@/components/common/ProductProfileDownloadButton";
 import { SOCIAL_BRANDS, socialBrandStyle } from "@/components/common/socialBrands";
 
-const upcomingWebinarsCount = getUpcomingWebinarsCount();
+const noSubscription = () => () => {};
+const hasUpcomingWebinars = () => getUpcomingWebinarsCount() > 0;
+
+// The "Live" tag beside Webinars while any are still to come. Decided in the
+// browser: the page's HTML can be weeks old, and one that disagreed with
+// today's date would make React draw the whole page again.
+function WebinarsLiveTag({ className = "" }) {
+  const show = useSyncExternalStore(noSubscription, hasUpcomingWebinars, () => false);
+  if (!show) return null;
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full bg-[#E63946] px-2 py-0.5 text-[10px] font-bold uppercase text-parchment ${className}`}>
+      <span className="size-1.5 animate-pulse rounded-full bg-parchment" />
+      Live
+    </span>
+  );
+}
 
 function getNavHref(item) {
   return item.href || "#";
@@ -413,13 +428,7 @@ export default function Header() {
                                   </span>
                                 )}
 
-                                {child.label === "Webinars" &&
-                                upcomingWebinarsCount > 0 ? (
-                                  <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-[#E63946] px-2 py-0.5 text-[10px] font-bold uppercase text-parchment">
-                                    <span className="size-1.5 animate-pulse rounded-full bg-parchment" />
-                                    Live
-                                  </span>
-                                ) : null}
+                                {child.label === "Webinars" ? <WebinarsLiveTag className="relative z-10" /> : null}
                               </Link>
                             ))}
                           </div>
@@ -532,13 +541,7 @@ export default function Header() {
                           onClick={closeMenu}
                         >
                           {child.logo ? <NavLabel child item={child} /> : child.label}
-                          {child.label === "Webinars" &&
-                          upcomingWebinarsCount > 0 ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#E63946] px-2 py-0.5 text-[10px] font-bold uppercase text-parchment">
-                              <span className="size-1.5 animate-pulse rounded-full bg-parchment" />
-                              Live
-                            </span>
-                          ) : null}
+                          {child.label === "Webinars" ? <WebinarsLiveTag /> : null}
                         </Link>
                       ))}
                     </div>

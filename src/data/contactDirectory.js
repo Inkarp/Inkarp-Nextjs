@@ -49,8 +49,8 @@ export const contactDirectory = [
     id: "hr",
     title: "HR",
     summary: "Job applications and other HR queries.",
-    email: "hrd@inkarp.co.in",
-    phone: "7032049431",
+    email: "recruit@inkarp.co.in",
+    phone: "8125996333",
     link: { href: "/careers", label: "See open roles" },
   },
 ];

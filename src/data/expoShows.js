@@ -15,9 +15,12 @@
 // be several models, so it has no link. Being products open on Being's own
 // site (beinglab.co.in, DZF-6053 page checked 15 Dec 2026). `logo` marks a
 // brand logo standing in for a product photo; no `image` shows a lab icon.
+// The stall shows the items with a photo first, then the logos.
 
 const IMG = "/assets/images/productImages";
 const LOGO = "/assets/images/PrincipalLogos";
+const POSTER = "/assets/images/events/pharmalab-2027";
+const brandPage = (slug) => `/products?brand=${slug}`;
 
 export const pharmalabChemExpo = {
   id: "pharmalab-chem-expo-2027",
@@ -59,8 +62,8 @@ export const pharmalabChemExpo = {
     {
       brand: "Being",
       name: "Vacuum Oven DZF-6053",
-      image: `${LOGO}/Being.svg`,
-      logo: true,
+      // The photo Being's own DZF-6053 page uses (29 Dec 2026).
+      image: "/assets/images/events/pmec-2026-being-vacuum-oven.webp",
       href: "https://beinglab.co.in/products/laboratory-ovens/vaccum-oven-led-display/dzf-6053",
     },
     {
@@ -81,7 +84,13 @@ export const pharmalabChemExpo = {
       image: `${LOGO}/zeiss-logo.svg`,
       logo: true,
     },
-    { brand: "Inkarp", name: "USB" },
+    // "USB" is Inkarp's own ultrasonic bath: two models, so it opens the brand.
+    {
+      brand: "Inkarp",
+      name: "USB Ultrasonic Bath",
+      image: `${IMG}/inkarp/ultrasonic-bath.png`,
+      href: "/products?brand=inkarp-usb",
+    },
     {
       brand: "Heidolph",
       name: "Hei-VAP Expert Control",
@@ -113,11 +122,12 @@ export const pharmalabChemExpo = {
       image: `${IMG}/Implen/nanophotometer-np80.jpg`,
       href: "/products/nanophotometer-np80",
     },
+    // FL-2 is one of the BWB Flash page's seven models.
     {
       brand: "BWB",
       name: "Flame Photometer FL2",
-      image: `${LOGO}/BWB.png`,
-      logo: true,
+      image: `${IMG}/BWB/bwb-flash-flame-photometer.webp`,
+      href: "/products/bwb-flash-flame-photometer",
     },
     {
       brand: "Bruker",
@@ -137,6 +147,95 @@ export const pharmalabChemExpo = {
       name: "25ZI Can",
       image: `${IMG}/Rotzemeir/banner_safetybarrels.jpg`,
       href: "/products/safety-barrels-for-in-plant-use",
+    },
+  ],
+  // The posters printed for the stall's walls (the team's artwork, 29 Dec
+  // 2026), in their own numbering; the last is the wall of brand logos.
+  // `alt` says what is on each one; `brands` link to our products.
+  posters: [
+    {
+      src: `${POSTER}/poster-01.webp`,
+      alt: "Radleys Mya 4 reaction station, Heidolph rotary evaporator and Rotzmeier safety containers",
+      brands: [
+        { name: "Radleys", href: brandPage("radleys") },
+        { name: "Heidolph", href: brandPage("heidolph") },
+        { name: "Rotzmeier", href: brandPage("rotzmeier") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-02.webp`,
+      alt: "Mettler Toledo pH meter and semi-micro balance, Waters liquid chromatography and Sartorius water purification",
+      brands: [
+        { name: "Mettler Toledo", href: brandPage("mettler-toledo") },
+        { name: "Waters", href: brandPage("waters") },
+        { name: "Sartorius", href: brandPage("sartorius") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-03.webp`,
+      alt: "Chemspeed crystallization screening, Hitachi thermal analysis and ThalesNano continuous flow chemistry",
+      brands: [
+        { name: "Chemspeed", href: brandPage("chemspeed") },
+        { name: "Hitachi", href: brandPage("hitachi") },
+        { name: "ThalesNano", href: brandPage("thalesnano") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-04.webp`,
+      alt: "Labstation i inert gas glovebox workstation and Bruker FTIR instruments",
+      brands: [
+        { name: "Labstation i", href: brandPage("labstation-i") },
+        { name: "Bruker", href: brandPage("bruker") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-05.webp`,
+      alt: "Being drying oven, ultra-low freezer and biosafety cabinet, Kubota refrigerated centrifuge and Sonics ultrasonic processor",
+      brands: [
+        { name: "Being", href: "https://beinglab.co.in" },
+        { name: "Kubota", href: brandPage("kubota") },
+        { name: "Sonics", href: brandPage("sonics-and-materials") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-06.webp`,
+      alt: "JeioTech auto-desiccator, Bandelin ultrasonic baths and Zeiss optical microscopes",
+      brands: [
+        { name: "JeioTech", href: brandPage("jeiotech") },
+        { name: "Bandelin", href: brandPage("bandelin") },
+        { name: "Zeiss", href: brandPage("zeiss") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-07.webp`,
+      alt: "GEA PandaSMART high pressure homogenizer and Dara-Lyo pilot-scale freeze dryers",
+      brands: [
+        { name: "GEA", href: brandPage("gea") },
+        { name: "Dara-Lyo", href: brandPage("dara-lyo") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-08.webp`,
+      alt: "Implen NanoPhotometer, BWB Flash FL2 flame photometer and Nanosurf DriveAFM",
+      brands: [
+        { name: "Implen", href: brandPage("implen") },
+        { name: "BWB", href: brandPage("bwb-technologies") },
+        { name: "Nanosurf", href: brandPage("nanosurf") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-09.webp`,
+      alt: "RotaChrom CPC Modeler, ECOM preparative purification and pump, and Nanalysis 100 benchtop NMR",
+      brands: [
+        { name: "RotaChrom", href: brandPage("rotachrom") },
+        { name: "ECOM", href: brandPage("ecom") },
+        { name: "Nanalysis", href: brandPage("nanalysis") },
+      ],
+    },
+    {
+      src: `${POSTER}/poster-10.webp`,
+      alt: "Connecting laboratories with leading global technologies: the logos of Inkarp's brands",
+      brands: [{ name: "All our principals", href: "/#principals" }],
     },
   ],
 };

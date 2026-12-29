@@ -357,6 +357,15 @@
   background: repeating-linear-gradient(135deg, transparent 0 10px, rgb(28 43 83 / 0.03) 10px 11px);
 }
 
+.empty .tag {
+  border-style: dashed;
+  border-color: #cfcac7;
+}
+
+.empty .tagTheme {
+  color: var(--navy);
+}
+
 .none {
   display: grid;
   justify-items: start;
@@ -381,7 +390,7 @@
   animation-delay: calc(220ms + var(--i) * 90ms);
 }
 
-.shelf[data-in] .slot:not(.empty) .tag {
+.shelf[data-in] .slot .tag {
   animation: swing 900ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
   animation-delay: calc(520ms + var(--i) * 90ms);
 }
@@ -421,10 +430,6 @@
 @media (max-width: 1100px) {
   .row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .empty {
-    display: none;
   }
 }
 

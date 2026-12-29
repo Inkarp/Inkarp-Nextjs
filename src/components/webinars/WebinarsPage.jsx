@@ -56,6 +56,15 @@ const PRINCIPAL_ACCENTS = [
     soft: "#fdfcff",
     border: "#ddd6fe",
   },
+  {
+    key: "bruker",
+    label: "Bruker",
+    match: (webinar) => webinar.sourceLink?.includes("bruker.com") || webinar.img?.includes("Bruker"),
+    text: "#0f766e",
+    tint: "#f0fdfa",
+    soft: "#fafffe",
+    border: "#99f6e4",
+  },
 ];
 const PRINCIPAL_FILTERS = [
   { key: "all", label: "All" },
@@ -138,7 +147,7 @@ export default function WebinarsPage() {
               Webinars
             </p>
             <h1 className="mt-1 text-2xl font-semibold leading-tight text-ink sm:text-3xl">
-              December webinar agenda
+              January webinar agenda
             </h1>
             <p className="mt-1 text-sm text-ink-soft">
               {visibleWebinars.length} {activeTab ==="upcoming" ?"upcoming sessions" :"past sessions"}

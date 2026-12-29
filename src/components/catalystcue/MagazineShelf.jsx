@@ -15,7 +15,8 @@ const pad = (value) => String(value).padStart(2, "0");
  * The CATALYSTCue archive as a library shelf, full width: one shelf per volume,
  * newest volume on top, each with a large spine label. Covers stand on the
  * shelf in issue order with a tag hanging below; hovering pulls a cover off the
- * shelf and clicking opens the issue. When a shelf scrolls into view its rail
+ * shelf and clicking opens the issue. The rest of a volume's six places are
+ * the issues still to come, each with an "Upcoming" tag. When a shelf scrolls into view its rail
  * draws in and the covers drop onto it one by one. Search plus volume and year
  * chips narrow the shelves. `onRequestCopy` opens the physical-copy form.
  */
@@ -30,6 +31,8 @@ export default function MagazineShelf({ issues, onRequestCopy }) {
   const years = useMemo(() => [...new Set(issues.map((issue) => issue.year))].sort((a, b) => b - a), [issues]);
 
   const filtering = Boolean(query.trim() || volume || year);
+  // The places of the issues still to come, unless a search or a year is on.
+  const showUpcoming = !query.trim() && !year;
   const matches = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     return issues.filter((issue) => {
@@ -161,11 +164,15 @@ export default function MagazineShelf({ issues, onRequestCopy }) {
                         </Link>
                       </li>
                     ))}
-                    {!filtering
+                    {showUpcoming
                       ? Array.from({ length: Math.max(0, SLOTS_PER_SHELF - shelf.onShelf.length) }, (_, index) => (
-                          <li aria-hidden="true" className={`${styles.slot} ${styles.empty}`} key={`empty-${index}`} style={{ "--i": shelf.onShelf.length + index }}>
-                            <span className={styles.ghost} />
-                            <span className={styles.ledge} />
+                          <li className={`${styles.slot} ${styles.empty}`} key={`empty-${index}`} style={{ "--i": shelf.onShelf.length + index }}>
+                            <span aria-hidden="true" className={styles.ghost} />
+                            <span aria-hidden="true" className={styles.ledge} />
+                            <span className={styles.tag}>
+                              <span className={styles.tagLine}>Issue {pad((shelf.last?.issue ?? 0) + index + 1)}</span>
+                              <span className={styles.tagTheme}>Upcoming</span>
+                            </span>
                           </li>
                         ))
                       : null}

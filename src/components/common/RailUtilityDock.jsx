@@ -7,9 +7,9 @@ import { FiBell, FiClock, FiFileText, FiX } from "react-icons/fi";
 import { LuPipette } from "react-icons/lu";
 import useRecentlyViewed from "@/components/products/useRecentlyViewed";
 import { getPulseUpdates } from "@/data/updates";
-import { getLastSeenPulse, markPulseSeen } from "@/lib/pulseSeen";
+import { getSeenPulseIds, markPulseSeen } from "@/lib/pulseSeen";
 
-const TYPE_LABEL = { blog: "Blog", webinar: "Webinar", magazine: "CatalystCue" };
+const TYPE_LABEL = { webinar: "WEBINAR", event: "EVENT", magazine: "CATALYSTCue", blog: "BLOG" };
 
 // Auto-show the icon tooltips once per browser session so visitors notice
 // the icons: after NUDGE_DELAY_MS each tooltip shows for NUDGE_SHOW_MS in turn.
@@ -20,24 +20,13 @@ const NUDGE_SHOW_MS = 4000;
 const TAB_CLASS =
   "relative inline-flex size-10 items-center justify-center border border-line-light bg-white text-ink shadow-lg shadow-zinc-900/10 transition hover:-translate-y-0.5 hover:border-red/40 hover:text-red";
 
-function relativeLabel(dateString) {
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return "";
-  const diffDays = Math.round((date - Date.now()) / 86400000);
-  if (diffDays === 0) return "Today";
-  if (diffDays > 0) return diffDays === 1 ? "Tomorrow" : `In ${diffDays}d`;
-  const pastDays = -diffDays;
-  if (pastDays < 30) return `${pastDays}d ago`;
-  return `${Math.round(pastDays / 30)}mo ago`;
-}
-
 // Read the visitor-specific seen state after hydration because this component
-// can render inside the server-rendered header.
-// initializer below rather than an effect — there's no SSR pass to mismatch.
+// can render inside the server-rendered header. New means the visitor has not
+// opened the list since the item joined it.
 function computeInitialPulse() {
   const items = getPulseUpdates();
-  const lastSeen = Date.parse(getLastSeenPulse() ?? "") || 0;
-  return { updates: items, unseenCount: items.filter((item) => Date.parse(item.date) > lastSeen).length };
+  const seen = new Set(getSeenPulseIds());
+  return { updates: items, unseenCount: items.filter((item) => !seen.has(item.id)).length };
 }
 
 export default function RailUtilityDock({ placement = "rail" }) {
@@ -100,7 +89,7 @@ export default function RailUtilityDock({ placement = "rail" }) {
     const opening = open !== "pulse";
     setOpen(opening ? "pulse" : null);
     if (opening) {
-      markPulseSeen(new Date().toISOString());
+      markPulseSeen(updates.map((item) => item.id));
       setPulse((current) => ({ ...current, unseenCount: 0 }));
     }
   }
@@ -190,15 +179,14 @@ export default function RailUtilityDock({ placement = "rail" }) {
                     href={item.href}
                     onClick={() => setOpen(null)}
                   >
-                    <span className="mt-0.5 inline-flex shrink-0 items-center bg-red/8 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-red">
-                      {TYPE_LABEL[item.type] ?? item.type}
-                    </span>
                     <span className="min-w-0 flex-1">
-                      <span className="line-clamp-2 block text-xs font-semibold leading-5 text-ink">{item.title}</span>
-                      <span className="mt-1 flex items-center gap-1.5 text-[10px] text-ink-soft">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="inline-flex shrink-0 items-center bg-red/8 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-red">
+                          {TYPE_LABEL[item.type] ?? item.type}
+                        </span>
                         {item.statusLabel ? (
                           <span
-                            className={`inline-flex items-center rounded-full px-2 py-0.5 font-bold uppercase tracking-wide ${
+                            className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
                               item.status === "live"
                                 ? "bg-red text-white motion-safe:animate-pulse"
                                 : "bg-amber-100 text-amber-800"
@@ -207,10 +195,10 @@ export default function RailUtilityDock({ placement = "rail" }) {
                             {item.status === "live" ? <span className="mr-1 size-1.5 rounded-full bg-white" /> : null}
                             {item.statusLabel}
                           </span>
-                        ) : (
-                          relativeLabel(item.date)
-                        )}
+                        ) : null}
                       </span>
+                      <span className="mt-1.5 line-clamp-2 block text-xs font-semibold leading-5 text-ink">{item.title}</span>
+                      {item.detail ? <span className="mt-0.5 block text-[11px] text-ink-soft">{item.detail}</span> : null}
                     </span>
                   </Link>
                 </li>

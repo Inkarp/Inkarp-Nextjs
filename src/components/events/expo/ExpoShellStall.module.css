@@ -1,11 +1,12 @@
-/* The shell stall. The server HTML is the finished stall with the first
-   three instruments up. With motion, CSS builds the drawing as the page opens
-   (about two seconds: floor, back wall, side walls, fascia, lettering,
-   lights), then the first three instruments go up; the script only changes
-   which three are on the wall. Desktop with motion: the stall is only as
-   tall as its content and holds on screen (centred, --pin-top from the
-   script) while 130vh of scrolling passes (the script's SCROLLING query is
-   the same). Reduced motion: no animation at all. */
+/* The shell stall with its posters up. The server HTML is the finished stall:
+   the nine posters on its walls and the first three instruments on the counter.
+   With motion, CSS builds it as the page opens (about three seconds: floor,
+   walls, fascia, lettering, lights, posters, counter, instruments), then the
+   instruments slide along the counter three at a time; the script only says
+   which three. Reduced motion: no animation at all.
+
+   Every length in the drawing is in its own units (1000 wide, 580 high, from
+   y 40): --u is one unit, and 100cqw is the drawing's width. */
 
 .root [data-reveal] {
   transition:
@@ -29,7 +30,7 @@
   background-size: 28px 28px;
 }
 
-.pin {
+.inner {
   padding: 32px 0 36px;
 }
 
@@ -101,89 +102,6 @@
   --d: 650ms;
 }
 
-/* The instruments on the back wall panels */
-.panels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.panel {
-  position: absolute;
-  top: calc((188 - 40) / 492 * 100%);
-  height: calc(214 / 492 * 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.panelItem {
-  display: block;
-  width: 100%;
-  border: 1px solid var(--line-light);
-  background: #fff;
-  padding: 2px;
-  box-shadow: 0 14px 26px -18px rgba(22, 22, 22, 0.5);
-  pointer-events: auto;
-}
-
-.panelEnd {
-  border-style: dashed;
-  padding: 6px 2px;
-  text-align: center;
-}
-
-.panelPicture {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-  background: #fff;
-}
-
-.panelText {
-  display: none;
-}
-
-a.panelItem:hover {
-  border-color: rgba(190, 0, 16, 0.45);
-}
-
-.panel:nth-child(2) {
-  --offset: 90ms;
-}
-
-.panel:nth-child(3) {
-  --offset: 180ms;
-}
-
-/* The first three wait for the stall to be built. */
-.panels[data-first],
-.names[data-first] {
-  --wait: 1900ms;
-}
-
-@keyframes hang {
-  from {
-    opacity: 0;
-    transform: translateY(-16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Arrows, which three are up, pause */
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 14px;
-}
-
 .control {
   display: grid;
   width: 34px;
@@ -217,9 +135,224 @@ a.panelItem:hover {
   font-size: 15px;
 }
 
-/* Phones: the names of the three on the wall, under the drawing. */
+@media (min-width: 1024px) {
+  .counter {
+    min-width: 190px;
+    font-size: 12px;
+  }
+
+  .inner {
+    padding: 24px 0 28px;
+  }
+}
+
+.column {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1000 / 580;
+  /* Without the names on it (phones), the counter's front needs less room. */
+  margin-bottom: -3.4cqw;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The room's own perspective: 989 units from the back wall, the eye level
+   with (500, 300). */
+.walls {
+  --u: 0.1cqw;
+  position: absolute;
+  inset: 0;
+  perspective: calc(989 * var(--u));
+  perspective-origin: calc(500 * var(--u)) calc((300 - 40) * var(--u));
+}
+
+/* Each wall is 460 by 250 units, drawn where the back wall is and then turned
+   on the corner it shares with it. */
+.wall {
+  position: absolute;
+  top: calc((170 - 40) * var(--u));
+  left: calc(270 * var(--u));
+  display: grid;
+  width: calc(460 * var(--u));
+  height: calc(250 * var(--u));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wall[data-wall="left"] {
+  left: calc((270 - 460) * var(--u));
+  transform: rotateY(90deg);
+  transform-origin: 100% 50%;
+}
+
+.wall[data-wall="right"] {
+  left: calc(730 * var(--u));
+  transform: rotateY(-90deg);
+  transform-origin: 0 50%;
+}
+
+.panel {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+
+.poster {
+  position: relative;
+  display: block;
+  width: calc(139 * var(--u));
+  height: calc(231.7 * var(--u));
+  overflow: hidden;
+  background: #f4f4f4;
+  box-shadow: 0 0 0 1px rgba(22, 22, 22, 0.14);
+  cursor: zoom-in;
+  transition: box-shadow 200ms ease, filter 200ms ease;
+}
+
+/* The side walls catch a little less light than the back one. */
+.wall:not([data-wall="back"]) .poster {
+  filter: brightness(0.95);
+}
+
+.poster:hover,
+.wall .poster:focus-visible {
+  box-shadow: 0 0 0 3px var(--red);
+  filter: none;
+  outline: none;
+}
+
+.zoom {
+  position: absolute;
+  right: 8%;
+  bottom: 4%;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--red);
+  padding: 7px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.wall[data-wall="back"] .poster:is(:hover, :focus-visible) .zoom {
+  opacity: 1;
+}
+
+/* The counter's top is y 528–548; the cards stand on it at y 540. */
+.items {
+  --u: 0.1cqw;
+  position: absolute;
+  top: calc((424 - 40) * var(--u) - 10px);
+  left: calc(182 * var(--u));
+  display: grid;
+  width: calc(636 * var(--u));
+  height: calc(196 * var(--u) + 10px);
+  padding-top: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  /* The cards fade out at the counter's ends as they slide, without making
+     the page wider. The 10px above are for a card's focus ring. */
+  overflow-x: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent);
+  pointer-events: none;
+}
+
+.items[data-first] {
+  --wait: 2300ms;
+}
+
+/* Three instruments; the ones leaving, on and coming share the same place. */
+.set {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.set[data-place="out"],
+.set[data-place="next"] {
+  visibility: hidden;
+}
+
+.item {
+  display: block;
+  min-width: 0;
+  padding: 0 calc(16 * var(--u));
+  text-align: center;
+  pointer-events: auto;
+}
+
+.item:nth-child(2) {
+  --offset: 90ms;
+}
+
+.item:nth-child(3) {
+  --offset: 180ms;
+}
+
+.card {
+  position: relative;
+  display: block;
+  height: calc(116 * var(--u));
+  border: 1px solid var(--line-light);
+  border-bottom: 2px solid #161616;
+  background: #fff;
+  padding: calc(5 * var(--u));
+  box-shadow: 0 10px 14px -10px rgba(22, 22, 22, 0.55);
+  transition: border-color 200ms ease;
+}
+
+/* A photo has its own margin; a logo needs the card's. */
+.card[data-photo] {
+  padding: 0;
+}
+
+.cardEnd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+a.item:hover .card {
+  border-color: rgba(190, 0, 16, 0.45);
+}
+
+a.item:focus-visible {
+  outline: none;
+}
+
+a.item:focus-visible .card {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.label {
+  display: none;
+}
+
+/* Phones: the names of the three on the counter, under the drawing, with room
+   for a name on two lines, so the page under it never moves as they change. */
 .names {
   display: grid;
+  min-height: 56px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-top: 14px;
@@ -227,70 +360,57 @@ a.panelItem:hover {
   padding-top: 10px;
 }
 
-/* Which three are up, one dash for each three. */
-.dots {
+.names[data-first] {
+  --wait: 2300ms;
+}
+
+.controls {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 12px 22px;
+  margin-top: 14px;
 }
 
-.dots li {
-  width: 14px;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(22, 22, 22, 0.16);
-  transition: width 300ms ease, background 300ms ease;
+.group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.dots li[data-on] {
-  width: 26px;
-  background: var(--red);
+.all {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-@media (min-width: 1024px) {
-  .counter {
-    min-width: 190px;
-    font-size: 12px;
-  }
-
-  .pin {
-    padding: 24px 0 28px;
-  }
+.all:hover,
+.all:focus-visible {
+  background: var(--ink);
+  color: #fff;
 }
 
-/* Wide screens (1280px and up; below that the panels are too narrow for
-   words, so the tiles stay pictures with the names under the drawing): cards
-   with the words, one size for every card, the same height on each panel.
-   The words take the same room at the bottom of each card (more only for a
-   brand on two lines) and the picture fills the rest. */
-@media (min-width: 1280px) {
-  .panelItem {
-    display: flex;
-    height: 92%;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 6px 7px 8px;
+/* Wherever the drawing is wide enough, the names are printed on the front of
+   the counter. */
+@container (min-width: 540px) {
+  .stage {
+    margin-bottom: 0;
   }
 
-  .panelPicture {
-    flex: 1 1 auto;
-    min-height: 32px;
-    aspect-ratio: auto;
-  }
-
-  .panelText {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    min-height: 74px;
-    padding-top: 6px;
-  }
-
-  .panelEnd {
-    align-items: center;
-    justify-content: center;
-    padding: 14px 10px;
+  .label {
+    display: block;
+    margin: 0 calc(-12 * var(--u));
+    padding-top: calc(15 * var(--u));
+    font-size: clamp(11.5px, 1.6cqw, 13px);
   }
 
   .names {
@@ -298,22 +418,8 @@ a.panelItem:hover {
   }
 }
 
-/* Desktop with motion: a short hold while scrolling moves through the
-   instruments. */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  /* The room the stall holds through. A spacer, not padding: a sticky
-     element cannot move into its parent's padding. */
-  .holdRoom {
-    height: 130vh;
-  }
-
-  .pin {
-    position: sticky;
-    top: var(--pin-top, 16px);
-  }
-}
-
-/* With motion: the build, then the instruments going up. */
+/* With motion: the build. The posters unroll once the walls are up, going
+   round the stall; the counter comes in, then the first three instruments. */
 @media (prefers-reduced-motion: no-preference) {
   .draw {
     animation: draw 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) both;
@@ -339,8 +445,28 @@ a.panelItem:hover {
     animation: fade 500ms ease var(--wait, 0ms) both;
   }
 
-  .panelItem {
-    animation: hang 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait, 0ms) + var(--offset, 0ms)) both;
+  .poster {
+    animation: unroll 620ms cubic-bezier(0.5, 0, 0.15, 1) calc(1150ms + var(--n) * 75ms) both;
+  }
+
+  .counterTop {
+    animation: rise 600ms cubic-bezier(0.16, 1, 0.3, 1) 1700ms both;
+  }
+
+  .set[data-place="in"] {
+    animation: slide-in 750ms cubic-bezier(0.65, 0, 0.2, 1) both;
+  }
+
+  .set[data-place="out"] {
+    animation: slide-out 750ms cubic-bezier(0.65, 0, 0.2, 1) both;
+  }
+
+  .set[data-place="first"] .card {
+    animation: stand 560ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait, 0ms) + var(--offset, 0ms)) both;
+  }
+
+  .set[data-place="first"] .label {
+    animation: fade 420ms ease calc(var(--wait, 0ms) + var(--offset, 0ms) + 120ms) both;
   }
 }
 
@@ -370,5 +496,56 @@ a.panelItem:hover {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 -4px 100% -4px);
+  }
+  to {
+    clip-path: inset(-4px -4px -4px -4px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stand {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: none;
+    visibility: visible;
+  }
+  to {
+    transform: translateX(var(--to));
+    visibility: hidden;
   }
 }

@@ -26,7 +26,7 @@ const linkClass =
   "font-semibold text-ink underline decoration-line-light underline-offset-2 transition-colors hover:text-red hover:decoration-red/40";
 
 // Required fields in on-screen order, so the first error gets focus.
-const REQUIRED_ORDER = ["name", "email", "phone", "company", "inquiryType", "state", "city", "jobTitle"];
+const REQUIRED_ORDER = ["name", "email", "phone", "company", "inquiryType", "state", "city", "jobTitle", "department"];
 
 function getInitialFormData() {
   return {
@@ -35,6 +35,7 @@ function getInitialFormData() {
     phone: "",
     company: "",
     jobTitle: "",
+    department: "",
     state: "",
     city: "",
     application: "",
@@ -49,7 +50,7 @@ function isValidPhone(value) {
   return isValidIndianPhone(text) || (text.startsWith("+") && digits.length >= 8 && digits.length <= 15);
 }
 
-function validate(values, department) {
+function validate(values, inquiryType) {
   const errors = {};
   if (!values.name.trim()) errors.name = "Please enter your name.";
   if (!isValidEmail(values.email)) {
@@ -61,10 +62,11 @@ function validate(values, department) {
       : "Please enter your phone number.";
   }
   if (!values.company.trim()) errors.company = "Please enter your company or institution.";
-  if (!department) errors.inquiryType = "Please choose what you need help with.";
+  if (!inquiryType) errors.inquiryType = "Please choose what you need help with.";
   if (!values.state) errors.state = "Please select your state.";
   if (!values.city.trim()) errors.city = "Please enter your city.";
   if (!values.jobTitle.trim()) errors.jobTitle = "Please enter your designation.";
+  if (!values.department.trim()) errors.department = "Please enter your department.";
   return errors;
 }
 
@@ -397,25 +399,30 @@ export default function ContactForm({ department, onDepartmentChange }) {
           <Field error={errors.jobTitle} id="contact-jobTitle" label="Designation">
             <input autoComplete="organization-title" required type="text" {...fieldProps("jobTitle")} onChange={handleChange} />
           </Field>
-          <Field id="contact-application" label="Product or application" optional>
-            <input
-              autoComplete="off"
-              list="contact-product-suggestions"
-              placeholder="Start typing a product name"
-              type="text"
-              {...fieldProps("application")}
-              onChange={handleChange}
-            />
-            <datalist id="contact-product-suggestions">
-              {suggestions.map((product) => (
-                <option
-                  key={product.slug}
-                  value={product.principalName ? `${product.name} (${product.principalName})` : product.name}
-                />
-              ))}
-            </datalist>
+          {/* The visitor's own department; the choices above pick the Inkarp team. */}
+          <Field error={errors.department} id="contact-department" label="Department">
+            <input autoComplete="off" required type="text" {...fieldProps("department")} onChange={handleChange} />
           </Field>
         </div>
+
+        <Field id="contact-application" label="Product or application" optional>
+          <input
+            autoComplete="off"
+            list="contact-product-suggestions"
+            placeholder="Start typing a product name"
+            type="text"
+            {...fieldProps("application")}
+            onChange={handleChange}
+          />
+          <datalist id="contact-product-suggestions">
+            {suggestions.map((product) => (
+              <option
+                key={product.slug}
+                value={product.principalName ? `${product.name} (${product.principalName})` : product.name}
+              />
+            ))}
+          </datalist>
+        </Field>
 
         <Field id="contact-message" label="Message" optional>
           <textarea

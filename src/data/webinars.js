@@ -2,6 +2,7 @@ const WATERS_LOGO = "/assets/images/PrincipalLogos/waters.svg";
 const CHEMSPEED_LOGO = "/assets/images/PrincipalLogos/Chemspeed.png";
 const METTLER_LOGO = "/assets/images/PrincipalLogos/Metller.svg";
 const NANOSURF_LOGO = "/assets/images/PrincipalLogos/NanoSurf.svg";
+const BRUKER_LOGO = "/assets/images/PrincipalLogos/Bruker.svg";
 
 export const webinars = [
   {
@@ -1502,6 +1503,219 @@ export const webinars = [
       <li><strong>10 December 2026 - 09:30 PM IST</strong></li>
       <li><strong>1 Hour</strong></li>
       <li><strong>Webinar</strong></li>
+    </ul>
+  </div>
+</div>
+`,
+  },
+  {
+    id: 40,
+    title: "Preparing for USP 326: Molar Mass of Polysaccharide Vaccines by SEC-MALS",
+    description: "What the new USP 326 chapter asks of SEC-MALS molar mass testing, and how to prepare your lab",
+    date1: "January 12 | 09:30 PM IST",
+    date: "2027-01-12",
+    img: WATERS_LOGO,
+    sourceLink: "https://event.on24.com/wcc/r/5541690/325FB32EC32D76C8CC93EFED7EA5CD24?partnerref=Eventspage",
+    details: `
+<div class="space-y-4">
+  <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">
+    Preparing for USP 326: Molar Mass of Polysaccharide Vaccines by SEC-MALS
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    The new USP General Chapter 326 introduces a validated SEC-MALS method for determining the molar mass and polydispersity of bacterial polysaccharides used in human vaccines. For labs that have relied on calibration-based SEC, the chapter changes how molar mass is measured, verified, and reported.
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Join this Waters webinar to learn what USP 326 requires and how to put it into practice.
+  </p>
+
+  <div class="bg-red-50 border border-[#E63946]/20 rounded-xl p-4 shadow-sm">
+    <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">What you'll explore:</p>
+    <ul class="space-y-2 text-sm sm:text-base text-zinc-800">
+      <li>What USP 326 specifies, and why SEC-MALS replaces calibration-based molar mass estimates for bacterial polysaccharides</li>
+      <li>How to determine dn/dc and meet the chapter's system suitability criteria</li>
+      <li>How to prepare your lab, from method qualification to instrument selection</li>
+    </ul>
+  </div>
+
+  <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+    <p class="font-semibold text-zinc-900 text-sm sm:text-base mb-2">Event Details:</p>
+    <ul class="space-y-1 text-sm sm:text-base text-zinc-800">
+      <li><strong>12 January 2027</strong></li>
+      <li><strong>09:30 PM IST</strong></li>
+      <li><strong>Online Webinar</strong></li>
+    </ul>
+  </div>
+</div>
+`,
+  },
+  {
+    id: 41,
+    title: "Introduction to MALS and Biotherapeutic Applications",
+    description: "How MALS adds absolute molar mass to your separations, with a special focus on antibody-drug conjugates",
+    date1: "January 20 | 09:30 PM IST",
+    date: "2027-01-20",
+    img: WATERS_LOGO,
+    sourceLink: "https://event.on24.com/wcc/mr/7061947/A7BD87D376B55E135A3B5F9C26A0B5DB?partnerref=eventspage",
+    details: `
+<div class="space-y-4">
+  <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">
+    Introduction to MALS and Biotherapeutic Applications
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Separation tells you where your sample elutes, and multi-angle light scattering (MALS) tells you what it is.
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Join this Waters webinar to see how MALS adds absolute molar mass and advanced characterization of conjugated molecules to your separations, with a special focus on antibody-drug conjugates (ADCs).
+  </p>
+
+  <div class="bg-red-50 border border-[#E63946]/20 rounded-xl p-4 shadow-sm">
+    <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">What you'll explore:</p>
+    <ul class="space-y-2 text-sm sm:text-base text-zinc-800">
+      <li>Fundamentals and workflow: how MALS works alongside separation, and the steps from setup to results</li>
+      <li>Regulatory updates: how recent regulatory shifts affect your lab and where MALS can help</li>
+      <li>Applications: how MALS is used to characterize ADCs, with additional examples from other protein therapeutics, LNPs, and viral vectors</li>
+    </ul>
+  </div>
+
+  <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+    <p class="font-semibold text-zinc-900 text-sm sm:text-base mb-2">Event Details:</p>
+    <ul class="space-y-1 text-sm sm:text-base text-zinc-800">
+      <li><strong>20 January 2027</strong></li>
+      <li><strong>09:30 PM IST</strong></li>
+      <li><strong>Online Webinar</strong></li>
+    </ul>
+  </div>
+</div>
+`,
+  },
+  {
+    id: 42,
+    title: "Waters Balance Connector: Direct Transfer of Weighing Data from Laboratory Balances into Empower™ Software",
+    description: "Send weighing data directly from laboratory balances into Empower, without manual transcription",
+    date1: "January 21 | 03:30 PM IST",
+    date: "2027-01-21",
+    img: WATERS_LOGO,
+    sourceLink: "https://event.on24.com/wcc/r/5580684/401AFD4CFB61740BB04EF5BF5BD73F85",
+    details: `
+<div class="space-y-4">
+  <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">
+    Waters Balance Connector: Direct Transfer of Weighing Data from Laboratory Balances into Empower&trade; Software
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Manual transcription of balance data can be time-consuming and may introduce errors that impact data integrity and compliance.
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Join this Waters webinar to discover how the Waters Balance Connector (WBC) streamlines the transfer of weighing data directly from laboratory balances into Waters Empower&trade; Software. WBC is designed for use on PCs, tablets, and mobile devices.
+  </p>
+
+  <div class="bg-red-50 border border-[#E63946]/20 rounded-xl p-4 shadow-sm">
+    <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">What you'll explore:</p>
+    <ul class="space-y-2 text-sm sm:text-base text-zinc-800">
+      <li>Eliminate manual transcription of weighing results</li>
+      <li>Reduce data-entry errors and improve data integrity</li>
+      <li>Enhance traceability and compliance</li>
+      <li>Enable direct weight transfer from balances into Empower</li>
+      <li>Gain insights into deployment requirements, workflow options, and sample set configuration</li>
+    </ul>
+  </div>
+
+  <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+    <p class="font-semibold text-zinc-900 text-sm sm:text-base mb-2">Event Details:</p>
+    <ul class="space-y-1 text-sm sm:text-base text-zinc-800">
+      <li><strong>21 January 2027</strong></li>
+      <li><strong>03:30 PM IST</strong></li>
+      <li><strong>Online Webinar</strong></li>
+    </ul>
+  </div>
+</div>
+`,
+  },
+  {
+    id: 43,
+    title: "A Unified HILIC-FLD-MS Workflow for Simultaneous Analysis of Peptides and Released N-Glycans",
+    description: "One HILIC-FLD-MS workflow that brings peptide mapping and released N-glycan profiling together",
+    date1: "January 21 | 09:30 PM IST",
+    date: "2027-01-21",
+    img: WATERS_LOGO,
+    sourceLink: "https://event.on24.com/wcc/r/5555832/F9F26B6D2EA7658C63D2B5005B1BCD49?partnerref=Eventspage",
+    details: `
+<div class="space-y-4">
+  <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">
+    A Unified HILIC-FLD-MS Workflow for Simultaneous Analysis of Peptides and Released N-Glycans
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Biopharmaceutical laboratories face growing pressure to characterize multiple critical quality attributes with greater speed, efficiency, and confidence.
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Join this Waters webinar to explore a unified HILIC-FLD-MS workflow that brings peptide mapping and released N-glycan profiling together, while maintaining high-resolution glycan mapping and reliable FLD quantification.
+  </p>
+
+  <div class="bg-red-50 border border-[#E63946]/20 rounded-xl p-4 shadow-sm">
+    <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">What you'll explore:</p>
+    <ul class="space-y-2 text-sm sm:text-base text-zinc-800">
+      <li>Identify the key chromatographic parameters influencing HILIC peptide and glycan separation performance</li>
+      <li>Explore the strengths and limitations of HILIC in peptide mapping compared with RPLC-MS</li>
+      <li>Discover how chromatographic mode and the choice between released, labeled glycans and glycopeptides influence the reliability of sialylation assessment</li>
+    </ul>
+  </div>
+
+  <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+    <p class="font-semibold text-zinc-900 text-sm sm:text-base mb-2">Event Details:</p>
+    <ul class="space-y-1 text-sm sm:text-base text-zinc-800">
+      <li><strong>21 January 2027</strong></li>
+      <li><strong>09:30 PM IST</strong></li>
+      <li><strong>Online Webinar</strong></li>
+    </ul>
+  </div>
+</div>
+`,
+  },
+  {
+    id: 44,
+    title: "Seeing More in DRIFTS: Advancing In-Situ Reaction Studies with Vacuum FT-IR",
+    description: "How controlled DRIFTS environments and Vacuum FT-IR reduce atmospheric interference in in-situ studies",
+    date1: "January 27 | 07:30 PM IST",
+    date: "2027-01-27",
+    img: BRUKER_LOGO,
+    sourceLink: "https://www.bruker.com/en/news-and-events/webinars/2027/seeing-more-in-drifts.html",
+    details: `
+<div class="space-y-4">
+  <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">
+    Seeing More in DRIFTS: Advancing In-Situ Reaction Studies with Vacuum FT-IR
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Understanding what happens at a catalyst surface while a reaction is taking place is essential for gaining deeper insight into reaction mechanisms, surface species and reaction intermediates. When the spectral changes are small, atmospheric water vapor and CO₂ along the optical path can complicate spectral interpretation.
+  </p>
+
+  <p class="text-sm sm:text-base text-zinc-800">
+    Join this Bruker webinar to explore how controlled DRIFTS reaction environments combined with Vacuum FT-IR can help reduce atmospheric interference and support sensitive, reproducible in-situ measurements.
+  </p>
+
+  <div class="bg-red-50 border border-[#E63946]/20 rounded-xl p-4 shadow-sm">
+    <p class="font-semibold text-[#E63946] text-sm sm:text-base mb-2">What you'll explore:</p>
+    <ul class="space-y-2 text-sm sm:text-base text-zinc-800">
+      <li>How in-situ and operando spectroscopy can provide insight into catalytic surfaces under reaction conditions</li>
+      <li>How atmospheric water vapor and CO₂ can affect demanding DRIFTS measurements</li>
+      <li>How Vacuum FT-IR can reduce atmospheric interference along the optical path</li>
+      <li>Practical considerations when combining Vacuum FT-IR with advanced DRIFTS reaction environments</li>
+    </ul>
+  </div>
+
+  <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-4">
+    <p class="font-semibold text-zinc-900 text-sm sm:text-base mb-2">Event Details:</p>
+    <ul class="space-y-1 text-sm sm:text-base text-zinc-800">
+      <li><strong>27 January 2027</strong></li>
+      <li><strong>07:30 PM IST</strong></li>
+      <li><strong>Online Webinar</strong></li>
     </ul>
   </div>
 </div>

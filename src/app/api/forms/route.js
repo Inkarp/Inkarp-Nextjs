@@ -46,7 +46,7 @@ const FORM_LABELS = {
 };
 
 const REQUIRED_FIELDS = {
-  contact: ["name", "email", "phone", "inquiryType", "state", "city", "jobTitle"],
+  contact: ["name", "email", "phone", "inquiryType", "state", "city", "jobTitle", "department"],
   service: [
     "customerName", "companyName", "designation", "department", "contactNumber", "email",
     "country", "state", "city", "instrumentName", "selectedModel", "serialNumber",

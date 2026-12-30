@@ -1,3 +1,4 @@
+import { CHATBOT_ENQUIRY_TYPES, CHATBOT_FIELDS, CHATBOT_WORKFLOW_LEAD_FIELDS } from "@/data/chatbotConfig";
 import { getDb } from "@/lib/mongodb";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import { recipientsFor } from "@/lib/formRecipients";
@@ -32,6 +33,16 @@ const PRODUCT_TOOL_LABELS = {
   "metric-calculator": "Product calculator submission",
 };
 
+// The enquiry forms inside Ask Dexter. Their fields are listed once, in
+// chatbotConfig.js, so the chat and this check always ask for the same ones.
+const requiredNames = (fields) => fields.filter((field) => field.required).map((field) => field.name);
+const CHAT_REQUIRED_FIELDS = {
+  ...Object.fromEntries(
+    CHATBOT_ENQUIRY_TYPES.map(({ category, formType }) => [formType, requiredNames(CHATBOT_FIELDS[category])])
+  ),
+  "chat-finder": requiredNames(CHATBOT_WORKFLOW_LEAD_FIELDS),
+};
+
 const FORM_LABELS = {
   contact: "Contact form",
   service: "Service & installation request",
@@ -42,6 +53,11 @@ const FORM_LABELS = {
   feedback: "Product profile feedback",
   "blog-comment": "Blog comment",
   "product-search-no-results": "Product search no-result request",
+  "chat-product": "Chat product enquiry",
+  "chat-service": "Chat service request",
+  "chat-quote": "Chat quote request",
+  "chat-expert": "Chat talk-to-expert request",
+  "chat-finder": "Chat product finder enquiry",
   ...PRODUCT_TOOL_LABELS,
 };
 
@@ -60,6 +76,7 @@ const REQUIRED_FIELDS = {
   ...Object.fromEntries(
     Object.keys(PRODUCT_TOOL_LABELS).map((formType) => [formType, ["name", "email", "configuration"]])
   ),
+  ...CHAT_REQUIRED_FIELDS,
   // The product enquiry form collects a full set of buyer details.
   "demo-booking": PRODUCT_ENQUIRY_FIELDS,
   // Items are validated separately against the live catalogue.
@@ -87,6 +104,7 @@ function acknowledgementFor(formType) {
     case "product-search-no-results":
       return "We have received your product search request. Our team will check the query and get back to you with suitable options.";
     case "service":
+    case "chat-service":
       return "We have received your service request. Our service team will contact you shortly.";
     case "setup-configurator":
       return "We have received your setup configuration. Our team will review it and get back to you with a complete quotation.";
@@ -111,7 +129,14 @@ function acknowledgementFor(formType) {
     case "quote-basket":
       return "Thanks for your quote request. An Inkarp specialist will come back to you with pricing and availability for every product on your list.";
     case "demo-booking":
+    case "chat-quote":
       return "We have received your quote request. Our team will get back to you with pricing and availability shortly.";
+    case "chat-product":
+      return "We have received your product enquiry. Our team will get back to you shortly.";
+    case "chat-expert":
+      return "We have received your request to talk to an expert. Our team will contact you shortly.";
+    case "chat-finder":
+      return "We have received your product finder answers. Our team will get back to you with the right recommendation.";
     default:
       return "We have received your enquiry and our team will get back to you soon.";
   }
@@ -196,17 +221,15 @@ export async function POST(request) {
   // sendFormNotification drops object-valued fields, so a basket would email as
   // a request with no products on it. Flatten it to a readable list; the raw
   // `items` array is still stored for reporting.
-  // A quote request needs something the buyer and sales can both cite. Built
-  // once here so the PDF, the email and the stored record all carry the same one.
-  let reference = null;
+  // A quote request gets a reference number for the team only: it is in the
+  // team's email and the stored record, and never sent back to the visitor.
   if (formType === "quote-basket") {
     const now = new Date();
     const stamp = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
       .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0"))
       .join("");
     const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
-    reference = `INK/RFQ/${stamp}/${suffix}`;
-    submission.reference = reference;
+    submission.reference = `INK/RFQ/${stamp}/${suffix}`;
   }
 
   if (formType === "quote-basket" && Array.isArray(fields.items)) {
@@ -260,5 +283,5 @@ export async function POST(request) {
     );
   }
 
-  return Response.json({ success: true, saved, notificationSent, reference });
+  return Response.json({ success: true, saved, notificationSent });
 }

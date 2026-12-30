@@ -6,6 +6,7 @@ import { FiArrowUpRight, FiSearch, FiX } from "react-icons/fi";
 import PrincipalLogo from "@/components/products/PrincipalLogo";
 import SearchNoResultsForm from "@/components/products/SearchNoResultsForm";
 import { collectTracking } from "@/lib/browserTracking";
+import { productSearchHref } from "@/lib/productListHref";
 
 // Same tracking endpoint the /products search uses. Every submitted global
 // search is recorded before results are shown, whichever entry point it came from.
@@ -261,7 +262,7 @@ export default function ProductSearchBox({
               </p>
               <Link
                 className="inline-flex items-center gap-1.5 border border-rose-200 px-3 py-2 text-sm font-semibold text-red outline-none transition hover:bg-rose-100 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-red/40"
-                href={`/products?q=${encodeURIComponent(submittedQuery)}`}
+                href={productSearchHref(submittedQuery)}
                 onClick={onClose}
               >
                 Open search results
@@ -404,7 +405,7 @@ export default function ProductSearchBox({
             <div className="border-t border-line-light p-2">
               <Link
                 className="block w-full border border-rose-200 bg-rose-50 px-4 py-2.5 text-center text-sm font-semibold text-rose-700 outline-none transition-colors duration-200 hover:bg-rose-100 focus-visible:ring-2 focus-visible:ring-red/40"
-                href={`/products?q=${encodeURIComponent(submittedQuery)}`}
+                href={productSearchHref(submittedQuery)}
                 onClick={onClose}
               >
                 Search all products
@@ -429,7 +430,7 @@ export default function ProductSearchBox({
             </p>
             <Link
               className="text-sm font-semibold text-red outline-none transition-colors hover:text-[#9f000d] focus-visible:ring-2 focus-visible:ring-red/40"
-              href={`/products?q=${encodeURIComponent(submittedQuery)}`}
+              href={productSearchHref(submittedQuery)}
               onClick={onClose}
             >
               Open search results

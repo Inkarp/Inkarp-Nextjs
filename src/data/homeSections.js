@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/siteConfig";
+import { productSearchHref } from "@/lib/productListHref";
 
 export const googleReviewsSummary = {
   rating: "4.8",
@@ -188,7 +189,7 @@ export const groupCompanies = {
       displayName: "Advion Interchim Scientific",
       description: "Collaboration partner for specialized analytical and purification technologies.",
       logo: "/assets/images/PrincipalLogos/advion.png",
-      href: "/products?q=advion",
+      href: productSearchHref("advion"),
       year: "2015", // dummy — replace with the real partnership start year
     },
     {

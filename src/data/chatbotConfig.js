@@ -39,11 +39,12 @@ export const CHATBOT_CONFIG = {
   },
 };
 
+// `formType` is the name the form is sent under (src/app/api/forms/route.js).
 export const CHATBOT_ENQUIRY_TYPES = [
-  { category: "Product", label: "Product Enquiry", blurb: "Ask about specs, pricing, or availability" },
-  { category: "Service", label: "Service Request", blurb: "Installation, breakdown, AMC, or calibration" },
-  { category: "Quote", label: "Request a Quote", blurb: "Get a formal quotation for your order" },
-  { category: "Talk to expert", label: "Talk to Expert", blurb: "Have our team call you back" },
+  { category: "Product", formType: "chat-product", label: "Product Enquiry", blurb: "Ask about specs, pricing, or availability" },
+  { category: "Service", formType: "chat-service", label: "Service Request", blurb: "Installation, breakdown, AMC, or calibration" },
+  { category: "Quote", formType: "chat-quote", label: "Request a Quote", blurb: "Get a formal quotation for your order" },
+  { category: "Talk to expert", formType: "chat-expert", label: "Talk to Expert", blurb: "Have our team call you back" },
 ];
 
 export const CHATBOT_FIELDS = {
@@ -109,6 +110,27 @@ export const CHATBOT_FIELDS = {
     { name: "message", label: "Message", type: "textarea", required: true },
   ],
 };
+
+// The details asked for after the product finder's three questions.
+export const CHATBOT_WORKFLOW_LEAD_FIELDS = [
+  { name: "productName", label: "Product / instrument", type: "text", required: true },
+  {
+    name: "inquiryType",
+    label: "Request type",
+    type: "select",
+    required: true,
+    options: ["Demo request", "Quote request", "Technical question", "Service enquiry", "General enquiry"],
+  },
+  { name: "name", label: "Name", type: "text", required: true },
+  { name: "email", label: "Email", type: "email", required: true },
+  { name: "phone", label: "Phone", type: "tel", required: true },
+  { name: "company", label: "Company / institute", type: "text", required: true },
+  { name: "city", label: "City", type: "text", required: true },
+  { name: "state", label: "State", type: "text", required: true },
+  { name: "application", label: "Application / workflow", type: "text", required: true, wide: true },
+  { name: "message", label: "Message", type: "textarea", required: false },
+];
+
 export const CHATBOT_WORKFLOW_QUESTIONS = [
   {
     id: "workflowGoal",

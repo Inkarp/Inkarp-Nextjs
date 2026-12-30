@@ -23,13 +23,18 @@ const PRODUCT_ENQUIRY = [INFO, PAVAN, SHATODEEP, SHARATH];
 
 export const DEFAULT_RECIPIENTS = PRODUCT_ENQUIRY;
 
+// Live site: /api/service, plus Shatodeep.
+const SERVICE = [INFO, "service@inkarp.co.in", PAVAN, SHATODEEP, SHARATH];
+
 export const FORM_RECIPIENTS = {
   // Live site: /api/contact. It sends to the old server's own mail account
   // (EMAIL_USER in its .env); info@ is the company inbox that stands in for it.
   // Shatodeep added (not on the live list).
   contact: [INFO, PAVAN, SHATODEEP, SHARATH],
-  // Live site: /api/service, plus Shatodeep.
-  service: [INFO, "service@inkarp.co.in", PAVAN, SHATODEEP, SHARATH],
+  service: SERVICE,
+  // A service request made inside Ask Dexter goes to the same people. The
+  // chat's other forms use DEFAULT_RECIPIENTS, the same list as `contact`.
+  "chat-service": SERVICE,
   // Live site: /api/webinar.
   webinar: [INFO, PAVAN, SHATODEEP, SHARATH],
   // Live site: /api/catalyst (CATALYSTCue physical copy).

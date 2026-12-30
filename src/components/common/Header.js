@@ -172,13 +172,27 @@ export default function Header() {
     let anchorScrollY = window.scrollY;
     let committedDirection = null; // 'up' | 'down' | null
     let atTop = window.scrollY <= TOP_ENTER;
+    let pagePath = window.location.pathname;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const isNewPage = window.location.pathname !== pagePath;
+      pagePath = window.location.pathname;
       atTop = atTop ? currentScrollY <= TOP_EXIT : currentScrollY <= TOP_ENTER;
       setIsAtTop(atTop);
 
       if (atTop) {
+        setIsHeaderVisible(true);
+        committedDirection = null;
+        anchorScrollY = currentScrollY;
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      // A new page that opens part-way down (a link to its product list, the
+      // back button) starts with the header showing: that jump is not the
+      // visitor scrolling.
+      if (isNewPage) {
         setIsHeaderVisible(true);
         committedDirection = null;
         anchorScrollY = currentScrollY;

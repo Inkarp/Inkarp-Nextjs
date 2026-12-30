@@ -20,11 +20,11 @@ function Field({ label, value }) {
 /**
  * The printable record of a quote request. Deliberately titled "Request for
  * Quotation" rather than "Quotation": the catalogue carries no pricing, so this
- * documents what the buyer asked for and the reference Inkarp will price
- * against. Printing is handled by the browser's own PDF writer, which keeps
+ * documents what the buyer asked for. The reference number is for the team
+ * only, so it is never shown here. Printing is handled by the browser's own PDF writer, which keeps
  * fonts and the logo crisp without pulling in a PDF library.
  */
-export default function QuoteDocument({ buyer, items = [], onClose, reference }) {
+export default function QuoteDocument({ buyer, items = [], onClose }) {
   const { address, email, phone } = siteConfig.contact;
   const raisedOn = new Date().toLocaleDateString("en-IN", DATE_FORMAT);
 
@@ -78,10 +78,6 @@ export default function QuoteDocument({ buyer, items = [], onClose, reference })
               Request for Quotation
             </p>
             <p className="mt-2">
-              <span className="text-[#6b6b6b]">Reference</span>{" "}
-              <span className="font-semibold text-[#1a1a1a]">{reference ?? "—"}</span>
-            </p>
-            <p>
               <span className="text-[#6b6b6b]">Date</span>{" "}
               <span className="font-semibold text-[#1a1a1a]">{raisedOn}</span>
             </p>
@@ -158,7 +154,7 @@ export default function QuoteDocument({ buyer, items = [], onClose, reference })
           </table>
 
           <p className="mt-3 border-l-[3px] border-[#be0010] bg-[#f5f5f5] px-3 py-2 text-[11px] leading-[18px] text-[#6b6b6b]">
-            Pricing, taxes, lead time and warranty are confirmed by Inkarp against this reference.
+            Pricing, taxes, lead time and warranty are confirmed by Inkarp against this request.
             This document records the products enquired about — it is not a priced quotation.
           </p>
         </section>
@@ -183,7 +179,7 @@ export default function QuoteDocument({ buyer, items = [], onClose, reference })
             {phone} · {email} · inkarp.co.in
           </p>
           <p className="mt-1">
-            Generated from inkarp.co.in on {raisedOn}. Quote reference {reference ?? "—"}.
+            Generated from inkarp.co.in on {raisedOn}.
           </p>
         </footer>
       </article>

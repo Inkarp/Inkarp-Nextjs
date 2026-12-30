@@ -6,6 +6,7 @@ import { FiArrowRight, FiChevronLeft, FiChevronRight, FiLayers } from "react-ico
 import RecTag from "@/components/home/RecTag";
 import { stallWorkflowStages } from "@/data/stallWorkflows";
 import { getProductBySlug } from "@/data/products/principals";
+import { brandProductsHref } from "@/lib/productListHref";
 
 // One chip per confirmed catalogue page — resolves the real product name/href
 // rather than reusing the free-text `name` on the workflow entry (which is
@@ -44,7 +45,7 @@ function ProductChip({ product }) {
   return (
     <Link
       className="inline-flex items-center border border-red/25 bg-red/5 px-2.5 py-1 text-[11px] font-semibold leading-4 text-red transition hover:border-red hover:bg-red/10"
-      href={`/products?brand=${product.principalSlug}`}
+      href={brandProductsHref(product.principalSlug)}
     >
       {label}
     </Link>
@@ -98,7 +99,7 @@ function StageSlide({ stage }) {
                 <>
                   <span className="font-semibold text-ink">
                     {stage.footnote.principalSlug ? (
-                      <Link className="text-red hover:underline" href={`/products?brand=${stage.footnote.principalSlug}`}>
+                      <Link className="text-red hover:underline" href={brandProductsHref(stage.footnote.principalSlug)}>
                         {stage.footnote.principalName}
                       </Link>
                     ) : (

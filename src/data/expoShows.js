@@ -1,3 +1,5 @@
+import { brandProductsHref } from "@/lib/productListHref";
+
 // The expos Inkarp is exhibiting at in January 2027, as the team sent them
 // (15 Dec 2026). Both stalls are shell stalls, so there is no stall render.
 //
@@ -20,7 +22,6 @@
 const IMG = "/assets/images/productImages";
 const LOGO = "/assets/images/PrincipalLogos";
 const POSTER = "/assets/images/events/pharmalab-2027";
-const brandPage = (slug) => `/products?brand=${slug}`;
 
 export const pharmalabChemExpo = {
   id: "pharmalab-chem-expo-2027",
@@ -89,7 +90,7 @@ export const pharmalabChemExpo = {
       brand: "Inkarp",
       name: "USB Ultrasonic Bath",
       image: `${IMG}/inkarp/ultrasonic-bath.png`,
-      href: "/products?brand=inkarp-usb",
+      href: brandProductsHref("inkarp-usb"),
     },
     {
       brand: "Heidolph",
@@ -157,35 +158,35 @@ export const pharmalabChemExpo = {
       src: `${POSTER}/poster-01.webp`,
       alt: "Radleys Mya 4 reaction station, Heidolph rotary evaporator and Rotzmeier safety containers",
       brands: [
-        { name: "Radleys", href: brandPage("radleys") },
-        { name: "Heidolph", href: brandPage("heidolph") },
-        { name: "Rotzmeier", href: brandPage("rotzmeier") },
+        { name: "Radleys", href: brandProductsHref("radleys") },
+        { name: "Heidolph", href: brandProductsHref("heidolph") },
+        { name: "Rotzmeier", href: brandProductsHref("rotzmeier") },
       ],
     },
     {
       src: `${POSTER}/poster-02.webp`,
       alt: "Mettler Toledo pH meter and semi-micro balance, Waters liquid chromatography and Sartorius water purification",
       brands: [
-        { name: "Mettler Toledo", href: brandPage("mettler-toledo") },
-        { name: "Waters", href: brandPage("waters") },
-        { name: "Sartorius", href: brandPage("sartorius") },
+        { name: "Mettler Toledo", href: brandProductsHref("mettler-toledo") },
+        { name: "Waters", href: brandProductsHref("waters") },
+        { name: "Sartorius", href: brandProductsHref("sartorius") },
       ],
     },
     {
       src: `${POSTER}/poster-03.webp`,
       alt: "Chemspeed crystallization screening, Hitachi thermal analysis and ThalesNano continuous flow chemistry",
       brands: [
-        { name: "Chemspeed", href: brandPage("chemspeed") },
-        { name: "Hitachi", href: brandPage("hitachi") },
-        { name: "ThalesNano", href: brandPage("thalesnano") },
+        { name: "Chemspeed", href: brandProductsHref("chemspeed") },
+        { name: "Hitachi", href: brandProductsHref("hitachi") },
+        { name: "ThalesNano", href: brandProductsHref("thalesnano") },
       ],
     },
     {
       src: `${POSTER}/poster-04.webp`,
       alt: "Labstation i inert gas glovebox workstation and Bruker FTIR instruments",
       brands: [
-        { name: "Labstation i", href: brandPage("labstation-i") },
-        { name: "Bruker", href: brandPage("bruker") },
+        { name: "Labstation i", href: brandProductsHref("labstation-i") },
+        { name: "Bruker", href: brandProductsHref("bruker") },
       ],
     },
     {
@@ -193,43 +194,43 @@ export const pharmalabChemExpo = {
       alt: "Being drying oven, ultra-low freezer and biosafety cabinet, Kubota refrigerated centrifuge and Sonics ultrasonic processor",
       brands: [
         { name: "Being", href: "https://beinglab.co.in" },
-        { name: "Kubota", href: brandPage("kubota") },
-        { name: "Sonics", href: brandPage("sonics-and-materials") },
+        { name: "Kubota", href: brandProductsHref("kubota") },
+        { name: "Sonics", href: brandProductsHref("sonics-and-materials") },
       ],
     },
     {
       src: `${POSTER}/poster-06.webp`,
       alt: "JeioTech auto-desiccator, Bandelin ultrasonic baths and Zeiss optical microscopes",
       brands: [
-        { name: "JeioTech", href: brandPage("jeiotech") },
-        { name: "Bandelin", href: brandPage("bandelin") },
-        { name: "Zeiss", href: brandPage("zeiss") },
+        { name: "JeioTech", href: brandProductsHref("jeiotech") },
+        { name: "Bandelin", href: brandProductsHref("bandelin") },
+        { name: "Zeiss", href: brandProductsHref("zeiss") },
       ],
     },
     {
       src: `${POSTER}/poster-07.webp`,
       alt: "GEA PandaSMART high pressure homogenizer and Dara-Lyo pilot-scale freeze dryers",
       brands: [
-        { name: "GEA", href: brandPage("gea") },
-        { name: "Dara-Lyo", href: brandPage("dara-lyo") },
+        { name: "GEA", href: brandProductsHref("gea") },
+        { name: "Dara-Lyo", href: brandProductsHref("dara-lyo") },
       ],
     },
     {
       src: `${POSTER}/poster-08.webp`,
       alt: "Implen NanoPhotometer, BWB Flash FL2 flame photometer and Nanosurf DriveAFM",
       brands: [
-        { name: "Implen", href: brandPage("implen") },
-        { name: "BWB", href: brandPage("bwb-technologies") },
-        { name: "Nanosurf", href: brandPage("nanosurf") },
+        { name: "Implen", href: brandProductsHref("implen") },
+        { name: "BWB", href: brandProductsHref("bwb-technologies") },
+        { name: "Nanosurf", href: brandProductsHref("nanosurf") },
       ],
     },
     {
       src: `${POSTER}/poster-09.webp`,
       alt: "RotaChrom CPC Modeler, ECOM preparative purification and pump, and Nanalysis 100 benchtop NMR",
       brands: [
-        { name: "RotaChrom", href: brandPage("rotachrom") },
-        { name: "ECOM", href: brandPage("ecom") },
-        { name: "Nanalysis", href: brandPage("nanalysis") },
+        { name: "RotaChrom", href: brandProductsHref("rotachrom") },
+        { name: "ECOM", href: brandProductsHref("ecom") },
+        { name: "Nanalysis", href: brandProductsHref("nanalysis") },
       ],
     },
     {

@@ -14,6 +14,7 @@ import FlaskDock from "./FlaskDock";
 import RecTag from "./RecTag";
 import { countryGeo } from "@/data/countryGeo";
 import { getPrincipalLogo } from "@/data/products/principalLogos";
+import { brandProductsHref } from "@/lib/productListHref";
 
 const GLOBE_SIZE = 320;
 const GLOBE_RADIUS = 150;
@@ -57,7 +58,7 @@ function PrincipalCard({ principal }) {
 
   return (
     <Link
-      href={`/products?brand=${principal.slug}`}
+      href={brandProductsHref(principal.slug)}
       aria-label={principal.principalName}
       className="group relative flex h-[74px] items-center justify-center overflow-hidden rounded-xl border border-white/80 bg-white/90 p-3 shadow-[0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-black/[0.025] transition duration-300 hover:-translate-y-1 hover:border-red/25 hover:shadow-[0_16px_34px_rgba(190,0,16,0.13)]"
     >

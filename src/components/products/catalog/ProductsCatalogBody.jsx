@@ -1,6 +1,7 @@
 import ProductFilterForm from "@/components/products/ProductFilterForm";
 import ProductResultsGrid from "@/components/products/ProductResultsGrid";
 import StickyProductSearch from "@/components/products/StickyProductSearch";
+import { PRODUCT_LIST_ID } from "@/lib/productListHref";
 
 /** Everything under the /products hero: the sticky search and filters, and the results. */
 export default function ProductsCatalogBody({
@@ -16,6 +17,10 @@ export default function ProductsCatalogBody({
 }) {
   return (
     <>
+        {/* Where links to a filtered list land: the search bar right under the
+            header, the products below it. The bar is sticky, so it cannot be the
+            landing point itself. */}
+        <div aria-hidden="true" className="scroll-mt-20" id={PRODUCT_LIST_ID} />
         <StickyProductSearch>
           <ProductFilterForm
             key={`${filters.q}-${selectedBrands.join("|")}-${selectedIndustries.join("|")}-${selectedApplications.join("|")}`}
@@ -31,7 +36,7 @@ export default function ProductsCatalogBody({
           />
         </StickyProductSearch>
 
-        <section className="scroll-mt-32 bg-parchment-alt px-4 py-12 sm:px-6 lg:px-8" id="product-results">
+        <section className="bg-parchment-alt px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1180px]">
             <ProductResultsGrid
               key={`${filters.q}-${selectedBrands.join("|")}-${selectedIndustries.join("|")}-${selectedApplications.join("|")}`}

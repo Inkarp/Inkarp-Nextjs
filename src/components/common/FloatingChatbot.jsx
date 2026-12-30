@@ -23,6 +23,7 @@ import {
   CHATBOT_CONFIG,
   CHATBOT_ENQUIRY_TYPES,
   CHATBOT_FIELDS,
+  CHATBOT_WORKFLOW_LEAD_FIELDS,
   CHATBOT_WORKFLOW_QUESTIONS,
   CHATBOT_WORKFLOW_RESULTS,
 } from "@/data/chatbotConfig";
@@ -50,25 +51,6 @@ const ENQUIRY_ICONS = {
   Quote: FiFileText,
   "Talk to expert": FiUser,
 };
-
-const WORKFLOW_LEAD_FIELDS = [
-  { name: "productName", label: "Product / instrument", type: "text", required: true },
-  {
-    name: "inquiryType",
-    label: "Request type",
-    type: "select",
-    required: true,
-    options: ["Demo request", "Quote request", "Technical question", "Service enquiry", "General enquiry"],
-  },
-  { name: "name", label: "Name", type: "text", required: true },
-  { name: "email", label: "Email", type: "email", required: true },
-  { name: "phone", label: "Phone", type: "tel", required: true },
-  { name: "company", label: "Company / institute", type: "text", required: true },
-  { name: "city", label: "City", type: "text", required: true },
-  { name: "state", label: "State", type: "text", required: true },
-  { name: "application", label: "Application / workflow", type: "text", required: true, wide: true },
-  { name: "message", label: "Message", type: "textarea", required: false },
-];
 
 const WORKFLOW_LEAD_INITIAL = {
   productName: "",
@@ -183,7 +165,6 @@ export default function FloatingChatbot() {
   const [values, setValues] = useState({});
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(null);
   const [serverError, setServerError] = useState("");
   const [workflowIndex, setWorkflowIndex] = useState(0);
   const [workflowAnswers, setWorkflowAnswers] = useState([]);
@@ -191,7 +172,6 @@ export default function FloatingChatbot() {
   const [workflowSaving, setWorkflowSaving] = useState(false);
   const [workflowLead, setWorkflowLead] = useState(WORKFLOW_LEAD_INITIAL);
   const [workflowLeadErrors, setWorkflowLeadErrors] = useState({});
-  const [workflowLeadId, setWorkflowLeadId] = useState("");
   // A question handed over by an "Ask Dexter" button elsewhere on the page.
   const [askRequest, setAskRequest] = useState(null);
 
@@ -330,12 +310,10 @@ export default function FloatingChatbot() {
     setStep("type");
     setValues({});
     setErrors({});
-    setSuccess(null);
     setServerError("");
     setSubmitting(false);
     setWorkflowLead(WORKFLOW_LEAD_INITIAL);
     setWorkflowLeadErrors({});
-    setWorkflowLeadId("");
     setWorkflowIndex(0);
     setWorkflowAnswers([]);
     setWorkflowResult(null);
@@ -390,7 +368,7 @@ export default function FloatingChatbot() {
 
   function validateWorkflowLead() {
     const nextErrors = {};
-    for (const field of WORKFLOW_LEAD_FIELDS) {
+    for (const field of CHATBOT_WORKFLOW_LEAD_FIELDS) {
       if (field.required && !String(workflowLead[field.name] ?? "").trim()) {
         nextErrors[field.name] = `${field.label} is required`;
       }
@@ -412,24 +390,21 @@ export default function FloatingChatbot() {
 
     setWorkflowSaving(true);
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          category: "Workflow quiz",
-          formSource: "Chatbot workflow product enquiry",
+          formType: "chat-finder",
           answers: workflowAnswers,
           recommendedProduct: workflowResult.productName,
           recommendedProductSlug: workflowResult.productSlug,
           recommendedCategory: workflowResult.title,
           ...workflowLead,
-          website: event.currentTarget.elements.website?.value || "",
           ...collectTracking(),
         }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.message || "Could not submit your enquiry. Please try again.");
-      setWorkflowLeadId(result.id || "");
       setStep("workflow-result");
     } catch (error) {
       setServerError(error.message);
@@ -456,21 +431,19 @@ export default function FloatingChatbot() {
     setServerError("");
     if (!validate()) return;
     const payload = {
-      category,
+      formType: CHATBOT_ENQUIRY_TYPES.find((item) => item.category === category)?.formType,
       ...values,
-      website: event.currentTarget.elements.website?.value || "",
       ...collectTracking(),
     };
     setSubmitting(true);
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.message || "Could not submit your enquiry. Please try again.");
-      setSuccess(result);
       setStep("success");
     } catch (error) {
       setServerError(error.message);
@@ -669,9 +642,8 @@ export default function FloatingChatbot() {
                   <p className="mt-1 text-sm font-semibold text-ink">Share your details to get the right recommendation.</p>
                   <p className="mt-1 text-xs text-ink-soft">Suggested product: {workflowResult.productName}</p>
                 </div>
-                <input aria-hidden="true" autoComplete="off" className="hidden" name="website" tabIndex={-1} />
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {WORKFLOW_LEAD_FIELDS.map((field) => (
+                  {CHATBOT_WORKFLOW_LEAD_FIELDS.map((field) => (
                     <Field
                       category="workflow"
                       errors={workflowLeadErrors}
@@ -708,7 +680,6 @@ export default function FloatingChatbot() {
                 <button className="text-xs font-semibold text-ink-soft underline hover:text-red" onClick={() => setStep("type")} type="button">
                   Open regular enquiry form
                 </button>
-                {workflowLeadId ? <p className="text-xs text-ink-soft">Reference ID: {workflowLeadId}</p> : null}
               </div>
             ) : null}
 
@@ -772,7 +743,6 @@ export default function FloatingChatbot() {
                 <div>
                   <p className="text-sm font-semibold text-ink">{CHATBOT_ENQUIRY_TYPES.find((item) => item.category === category)?.label}</p>
                 </div>
-                <input aria-hidden="true" autoComplete="off" className="hidden" name="website" tabIndex={-1} />
                 <div className="grid gap-3 sm:grid-cols-2">
                   {fields.map((field) => (
                     <Field
@@ -806,7 +776,6 @@ export default function FloatingChatbot() {
                   <p className="text-lg font-bold text-ink">Thank you</p>
                   <p className="mt-1 text-sm leading-6 text-ink-soft">Your enquiry has been submitted. Our team will contact you shortly.</p>
                 </div>
-                {success?.id ? <p className="text-xs text-ink-soft">Reference ID: {success.id}</p> : null}
                 <button className="inline-flex h-10 items-center justify-center rounded-xl border border-line-light px-4 text-sm font-bold text-ink transition hover:border-red/35 hover:text-red" onClick={resetFlow} type="button">
                   Start another enquiry
                 </button>

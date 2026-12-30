@@ -21,7 +21,7 @@ const ANNIVERSARY_VIDEO = "/assets/41-anniversary-animation.mp4";
 // hero before it, was removed on 2026-11-27.)
 // 720p for every screen: the box is never wider than about 610px.
 const WORKFLOW_WHEEL_VIDEO = "/assets/home/inkarp-workflow-wheel-720.mp4";
-const ANALYTICA_EXPO_VIDEO = "/assets/home/analytica-expo-thank-you.mp4";
+const ANALYTICA_EXPO_VIDEO = "/assets/home/analytica-lab-india-2026.mp4";
 const LAB_IMAGE = "/assets/home/inkarp-lab-hero-generated.png";
 // The dedicated stall photo — same asset the home events row uses for this
 // event's card — rather than the wider Event1.jpeg shared with the campaign strip.
@@ -161,7 +161,7 @@ function HeroMediaCarousel() {
           />
         ) : activeMedia === 1 ? (
           <video
-            aria-label="Inkarp at Analytica Expo"
+            aria-label="Inkarp at Analytica Lab India 2026"
             autoPlay
             className="h-full w-full object-contain"
             muted
@@ -185,7 +185,7 @@ function HeroMediaCarousel() {
       </div>
 
       <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 gap-2 rounded-full bg-black/25 px-2.5 py-1.5 backdrop-blur-sm">
-        {["Workflow wheel video", "Analytica Expo video", "41st anniversary animation"].map((label, index) => (
+        {["Workflow wheel video", "Analytica Lab India 2026 video", "41st anniversary animation"].map((label, index) => (
           <button
             aria-label={`Show ${label}`}
             className={`h-1.5 rounded-full transition-all ${activeMedia === index ? "w-6 bg-white" : "w-1.5 bg-white/45 hover:bg-white/75"}`}

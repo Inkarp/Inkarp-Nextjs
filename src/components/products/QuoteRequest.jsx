@@ -46,7 +46,7 @@ export default function QuoteRequest() {
   const [submitted, setSubmitted] = useState(false);
   // The basket empties on success, so the document renders from a snapshot of
   // exactly what was submitted.
-  const [sent, setSent] = useState({ buyer: null, items: [], reference: null });
+  const [sent, setSent] = useState({ buyer: null, items: [] });
   const [showDocument, setShowDocument] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -107,7 +107,7 @@ export default function QuoteRequest() {
       }
 
       pushBasketEvent("generate_lead", basket);
-      setSent({ buyer: form, items: basket, reference: result?.reference ?? null });
+      setSent({ buyer: form, items: basket });
       setSubmitted(true);
       clearBasket();
     } catch {
@@ -126,7 +126,6 @@ export default function QuoteRequest() {
             buyer={sent.buyer}
             items={sent.items}
             onClose={() => setShowDocument(false)}
-            reference={sent.reference}
           />
         )}
       <div className="mx-auto max-w-2xl border border-line-light bg-parchment p-8 text-center" ref={sentRef}>
@@ -139,11 +138,6 @@ export default function QuoteRequest() {
         <p className="mx-auto max-w-md text-sm leading-6 text-black">
           {`We have your request for ${sent.items.length === 1 ? "1 product" : `${sent.items.length} products`}. An Inkarp specialist will come back with pricing and availability shortly.`}
         </p>
-        {sent.reference ? (
-          <p className="mt-3 text-xs text-ink-soft">
-            Your reference: <span className="font-semibold text-ink">{sent.reference}</span>
-          </p>
-        ) : null}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           {/* View Quote (PDF) button temporarily hidden — re-enable once ready.
           <button

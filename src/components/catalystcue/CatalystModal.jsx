@@ -5,6 +5,7 @@ import { MdClose } from"react-icons/md";
 import { collectTracking } from"@/lib/browserTracking";
 import SubmitButton from"@/components/common/SubmitButton";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
+import { postForm } from "@/lib/postForm";
 
 const initialFormData = {
   name:"",
@@ -65,7 +66,7 @@ export default function CatalystModal({ onClose }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         body: JSON.stringify({
           formType:"catalyst",
           ...formData,

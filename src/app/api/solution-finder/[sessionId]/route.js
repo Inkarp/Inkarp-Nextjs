@@ -1,6 +1,7 @@
 import { getDb } from "@/lib/mongodb";
 import { recipientsFor } from "@/lib/formRecipients";
-import { sendFormNotification, sendUserAcknowledgement } from "@/lib/mailer";
+import { notifyTeam, reportFormProblem } from "@/lib/formAlerts";
+import { sendUserAcknowledgement } from "@/lib/mailer";
 import { normalizeTracking } from "@/lib/serverTracking";
 import { recommendFinderProducts, sanitizeFinderAnswers, validateFinderAnswers, finderLabels } from "@/lib/solutionFinder";
 import { getCachedFinderSession } from "@/lib/finderSessionFallback";
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 // Anyone holding a report link can ask for it by email, so cap how many times
 // one report can be sent to stop it being used to mail arbitrary addresses.
 const MAX_REPORT_EMAILS = 3;
+const FORM = "Solution Finder report by email";
 
 function validSessionId(value) {
   return typeof value === "string" && /^[A-Za-z0-9_-]{12,40}$/.test(value);
@@ -72,7 +74,9 @@ async function emailReport({ db, existing, request, sessionId, email, tracking }
         `or call ${siteConfig.contact.phone}.`,
     });
   } catch (error) {
-    console.error("[solution-finder-session] report email failed:", error.message);
+    // An address the mail server refuses is a typing mistake, not a fault.
+    if (error.code === "EENVELOPE") console.error("[solution-finder-session]", error.message);
+    else reportFormProblem({ form: FORM, step: "report email", error, visitor: { email }, page: reportUrl });
     return Response.json(
       { success: false, message: "We could not send the email. Please try again shortly." },
       { status: 502 }
@@ -88,26 +92,22 @@ async function emailReport({ db, existing, request, sessionId, email, tracking }
     createdAt: now,
   });
 
-  try {
-    await sendFormNotification({
-      subject: `Solution Finder report emailed: ${existing.institution?.name ?? sessionId}`,
-      fields: {
-        sessionId,
-        institution: existing.institution?.name,
-        role: existing.labels?.role,
-        objective: existing.labels?.objective,
-        email,
-        sourcePage: existing.sourcePage,
-        resultUrl: reportUrl,
-      },
-      replyTo: email,
-      to: recipientsFor("solution-finder"),
-      tracking,
-    });
-  } catch (error) {
-    // The visitor already has their report; a missed sales alert is not their problem.
-    console.error("[solution-finder-session] sales notification failed:", error.message);
-  }
+  // The visitor already has their report, so they never hear of a failure here.
+  await notifyTeam(FORM, {
+    subject: `Solution Finder report emailed: ${existing.institution?.name ?? sessionId}`,
+    fields: {
+      sessionId,
+      institution: existing.institution?.name,
+      role: existing.labels?.role,
+      objective: existing.labels?.objective,
+      email,
+      sourcePage: existing.sourcePage,
+      resultUrl: reportUrl,
+    },
+    replyTo: email,
+    to: recipientsFor("solution-finder"),
+    tracking,
+  });
 
   return Response.json({ success: true });
 }
@@ -165,7 +165,7 @@ export async function PATCH(request, { params }) {
 
     return Response.json({ success: false, message: "Unknown action." }, { status: 400 });
   } catch (error) {
-    console.error("[solution-finder-session] failed:", error.message);
+    reportFormProblem({ form: FORM, step: "database", error, visitor: { email: body?.email } });
     return Response.json({ success: false }, { status: 500 });
   }
 }

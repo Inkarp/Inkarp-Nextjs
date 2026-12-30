@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { FiArrowRight } from 'react-icons/fi';
 import { collectTracking } from '@/lib/browserTracking';
+import { postForm } from '@/lib/postForm';
 import SubmitButton from '@/components/common/SubmitButton';
 
 export default function LeadCaptureForm({
@@ -27,7 +28,7 @@ export default function LeadCaptureForm({
     setSubmitError('');
 
     try {
-      const response = await fetch('/api/forms', {
+      const response = await postForm('/api/forms', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

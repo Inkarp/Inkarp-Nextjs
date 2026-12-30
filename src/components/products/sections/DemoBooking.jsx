@@ -6,6 +6,7 @@ import { collectTracking } from '@/lib/browserTracking';
 import SubmitButton from '@/components/common/SubmitButton';
 import useShowWhenSent from '@/components/common/useShowWhenSent';
 import { normaliseGstin, validateProductEnquiry } from '@/lib/formValidation';
+import { postForm } from '@/lib/postForm';
 import { workflowIndustries } from '@/data/homeShowcase';
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
 
@@ -129,7 +130,7 @@ export default function DemoBooking({ data, productName }) {
 
     setLoading(true);
     try {
-      const response = await fetch('/api/forms', {
+      const response = await postForm('/api/forms', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ formType: 'demo-booking', ...form, ...collectTracking() }),

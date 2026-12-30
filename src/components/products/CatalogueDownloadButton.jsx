@@ -6,6 +6,7 @@ import { validateCatalogueDetails } from "@/lib/formValidation";
 import { workflowIndustries } from "@/data/homeShowcase";
 import { INDIA_STATES } from "@/data/indiaStates";
 import { collectTracking } from "@/lib/browserTracking";
+import { postForm } from "@/lib/postForm";
 
 // Dispatch on window to open this form from elsewhere on the product page
 // (the exit popup's "Download the catalogue" button).
@@ -80,7 +81,7 @@ export default function CatalogueDownloadButton({ productName, productSlug }) {
     setBusy(true);
     setMessage("");
     try {
-      const response = await fetch("/api/catalogue/request-otp", {
+      const response = await postForm("/api/catalogue/request-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, productSlug, ...collectTracking() }),
@@ -114,7 +115,7 @@ export default function CatalogueDownloadButton({ productName, productSlug }) {
     setBusy(true);
     setMessage("");
     try {
-      const response = await fetch("/api/catalogue/verify-otp", {
+      const response = await postForm("/api/catalogue/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ requestId, otp }),

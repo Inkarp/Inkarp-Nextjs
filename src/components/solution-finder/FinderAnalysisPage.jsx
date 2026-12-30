@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FiCpu, FiDatabase, FiLayers, FiSearch, FiZap } from "react-icons/fi";
+import { postForm } from "@/lib/postForm";
 
 const stages = [
   { Icon: FiSearch, label: "Understanding your requirement" },
@@ -47,7 +48,7 @@ export default function FinderAnalysisPage() {
       setActiveStage((current) => Math.min(current + 1, stages.length - 1));
     }, 850);
 
-    fetch("/api/solution-finder", {
+    postForm("/api/solution-finder", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: rawPayload,

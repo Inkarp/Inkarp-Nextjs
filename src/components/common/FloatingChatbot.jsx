@@ -31,6 +31,7 @@ import Image from "next/image";
 import { collectTracking } from "@/lib/browserTracking";
 import SubmitButton from "@/components/common/SubmitButton";
 import { pushEvent } from "@/lib/analytics";
+import { postForm } from "@/lib/postForm";
 
 const INPUT_CLASS =
   "w-full rounded-lg border border-line-light bg-white px-3 py-2 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-red focus:ring-2 focus:ring-red/10";
@@ -390,7 +391,7 @@ export default function FloatingChatbot() {
 
     setWorkflowSaving(true);
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -437,7 +438,7 @@ export default function FloatingChatbot() {
     };
     setSubmitting(true);
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

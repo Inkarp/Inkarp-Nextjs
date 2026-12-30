@@ -20,6 +20,7 @@ import { collectTracking } from"@/lib/browserTracking";
 import SubmitButton from"@/components/common/SubmitButton";
 import styles from "./CareersForm.module.css";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
+import { postForm } from "@/lib/postForm";
 
 const initialFormData = {
   name:"",
@@ -178,7 +179,7 @@ export default function CareersForm() {
       const controller = new AbortController();
       const timeoutId = window.setTimeout(() => controller.abort(), 45000);
 
-      const response = await fetch("/api/careers/submit",
+      const response = await postForm("/api/careers/submit",
         {
           body: formDataToSend,
           method:"POST",

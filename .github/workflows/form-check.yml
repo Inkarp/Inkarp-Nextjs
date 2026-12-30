@@ -1,0 +1,77 @@
+name: Form check
+# Checks the live site's forms from outside the server, so a problem is noticed
+# even when the site, its mail server or its own checks (src/lib/formWatch.js)
+# are down. A failed run is red, and GitHub emails it to the person who last
+# changed the schedule below (GitHub > Settings > Notifications > Actions).
+on:
+  schedule:
+    # Every half hour: does the site answer, save and email?
+    - cron: "7,37 * * * *"
+    # 8:40 in India: also fill in and send the forms in a real browser.
+    - cron: "10 3 * * *"
+  # The same after every deploy, when forms are most likely to break.
+  workflow_run:
+    workflows: ["Deploy to Server"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: form-check
+  cancel-in-progress: false
+
+# Some GitHub machines can't reach the server (see deploy.yml), so a machine
+# that gets no answer hands over to the next one. Only when three machines in a
+# row get none does the site count as down.
+env:
+  MODE: ${{ github.event_name == 'schedule' && github.event.schedule != '10 3 * * *' && 'quick' || 'full' }}
+  CHECK: |
+    if [ "$MODE" = full ]; then npm install --no-save --no-audit --no-fund --prefix .github/scripts playwright-core@1.65.2; fi
+    code=0
+    node .github/scripts/form-check.mjs "$MODE" || code=$?
+    if [ "$code" = 75 ]; then echo "blocked=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+    exit "$code"
+
+jobs:
+  try1:
+    name: Check the forms
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      blocked: ${{ steps.check.outputs.blocked }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        id: check
+        run: eval "$CHECK"
+
+  try2:
+    name: Check the forms (second machine)
+    needs: try1
+    if: needs.try1.outputs.blocked == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      blocked: ${{ steps.check.outputs.blocked }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        id: check
+        run: eval "$CHECK"
+
+  try3:
+    name: Check the forms (third machine)
+    needs: [try1, try2]
+    if: needs.try2.outputs.blocked == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LAST_MACHINE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        id: check
+        run: eval "$CHECK"

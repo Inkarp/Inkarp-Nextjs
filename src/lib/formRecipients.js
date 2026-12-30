@@ -46,6 +46,11 @@ export const FORM_RECIPIENTS = {
   "quote-basket": PRODUCT_ENQUIRY,
 };
 
+// Who is told when a form does not work, and gets the daily report about the
+// forms (formAlerts.js, formWatch.js). These emails are about the website, not
+// enquiries, so MAIL_TO is not added to them.
+export const ALERT_RECIPIENTS = [SHARATH];
+
 export function recipientsFor(formType) {
   return FORM_RECIPIENTS[formType] ?? DEFAULT_RECIPIENTS;
 }

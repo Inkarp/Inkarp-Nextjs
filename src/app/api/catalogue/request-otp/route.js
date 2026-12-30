@@ -1,7 +1,8 @@
 import crypto from "node:crypto";
 import { getDb } from "@/lib/mongodb";
 import { sendCatalogueOtp } from "@/lib/mailer";
-import { sendFormNotification } from "@/lib/mailer";
+import { notifyTeam, reportFormProblem } from "@/lib/formAlerts";
+import { withPractice } from "@/lib/formPractice";
 import { recipientsFor } from "@/lib/formRecipients";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import {
@@ -17,7 +18,7 @@ import { normalizeTracking } from "@/lib/serverTracking";
 export const runtime = "nodejs";
 const isRateLimited = createRateLimiter({ windowMs: 15 * 60_000, max: 5 });
 
-export async function POST(request) {
+export const POST = withPractice(async function POST(request) {
   if (isRateLimited(request)) return tooManySubmissions();
   const body = await request.json().catch(() => null);
   const details = {
@@ -58,17 +59,13 @@ export async function POST(request) {
         verifiedAt,
         verificationMethod: "trusted-24-hour-cookie",
       });
-      try {
-        await sendFormNotification({
-          subject: `Verified catalogue download: ${details.productName}`,
-          fields: details,
-          replyTo: details.email,
-          to: recipientsFor("catalogue-download"),
-          tracking,
-        });
-      } catch (error) {
-        console.error("[catalogue/notification]", error.message);
-      }
+      await notifyTeam("Catalogue download", {
+        subject: `Verified catalogue download: ${details.productName}`,
+        fields: details,
+        replyTo: details.email,
+        to: recipientsFor("catalogue-download"),
+        tracking,
+      });
       const token = createDownloadToken({ requestId, productSlug });
       return Response.json({
         success: true,
@@ -90,7 +87,9 @@ export async function POST(request) {
     await sendCatalogueOtp({ to: details.email, name: details.firstName, otp, productName: details.productName });
     return Response.json({ success: true, requestId, message: "Verification code sent to your email." });
   } catch (error) {
-    console.error("[catalogue/request-otp]", error.message);
+    // An address the mail server refuses is a typing mistake, not a fault.
+    if (error.code === "EENVELOPE") console.error("[catalogue/request-otp]", error.message);
+    else reportFormProblem({ form: "Catalogue download", step: "code email", error, visitor: details });
     return Response.json({ success: false, message: "We could not send the verification code. Please try again shortly." }, { status: 500 });
   }
-}
+});

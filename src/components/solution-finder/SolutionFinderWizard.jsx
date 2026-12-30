@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { collectTracking } from "@/lib/browserTracking";
 import { typedInstitution } from "@/lib/finderInstitution";
+import { postForm } from "@/lib/postForm";
 import {
   FiArrowLeft, FiArrowRight, FiBriefcase, FiCheck,
   FiCpu, FiMail, FiMapPin, FiSearch, FiSliders, FiTarget, FiX,
@@ -215,7 +216,7 @@ export default function SolutionFinderWizard({ initialAnswers = {} }) {
   const submit = async () => {
     setSubmitting(true); setError("");
     try {
-      const response = await fetch("/api/solution-finder", {
+      const response = await postForm("/api/solution-finder", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ answers, contactEmail: email.trim().toLowerCase(), sourcePage: window.location.pathname, ...collectTracking() }),
       });

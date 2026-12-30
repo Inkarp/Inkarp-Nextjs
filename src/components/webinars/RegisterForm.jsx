@@ -19,6 +19,7 @@ import { collectTracking } from"@/lib/browserTracking";
 import SubmitButton from"@/components/common/SubmitButton";
 import { isWebinarUpcoming } from"@/data/webinars";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
+import { postForm } from "@/lib/postForm";
 
 function InputField({ name, label, value, onChange, required = false, type = "text", icon: Icon, autoComplete, placeholder }) {
   return (
@@ -144,7 +145,7 @@ export default function RegisterForm({ isOpen, onClose, preselected = null }) {
     setStatus({ type:"", message:"" });
 
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         body: JSON.stringify({ formType:"webinar", ...formData, ...collectTracking() }),
         headers: {"Content-Type":"application/json" },
         method:"POST",

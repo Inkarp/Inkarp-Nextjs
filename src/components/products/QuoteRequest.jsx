@@ -13,6 +13,7 @@ import { collectTracking } from "@/lib/browserTracking";
 import SubmitButton from "@/components/common/SubmitButton";
 import useShowWhenSent from "@/components/common/useShowWhenSent";
 import { validateQuoteRequest } from "@/lib/formValidation";
+import { postForm } from "@/lib/postForm";
 import { workflowIndustries } from "@/data/homeShowcase";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
 
@@ -78,7 +79,7 @@ export default function QuoteRequest() {
     pushBasketEvent("begin_checkout", basket);
 
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

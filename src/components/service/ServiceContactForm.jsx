@@ -5,6 +5,7 @@ import { MdEmail, MdLocalPhone } from "react-icons/md";
 import RecTag from "@/components/home/RecTag";
 import FlaskDock, { SERVICE_FLASK_STOPS } from "@/components/home/FlaskDock";
 import { collectTracking } from "@/lib/browserTracking";
+import { postForm } from "@/lib/postForm";
 import SubmitButton from "@/components/common/SubmitButton";
 import { SERVICE_DESK } from "@/data/contactDirectory";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
@@ -80,7 +81,7 @@ export default function ServiceContactForm({ flask = false } = {}) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         body: JSON.stringify({ formType: "service", ...form, ...collectTracking() }),
         headers: { "Content-Type": "application/json" },
         method: "POST",

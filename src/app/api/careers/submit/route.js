@@ -2,11 +2,13 @@ import { after } from "next/server";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import { getDb } from "@/lib/mongodb";
 import { recipientsFor } from "@/lib/formRecipients";
-import { sendFormNotification, sendUserAcknowledgement } from "@/lib/mailer";
+import { notifyTeam, reportFormProblem, thankVisitor } from "@/lib/formAlerts";
+import { practiceRun, withPractice } from "@/lib/formPractice";
 import { TRACKING_FIELD_KEYS, normalizeTracking } from "@/lib/serverTracking";
 
 export const runtime = "nodejs";
 
+const FORM = "Career application";
 const REQUIRED_FIELDS = ["name", "email", "phone", "role", "location", "department"];
 const ALLOWED_TYPES = new Set([
   "application/pdf",
@@ -28,45 +30,34 @@ function fieldValue(formData, key) {
 }
 
 async function sendCareerEmails({ fields, submission, tracking, resume, resumeBuffer }) {
-  let notificationSent = false;
+  const notificationSent = await notifyTeam(FORM, {
+    subject: `New Career Application: ${fields.role}`,
+    fields: submission,
+    tracking,
+    replyTo: fields.email,
+    to: recipientsFor("career"),
+    attachments: [
+      {
+        filename: resume.name,
+        content: resumeBuffer,
+        contentType: resume.type,
+      },
+    ],
+  });
 
-  try {
-    await sendFormNotification({
-      subject: `New Career Application: ${fields.role}`,
-      fields: submission,
-      tracking,
-      replyTo: fields.email,
-      to: recipientsFor("career"),
-      attachments: [
-        {
-          filename: resume.name,
-          content: resumeBuffer,
-          contentType: resume.type,
-        },
-      ],
-    });
-    notificationSent = true;
-  } catch (error) {
-    console.error("[careers] failed to send notification email:", error.message);
-  }
-
-  try {
-    await sendUserAcknowledgement({
-      to: fields.email,
-      name: fields.name,
-      subject: "Thank you for applying to Inkarp",
-      intro: `We have received your application for the ${fields.role} position at Inkarp. Our team will review it and get back to you soon.`,
-    });
-  } catch (error) {
-    console.error("[careers] failed to send acknowledgement email:", error.message);
-  }
+  await thankVisitor(FORM, {
+    to: fields.email,
+    name: fields.name,
+    subject: "Thank you for applying to Inkarp",
+    intro: `We have received your application for the ${fields.role} position at Inkarp. Our team will review it and get back to you soon.`,
+  });
 
   return notificationSent;
 }
 
 const isRateLimited = createRateLimiter({ windowMs: 10 * 60_000, max: 4 });
 
-export async function POST(request) {
+export const POST = withPractice(async function POST(request) {
   if (isRateLimited(request)) return tooManySubmissions();
   const formData = await request.formData().catch(() => null);
 
@@ -108,7 +99,7 @@ export async function POST(request) {
   const tracking = normalizeTracking(rawTracking, request);
   const submission = {
     formType: "career",
-    formLabel: "Career application",
+    formLabel: FORM,
     ...fields,
     resumeName: resume.name,
     resumeType: resume.type,
@@ -124,12 +115,15 @@ export async function POST(request) {
     await db.collection("careerApplications").insertOne(submission);
     saved = true;
   } catch (error) {
-    console.error("[careers] failed to save application:", error.message);
+    reportFormProblem({ form: FORM, step: "database", error, visitor: fields });
   }
 
   const resumeBuffer = Buffer.from(await resume.arrayBuffer());
 
-  if (!saved) {
+  // Normally the emails go out after the answer (below). They come first when
+  // they are all that is left of the application, and in a practice run, which
+  // reports on them.
+  if (!saved || practiceRun()) {
     const notificationSent = await sendCareerEmails({
       fields,
       submission,
@@ -162,4 +156,4 @@ export async function POST(request) {
   );
 
   return Response.json({ success: true, saved, message: "Application submitted successfully" }, { status: 201 });
-}
+});

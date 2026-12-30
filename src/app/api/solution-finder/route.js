@@ -4,7 +4,8 @@ import { ensureInstitutionSeeds } from "@/lib/institutionStore";
 import { isFinderOption } from "@/lib/finderOptionStore";
 import { cacheFinderSession } from "@/lib/finderSessionFallback";
 import { recipientsFor } from "@/lib/formRecipients";
-import { sendFormNotification } from "@/lib/mailer";
+import { notifyTeam, reportFormProblem } from "@/lib/formAlerts";
+import { withPractice } from "@/lib/formPractice";
 import { normalizeTracking } from "@/lib/serverTracking";
 import {
   createFinderSessionId,
@@ -67,10 +68,10 @@ async function noteTypedInstitution(db, { name, normalizedName }, now) {
   );
 }
 
-// Best-effort: a lead should never be lost over a flaky SMTP connection, so
-// this is always called from inside its own try/catch at the call site.
+const FORM = "Solution Finder";
+
 async function notifyFinderLead(session, tracking) {
-  await sendFormNotification({
+  await notifyTeam(FORM, {
     subject: `New Solution Finder lead: ${session.institution.name}`,
     fields: {
       sessionId: session.sessionId,
@@ -97,7 +98,7 @@ async function notifyFinderLead(session, tracking) {
 
 const isRateLimited = createRateLimiter({ windowMs: 10 * 60_000, max: 6 });
 
-export async function POST(request) {
+export const POST = withPractice(async function POST(request) {
   if (isRateLimited(request)) return tooManySubmissions();
   const body = await request.json().catch(() => null);
   const contactEmail = typeof body?.contactEmail === "string"
@@ -202,15 +203,17 @@ export async function POST(request) {
       });
     }
 
-    try {
-      await notifyFinderLead(session, tracking);
-    } catch (error) {
-      console.error("[solution-finder] failed to send lead notification email:", error.message);
-    }
+    await notifyFinderLead(session, tracking);
 
     return Response.json({ success: true, sessionId, resultUrl: session.resultUrl });
   } catch (error) {
-    console.error("[solution-finder] failed:", error.message);
+    reportFormProblem({
+      form: FORM,
+      step: "database",
+      error,
+      visitor: { contactEmail, institution: answers.institution.name },
+      note: "The visitor still got recommendations, and the team still gets the lead by email.",
+    });
     // The recommendation engine is local and can still produce a useful
     // report during a temporary database outage.
     const institution = knownOffline(answers.institution.name);
@@ -243,12 +246,8 @@ export async function POST(request) {
     };
     cacheFinderSession(session);
 
-    try {
-      await notifyFinderLead(session, tracking);
-    } catch (notifyError) {
-      console.error("[solution-finder] failed to send lead notification email:", notifyError.message);
-    }
+    await notifyFinderLead(session, tracking);
 
     return Response.json({ success: true, temporary: true, sessionId, resultUrl: session.resultUrl });
   }
-}
+});

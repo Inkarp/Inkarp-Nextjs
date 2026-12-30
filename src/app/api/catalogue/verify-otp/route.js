@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/mongodb";
 import { recipientsFor } from "@/lib/formRecipients";
-import { sendFormNotification } from "@/lib/mailer";
+import { notifyTeam, reportFormProblem } from "@/lib/formAlerts";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import {
   createDownloadToken,
@@ -24,10 +24,11 @@ export async function POST(request) {
     return Response.json({ success: false, message: "Enter the 6-digit verification code." }, { status: 400 });
   }
 
+  let record;
   try {
     const db = await getDb();
     const collection = db.collection("catalogueDownloadOtps");
-    const record = await collection.findOne({ requestId });
+    record = await collection.findOne({ requestId });
     if (!record || record.expiresAt <= new Date() || record.verifiedAt) {
       return Response.json({ success: false, message: "This code has expired. Request a new code." }, { status: 400 });
     }
@@ -66,29 +67,25 @@ export async function POST(request) {
       verifiedAt,
     });
 
-    try {
-      await sendFormNotification({
-        subject: `Verified catalogue download: ${record.productName}`,
-        fields: {
-          firstName: record.firstName,
-          designation: record.designation,
-          department: record.department,
-          companyName: record.companyName,
-          productName: record.productName,
-          industry: record.industry,
-          country: record.country,
-          state: record.state,
-          city: record.city,
-          email: record.email,
-          contact: record.contact,
-        },
-        replyTo: record.email,
-        to: recipientsFor("catalogue-download"),
-        tracking: record.tracking,
-      });
-    } catch (error) {
-      console.error("[catalogue/notification]", error.message);
-    }
+    await notifyTeam("Catalogue download", {
+      subject: `Verified catalogue download: ${record.productName}`,
+      fields: {
+        firstName: record.firstName,
+        designation: record.designation,
+        department: record.department,
+        companyName: record.companyName,
+        productName: record.productName,
+        industry: record.industry,
+        country: record.country,
+        state: record.state,
+        city: record.city,
+        email: record.email,
+        contact: record.contact,
+      },
+      replyTo: record.email,
+      to: recipientsFor("catalogue-download"),
+      tracking: record.tracking,
+    });
 
     const token = createDownloadToken({ requestId, productSlug: record.productSlug });
     const response = NextResponse.json({
@@ -107,7 +104,7 @@ export async function POST(request) {
     });
     return response;
   } catch (error) {
-    console.error("[catalogue/verify-otp]", error.message);
+    reportFormProblem({ form: "Catalogue download (code step)", step: "database", error, visitor: record });
     return Response.json({ success: false, message: "Verification is temporarily unavailable. Please try again." }, { status: 500 });
   }
 }

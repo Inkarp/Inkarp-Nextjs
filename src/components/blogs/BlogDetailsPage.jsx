@@ -7,6 +7,7 @@ import { FiArrowRight, FiChevronDown } from "react-icons/fi";
 import { formatPostDate, posts, toParagraphs } from "@/data/blogs";
 import { blogPrincipals } from "@/data/blogPrincipals";
 import { collectTracking } from "@/lib/browserTracking";
+import { postForm } from "@/lib/postForm";
 import SubmitButton from "@/components/common/SubmitButton";
 
 const RELATED_COUNT = 3;
@@ -268,7 +269,7 @@ export default function BlogDetailsPage({ post }) {
     setIsCommentSubmitting(true);
 
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         body: JSON.stringify({
           formType: "blog-comment",
           ...commentForm,

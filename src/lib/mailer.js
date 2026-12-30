@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
-import { mergeRecipients } from "./formRecipients";
+import { practiceRun } from "./formPractice";
+import { ALERT_RECIPIENTS, mergeRecipients } from "./formRecipients";
 import { buildTrackingEmailHtml, buildTrackingEmailText } from "./serverTracking";
 
 let transporter;
@@ -10,6 +11,13 @@ function getTransporter() {
     throw new Error(
       "SMTP_HOST/SMTP_USER/SMTP_PASS are not set. Add them to .env before submitting forms."
     );
+  }
+
+  // A practice run writes its emails but sends none.
+  const run = practiceRun();
+  if (run) {
+    run.emails += 1;
+    return nodemailer.createTransport({ jsonTransport: true });
   }
 
   if (!transporter) {
@@ -28,6 +36,11 @@ function getTransporter() {
   }
 
   return transporter;
+}
+
+/** Signs in to the mail server without sending anything. Throws when that fails. */
+export async function checkMailServer() {
+  await getTransporter().verify();
 }
 
 function escapeHtml(value = "") {
@@ -52,7 +65,8 @@ function renderRow([key, value]) {
 
 // `to` is the form's own list (recipientsFor in formRecipients.js). MAIL_TO
 // from .env and NOTIFICATION_RECIPIENT are added to it, never replaced by it,
-// so a form's list only ever adds people.
+// so a form's list only ever adds people. The answer lists any address the mail
+// server refused (`rejected`).
 export async function sendFormNotification({ subject, fields, tracking, to, replyTo, attachments = [] }) {
   const recipients = mergeRecipients(to, process.env.MAIL_TO, NOTIFICATION_RECIPIENT);
   const from = process.env.MAIL_FROM || process.env.SMTP_USER;
@@ -65,7 +79,7 @@ export async function sendFormNotification({ subject, fields, tracking, to, repl
     : "";
   const trackingText = tracking ? `\n\nVisitor & Campaign Tracking\n${buildTrackingEmailText(tracking)}` : "";
 
-  await getTransporter().sendMail({
+  return getTransporter().sendMail({
     from,
     to: recipients,
     replyTo,
@@ -96,6 +110,36 @@ export async function sendUserAcknowledgement({ to, name, subject, intro }) {
         <p>Regards,<br/>Team Inkarp</p>
       </div>
     `,
+  });
+}
+
+/**
+ * Alerts and reports about the website itself, to ALERT_RECIPIENTS only.
+ * `parts`: sentences, and tables as { title, head, rows }.
+ */
+export async function sendOfficeEmail({ subject, parts }) {
+  const cell = (tag, value) =>
+    `<${tag} style="padding:6px 12px;border:1px solid #e6e6e6;text-align:left;vertical-align:top;white-space:pre-wrap;">${escapeHtml(value)}</${tag}>`;
+  const row = (tag, values) => `<tr>${values.map((value) => cell(tag, value)).join("")}</tr>`;
+
+  await getTransporter().sendMail({
+    from: process.env.MAIL_FROM || process.env.SMTP_USER,
+    to: ALERT_RECIPIENTS,
+    subject,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222;max-width:760px;">${parts
+      .map((part) =>
+        typeof part === "string"
+          ? `<p>${escapeHtml(part)}</p>`
+          : `<h3 style="font-size:15px;margin:18px 0 8px;">${escapeHtml(part.title)}</h3><table style="border-collapse:collapse;font-size:14px;">${part.head ? row("th", part.head) : ""}${part.rows.map((values) => row("td", values)).join("")}</table>`
+      )
+      .join("")}</div>`,
+    text: parts
+      .map((part) =>
+        typeof part === "string"
+          ? part
+          : [part.title, ...(part.head ? [part.head.join(" | ")] : []), ...part.rows.map((values) => values.join(part.head ? " | " : ": "))].join("\n")
+      )
+      .join("\n\n"),
   });
 }
 

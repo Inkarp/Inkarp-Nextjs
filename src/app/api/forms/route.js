@@ -1,13 +1,12 @@
-import { CHATBOT_ENQUIRY_TYPES, CHATBOT_FIELDS, CHATBOT_WORKFLOW_LEAD_FIELDS } from "@/data/chatbotConfig";
 import { getDb } from "@/lib/mongodb";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import { recipientsFor } from "@/lib/formRecipients";
-import { sendFormNotification, sendUserAcknowledgement } from "@/lib/mailer";
+import { notifyTeam, reportFormProblem, thankVisitor } from "@/lib/formAlerts";
+import { withPractice } from "@/lib/formPractice";
+import { FORM_LABELS, REQUIRED_FIELDS } from "@/lib/formTypes";
 import { normalizeTracking, omitTrackingFields } from "@/lib/serverTracking";
 import {
   isValidEmail,
-  PRODUCT_ENQUIRY_FIELDS,
-  QUOTE_REQUEST_FIELDS,
   validateProductEnquiry,
   validateQuoteRequest,
 } from "@/lib/formValidation";
@@ -15,73 +14,6 @@ import {
 // Phone-style fields across the forms. Only a digit count is checked, so
 // international numbers in any format still go through.
 const PHONE_FIELDS = ["phone", "contact", "contactNumber", "mobileNumber"];
-
-// Product-page "pick something, then send it to Inkarp" tools. They all
-// share the same required fields (name/email/configuration), so they're
-// declared together rather than repeated across the maps below. Who gets each
-// form's email is in src/lib/formRecipients.js.
-const PRODUCT_TOOL_LABELS = {
-  "setup-configurator": "Setup configurator submission",
-  "scenario-picker": "Scenario planner submission",
-  "readiness-checklist": "Installation readiness checklist",
-  "workflow-score": "Workflow score submission",
-  "suitability-check": "Suitability checker submission",
-  "fit-quiz": "Fit quiz submission",
-  "config-wizard": "Configuration wizard submission",
-  "roi-calculator": "ROI calculator submission",
-  "solvent-calculator": "Solvent recovery calculator submission",
-  "metric-calculator": "Product calculator submission",
-};
-
-// The enquiry forms inside Ask Dexter. Their fields are listed once, in
-// chatbotConfig.js, so the chat and this check always ask for the same ones.
-const requiredNames = (fields) => fields.filter((field) => field.required).map((field) => field.name);
-const CHAT_REQUIRED_FIELDS = {
-  ...Object.fromEntries(
-    CHATBOT_ENQUIRY_TYPES.map(({ category, formType }) => [formType, requiredNames(CHATBOT_FIELDS[category])])
-  ),
-  "chat-finder": requiredNames(CHATBOT_WORKFLOW_LEAD_FIELDS),
-};
-
-const FORM_LABELS = {
-  contact: "Contact form",
-  service: "Service & installation request",
-  "demo-booking": "Product quote request",
-  "quote-basket": "Multi-product quote request",
-  webinar: "Webinar registration",
-  catalyst: "CATALYSTCue physical copy request",
-  feedback: "Product profile feedback",
-  "blog-comment": "Blog comment",
-  "product-search-no-results": "Product search no-result request",
-  "chat-product": "Chat product enquiry",
-  "chat-service": "Chat service request",
-  "chat-quote": "Chat quote request",
-  "chat-expert": "Chat talk-to-expert request",
-  "chat-finder": "Chat product finder enquiry",
-  ...PRODUCT_TOOL_LABELS,
-};
-
-const REQUIRED_FIELDS = {
-  contact: ["name", "email", "phone", "inquiryType", "state", "city", "jobTitle", "department"],
-  service: [
-    "customerName", "companyName", "designation", "department", "contactNumber", "email",
-    "country", "state", "city", "instrumentName", "selectedModel", "serialNumber",
-    "purchaseDate",
-  ],
-  webinar: ["name", "email", "contact", "companyName", "department", "designation", "country", "state", "city"],
-  catalyst: ["name", "email", "institutionName", "mobileNumber"],
-  feedback: ["name", "email", "interests"],
-  "blog-comment": ["name", "email", "message"],
-  "product-search-no-results": ["searchQuery", "name", "email", "phone"],
-  ...Object.fromEntries(
-    Object.keys(PRODUCT_TOOL_LABELS).map((formType) => [formType, ["name", "email", "configuration"]])
-  ),
-  ...CHAT_REQUIRED_FIELDS,
-  // The product enquiry form collects a full set of buyer details.
-  "demo-booking": PRODUCT_ENQUIRY_FIELDS,
-  // Items are validated separately against the live catalogue.
-  "quote-basket": QUOTE_REQUEST_FIELDS,
-};
 
 function validate(formType, fields) {
   const required = REQUIRED_FIELDS[formType] || [];
@@ -145,7 +77,7 @@ function acknowledgementFor(formType) {
 // A person rarely sends more than a few forms in ten minutes; a bot sends hundreds.
 const isRateLimited = createRateLimiter({ windowMs: 10 * 60_000, max: 8 });
 
-export async function POST(request) {
+export const POST = withPractice(async function POST(request) {
   if (isRateLimited(request)) return tooManySubmissions();
   const body = await request.json().catch(() => null);
 
@@ -242,39 +174,30 @@ export async function POST(request) {
       .join(String.fromCharCode(10));
   }
 
+  const form = submission.formLabel;
   let saved = false;
-  let notificationSent = false;
 
   try {
     const db = await getDb();
     await db.collection("formSubmissions").insertOne(submission);
     saved = true;
   } catch (error) {
-    console.error("[forms] failed to save submission:", error.message);
+    reportFormProblem({ form, step: "database", error, visitor: submission });
   }
 
-  try {
-    await sendFormNotification({
-      subject: `New ${FORM_LABELS[formType] ?? formType} submission`,
-      fields: submission,
-      tracking,
-      replyTo: fields.email,
-      to: recipientsFor(formType),
-    });
-    notificationSent = true;
-  } catch (error) {
-    console.error("[forms] failed to send notification email:", error.message);
-  }
+  const notificationSent = await notifyTeam(form, {
+    subject: `New ${form} submission`,
+    fields: submission,
+    tracking,
+    replyTo: fields.email,
+    to: recipientsFor(formType),
+  });
 
-  try {
-    await sendUserAcknowledgement({
-      to: fields.email,
-      name: fields.name || fields.customerName,
-      intro: acknowledgementFor(formType),
-    });
-  } catch (error) {
-    console.error("[forms] failed to send acknowledgement email:", error.message);
-  }
+  await thankVisitor(form, {
+    to: fields.email,
+    name: fields.name || fields.customerName,
+    intro: acknowledgementFor(formType),
+  });
 
   if (!saved && !notificationSent) {
     return Response.json(
@@ -284,4 +207,4 @@ export async function POST(request) {
   }
 
   return Response.json({ success: true, saved, notificationSent });
-}
+});

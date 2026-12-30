@@ -1,4 +1,5 @@
 import { MongoClient } from "mongodb";
+import { practiceDb, practiceRun } from "./formPractice";
 
 // Cached across hot-reloads/serverless invocations so we don't open a new
 // connection per request — the standard pattern for Mongo in Next.js.
@@ -30,5 +31,7 @@ function getClientPromise() {
 
 export async function getDb() {
   const client = await getClientPromise();
-  return client.db(process.env.MONGODB_DB || "inkarp");
+  const db = client.db(process.env.MONGODB_DB || "inkarp");
+  const run = practiceRun();
+  return run ? practiceDb(db, run) : db;
 }

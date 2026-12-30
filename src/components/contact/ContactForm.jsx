@@ -17,6 +17,7 @@ import { gmailComposeHref } from "@/data/siteConfig";
 import { pushEvent } from "@/lib/analytics";
 import { collectTracking } from "@/lib/browserTracking";
 import { isValidEmail, isValidIndianPhone } from "@/lib/formValidation";
+import { postForm } from "@/lib/postForm";
 import DexterFormBuddy from "@/components/dexter/DexterFormBuddy";
 
 const inputClass =
@@ -249,7 +250,7 @@ export default function ContactForm({ department, onDepartmentChange }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/forms", {
+      const response = await postForm("/api/forms", {
         body: JSON.stringify({
           formType: "contact",
           ...formData,

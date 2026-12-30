@@ -21,7 +21,7 @@ const ANNIVERSARY_VIDEO = "/assets/41-anniversary-animation.mp4";
 // hero before it, was removed on 2026-11-27.)
 // 720p for every screen: the box is never wider than about 610px.
 const WORKFLOW_WHEEL_VIDEO = "/assets/home/inkarp-workflow-wheel-720.mp4";
-const ANALYTICA_EXPO_VIDEO = "/assets/home/analytica-lab-india-2026.mp4";
+const ANALYTICA_EXPO_VIDEO = "/assets/home/analytica-lab-india-sep-2026.mp4";
 const LAB_IMAGE = "/assets/home/inkarp-lab-hero-generated.png";
 // The dedicated stall photo — same asset the home events row uses for this
 // event's card — rather than the wider Event1.jpeg shared with the campaign strip.

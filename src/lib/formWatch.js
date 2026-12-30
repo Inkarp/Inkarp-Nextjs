@@ -1,4 +1,5 @@
 import { finderObjectives, finderRoles } from "@/data/solutionFinder";
+import { hashOtp } from "./catalogueDownload";
 import { istTime, lastFailure, reasonFrom, reportFormProblem, sendAlerts, sendKeptEmails } from "./formAlerts";
 import { PRACTICE_HEADER } from "./formPractice";
 import { ALERT_RECIPIENTS } from "./formRecipients";
@@ -39,9 +40,9 @@ const attempt = async (failing, name, check) => {
 
 async function look() {
   const failing = {};
-  const secret = process.env.CATALOGUE_DOWNLOAD_SECRET ?? "";
-  if (secret.length < 32) failing.settings = new Error("CATALOGUE_DOWNLOAD_SECRET is not set: catalogue downloads can't work.");
   await Promise.all([
+    // Signs a code the way a catalogue download does, which fails without a usable key.
+    attempt(failing, "settings", () => hashOtp({ otp: "000000", requestId: "check", email: "check" })),
     // Writes, because a full database still answers but saves nothing.
     attempt(failing, "database", async () => {
       const db = await getDb();

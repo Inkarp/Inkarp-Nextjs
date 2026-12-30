@@ -250,7 +250,7 @@ export default function DexterChat({ onFallback, askRequest, onAskUsed }) {
   }, [askRequest]);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col" data-keep-page={messages.length ? "" : undefined}>
       <div className="min-h-[300px] flex-1 space-y-3 overflow-y-auto px-1 py-2" ref={scrollRef}>
         {messages.length === 0 ? (
           <div className="space-y-3">

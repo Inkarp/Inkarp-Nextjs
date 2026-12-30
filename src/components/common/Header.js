@@ -253,6 +253,8 @@ export default function Header() {
         }
 
         document.documentElement.style.setProperty("--header-offset", `${visibleHeight}px`);
+        // The product filters hide and show along with the header on small screens.
+        document.documentElement.toggleAttribute("data-header-hidden", !shouldShowHeader);
       });
     };
 

@@ -76,7 +76,7 @@ export default function FinderAnalysisPage() {
   const progressPercent = Math.min(12 + (activeStage / stages.length) * 88, 100);
 
   return (
-    <main className="solution-loading-screen flex min-h-[calc(100vh-80px)] items-center justify-center overflow-hidden px-5 py-16 text-white" data-scroll-skip>
+    <main className="solution-loading-screen flex min-h-[calc(100vh-80px)] items-center justify-center overflow-hidden px-5 py-16 text-white" data-keep-page data-scroll-skip>
       <div aria-hidden="true" className="solution-loading-grid absolute inset-0" />
       <div aria-hidden="true" className="absolute left-[12%] top-[18%] size-72 rounded-full bg-fuchsia-600/20 blur-[100px]" />
       <div aria-hidden="true" className="absolute bottom-[10%] right-[10%] size-80 rounded-full bg-cyan-500/15 blur-[110px]" />

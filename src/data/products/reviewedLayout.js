@@ -5,8 +5,8 @@
 // - the method comparison with its heading on the left and one row per
 //   parameter on the right, the columns side by side.
 // Every other product page keeps the stats bar, the 1180px Product information
-// and the comparison table. The reviewed workflow (a compact scroll stage) and
-// FAQ (heading, search and categories on the left) are on every product page.
+// and the comparison table. The reviewed FAQ (heading, search and categories on
+// the left) is on every product page.
 // Add a slug here to move another page to this layout.
 const REVIEWED_LAYOUT = new Set(["hei-vap-core-rotary-evaporator"]);
 

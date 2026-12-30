@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FiChevronDown, FiSearch, FiX } from "react-icons/fi";
 import { SHOWN_PARAM } from "@/components/products/ProductResultsGrid";
@@ -83,10 +83,10 @@ function FilterDropdown({
     : options;
 
   return (
-    <div className="relative min-w-[min(100%,15rem)] flex-1">
+    <div className="min-w-0 flex-1 sm:relative sm:min-w-[min(100%,15rem)]">
       <button
         aria-expanded={isOpen}
-        className="flex h-11 w-full items-center justify-between gap-3 border border-line-light bg-white px-4 text-left text-sm text-ink-soft transition hover:border-red focus:outline-none focus:ring-2 focus:ring-red/20"
+        className="flex h-11 w-full items-center justify-between gap-1 border border-line-light bg-white px-2 text-left sm:gap-3 sm:px-4 text-sm text-ink-soft transition hover:border-red focus:outline-none focus:ring-2 focus:ring-red/20"
         onClick={onToggleOpen}
         type="button"
       >
@@ -94,7 +94,10 @@ function FilterDropdown({
           <span className="block text-[10px] font-bold uppercase tracking-wide text-ink-soft">
             {label}
           </span>
-          <span className="block truncate font-semibold">{buttonLabel}</span>
+          <span className="block truncate text-xs font-semibold sm:hidden">
+            {selectedValues.length ? buttonLabel : "All"}
+          </span>
+          <span className="hidden truncate font-semibold sm:block">{buttonLabel}</span>
         </span>
         <FiChevronDown
           className={`shrink-0 text-ink-soft transition ${isOpen ? "rotate-180" : ""}`}
@@ -102,7 +105,7 @@ function FilterDropdown({
       </button>
 
       {isOpen ? (
-        <div className="absolute right-0 z-30 mt-2 w-full min-w-72 border border-line-light bg-white p-2 shadow-xl shadow-zinc-900/10">
+        <div className="absolute inset-x-0 z-30 mt-2 border sm:left-auto sm:w-full sm:min-w-72 border-line-light bg-white p-2 shadow-xl shadow-zinc-900/10">
           {selectedValues.length > 0 ? (
             <div className="mb-2 flex items-center justify-between gap-3 border-b border-line-light pb-2">
               <span className="text-xs font-semibold text-ink-soft">
@@ -177,12 +180,12 @@ export default function ProductFilterForm({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(query);
-  const [isBrandOpen, setIsBrandOpen] = useState(false);
+  // The one filter list that is open: "application", "industry", "brand" or none.
+  const [openFilter, setOpenFilter] = useState("");
   const [brandSearch, setBrandSearch] = useState("");
-  const [isIndustryOpen, setIsIndustryOpen] = useState(false);
   const [industrySearch, setIndustrySearch] = useState("");
-  const [isApplicationOpen, setIsApplicationOpen] = useState(false);
   const [applicationSearch, setApplicationSearch] = useState("");
+  const formRef = useRef(null);
   const [isPending, startTransition] = useTransition();
   const [isNavigating, setIsNavigating] = useState(false);
   const trimmedSearch = search.trim();
@@ -215,6 +218,24 @@ export default function ProductFilterForm({
 
     return () => window.clearTimeout(timeout);
   }, [searchParams]);
+
+  const showFilter = (name) => {
+    setOpenFilter(name);
+    setApplicationSearch("");
+    setIndustrySearch("");
+    setBrandSearch("");
+  };
+  const toggleFilter = (name) => showFilter(openFilter === name ? "" : name);
+
+  // A touch or click anywhere else on the page closes the open list.
+  useEffect(() => {
+    if (!openFilter) return undefined;
+    const close = (event) => {
+      if (!formRef.current?.contains(event.target)) setOpenFilter("");
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [openFilter]);
 
   const showSearchButton = trimmedSearch.length >= 2;
   const canSubmitSearch = trimmedSearch.length === 0 || trimmedSearch.length >= 2;
@@ -394,15 +415,15 @@ export default function ProductFilterForm({
   };
 
   return (
-    <form action="/products" className="relative" onSubmit={handleSubmit} role="search">
-      <div className="flex flex-col gap-3">
+    <form action="/products" className="relative" onSubmit={handleSubmit} ref={formRef} role="search">
+      <div className="flex flex-col gap-2 sm:gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <div className="relative flex min-w-0 flex-1 items-center">
             <FiSearch className="pointer-events-none absolute left-5 text-lg text-ink-soft" />
             <input
               aria-label="Search products"
               autoComplete="off"
-              className="h-14 w-full border border-line-light bg-white pl-12 pr-11 text-base text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-red focus:ring-2 focus:ring-red/20 lg:h-16"
+              className="h-12 w-full border border-line-light bg-white pl-12 pr-11 text-base text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-red focus:ring-2 focus:ring-red/20 sm:h-14 lg:h-16"
               name="q"
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search products, brands, applications..."
@@ -422,8 +443,8 @@ export default function ProductFilterForm({
           </div>
 
           <button
-            className={`shrink-0 overflow-hidden whitespace-nowrap border border-red bg-red text-sm font-semibold text-white transition-all duration-300 ease-out hover:bg-transparent hover:text-red disabled:cursor-not-allowed disabled:opacity-40 lg:text-base ${
-              showSearchButton ? "h-14 max-w-[180px] px-7 opacity-100 lg:h-16 lg:px-10" : "h-14 max-w-0 px-0 opacity-0 lg:h-16"
+            className={`shrink-0 overflow-hidden whitespace-nowrap border-red bg-red text-sm font-semibold text-white transition-all duration-300 ease-out hover:bg-transparent hover:text-red disabled:cursor-not-allowed disabled:opacity-40 lg:text-base ${
+              showSearchButton ? "h-12 max-w-[180px] border px-5 opacity-100 sm:h-14 sm:px-7 lg:h-16 lg:px-10" : "-ml-2 h-12 max-w-0 px-0 opacity-0 sm:h-14 lg:h-16"
             }`}
             disabled={!showSearchButton}
             type="submit"
@@ -432,23 +453,17 @@ export default function ProductFilterForm({
           </button>
         </div>
 
-        <div className="flex w-full flex-wrap items-center gap-2">
+        {/* Phones: the three filters share one row, each list as wide as the bar. */}
+        <div className="relative grid w-full grid-cols-[1.25fr_1fr_1fr] items-center gap-2 sm:flex sm:flex-wrap">
           <FilterDropdown
             allLabel="All applications"
-            isOpen={isApplicationOpen}
+            isOpen={openFilter === "application"}
             label="Application"
             noMatchLabel={`No applications match "${applicationSearch}"`}
             onClear={handleApplicationClear}
             onOptionToggle={handleApplicationToggle}
             onSearchChange={setApplicationSearch}
-            onToggleOpen={() =>
-              setIsApplicationOpen((isOpen) => {
-                if (isOpen) {
-                  setApplicationSearch("");
-                }
-                return !isOpen;
-              })
-            }
+            onToggleOpen={() => toggleFilter("application")}
             options={applicationOptions}
             searchPlaceholder="Search application..."
             searchValue={applicationSearch}
@@ -457,20 +472,13 @@ export default function ProductFilterForm({
 
           <FilterDropdown
             allLabel="All industries"
-            isOpen={isIndustryOpen}
+            isOpen={openFilter === "industry"}
             label="Industry"
             noMatchLabel={`No industries match "${industrySearch}"`}
             onClear={handleIndustryClear}
             onOptionToggle={handleIndustryToggle}
             onSearchChange={setIndustrySearch}
-            onToggleOpen={() =>
-              setIsIndustryOpen((isOpen) => {
-                if (isOpen) {
-                  setIndustrySearch("");
-                }
-                return !isOpen;
-              })
-            }
+            onToggleOpen={() => toggleFilter("industry")}
             options={industryOptions}
             searchPlaceholder="Search industry..."
             searchValue={industrySearch}
@@ -479,20 +487,13 @@ export default function ProductFilterForm({
 
           <FilterDropdown
             allLabel="All brands"
-            isOpen={isBrandOpen}
+            isOpen={openFilter === "brand"}
             label="Brand"
             noMatchLabel={`No brands match "${brandSearch}"`}
             onClear={handleBrandClear}
             onOptionToggle={handleBrandToggle}
             onSearchChange={setBrandSearch}
-            onToggleOpen={() =>
-              setIsBrandOpen((isOpen) => {
-                if (isOpen) {
-                  setBrandSearch("");
-                }
-                return !isOpen;
-              })
-            }
+            onToggleOpen={() => toggleFilter("brand")}
             options={brandOptions}
             searchPlaceholder="Search brand..."
             searchValue={brandSearch}
@@ -501,7 +502,7 @@ export default function ProductFilterForm({
 
           {hasActiveFilters ? (
             <Link
-              className="inline-flex h-9 items-center px-2.5 text-xs font-medium text-ink-soft transition hover:text-red"
+              className="hidden h-9 items-center px-2.5 text-xs font-medium text-ink-soft transition hover:text-red sm:inline-flex"
               href="/products"
               onClick={() => setIsNavigating(true)}
             >
@@ -509,7 +510,7 @@ export default function ProductFilterForm({
             </Link>
           ) : null}
 
-          <div className="shrink-0 border border-red bg-red px-3 py-2 text-xs font-bold text-white">
+          <div className="hidden shrink-0 border border-red bg-red px-3 py-2 text-xs font-bold text-white sm:block">
             {isLoading
               ? "Loading..."
               : `${productCount}${hasActiveFilters ? "" : `/${totalCount}`} results`}
@@ -519,6 +520,9 @@ export default function ProductFilterForm({
 
       {hasActiveFilters ? (
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+          <span className="font-bold text-red sm:hidden">
+            {isLoading ? "Loading..." : `${productCount} results`}
+          </span>
           {hasActiveSearch ? (
             <span>
               Showing matches for{" "}

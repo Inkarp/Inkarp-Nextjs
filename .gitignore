@@ -68,3 +68,9 @@ next-env.d.ts
 # Side builds (NEXT_DIST_DIR) for verification. Ignored so Tailwind never
 # scans their binary caches for class names, which breaks globals.css.
 .next-check
+# The live server's two build folders, the name of the one it runs, and the
+# packages it keeps aside during a deploy.
+/.next-a/
+/.next-b/
+/.next-live
+/.next-packages/

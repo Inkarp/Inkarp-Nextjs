@@ -2,7 +2,7 @@
 import { Fragment } from 'react';
 import StatsBar from './sections/StatsBar';
 import ProductInfoTabs from './sections/ProductInfoTabs';
-import WorkflowStage from './sections/WorkflowStage';
+import EvaporationWorkflow from './sections/EvaporationWorkflow';
 import OrbitVisualizer from './sections/OrbitVisualizer';
 import DistillationSimulator from './sections/DistillationSimulator';
 import SolventCalculator from './sections/SolventCalculator';
@@ -34,7 +34,7 @@ import ProductEngagementPopups from './ProductEngagementPopups';
 import RecTag from '@/components/home/RecTag';
 
 
-// Every product page has the Hei-VAP Core workflow (the compact scroll stage)
+// Every product page has the workflow steps beside the live drawing
 // and FAQ (heading, search and categories on the left, questions on the right).
 // `reviewedLayout` (data/products/reviewedLayout.js, Hei-VAP Core only) adds:
 // no stats bar (the route shows the figures in the hero), a full-width Product
@@ -70,7 +70,7 @@ export default function UniversalProductPage({ product, workflowSection: provide
     },
     workflowSection?.steps?.length > 0 && {
       key: 'workflow',
-      node: <WorkflowStage compact diagram={workflowDiagram} metrics={performanceSection?.metrics} section={workflowSection} />,
+      node: <EvaporationWorkflow diagram={workflowDiagram} section={workflowSection} metrics={performanceSection?.metrics} />,
     },
     product.orbitVisualizer && {
       key: 'orbit-visualizer',

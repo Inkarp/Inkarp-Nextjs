@@ -230,7 +230,7 @@ export default function SolutionFinderWizard({ initialAnswers = {} }) {
   };
 
   return (
-    <div className="solution-wizard overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.96] shadow-[0_35px_120px_rgba(0,0,0,0.55),0_0_80px_rgba(37,211,255,0.06)] backdrop-blur-xl">
+    <div className="solution-wizard overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.96] shadow-[0_35px_120px_rgba(0,0,0,0.55),0_0_80px_rgba(37,211,255,0.06)] backdrop-blur-xl" data-keep-page>
       <div className="h-1.5 bg-[linear-gradient(90deg,#be0010,#ff375f_38%,#42d9ff_72%,#725cff)]" />
       <div className="grid border-b border-line-light bg-parchment-alt sm:grid-cols-4">
         {STEPS.map((item, index) => {

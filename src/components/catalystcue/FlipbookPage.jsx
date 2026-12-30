@@ -542,6 +542,7 @@ export default function FlipbookPage({ file, title }) {
   const content = (
     <main
       className="fixed inset-0 z-[9999] flex flex-col bg-navy text-parchment"
+      data-keep-page
       data-page-busy={bookOpen || fallbackMode ? undefined : ""}
       id="flipbook-page"
       style={{

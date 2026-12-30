@@ -50,10 +50,83 @@ env:
       echo "No passwords file on the server (.env.production). Add the ENV_FILE secret in GitHub (Settings > Secrets and variables > Actions), then re-run this deploy."
       exit 1
     fi
+
+    # The packages the running version uses are kept aside (as links, so this
+    # is quick and takes no space) and put back if this deploy fails. Otherwise
+    # a later restart would run the old version on the new packages.
+    rm -rf .next-packages
+    if [ -d node_modules ]; then
+      cp -al node_modules .next-packages
+      rm -f .next-packages/.package-lock.json
+    fi
+    put_back() {
+      if [ "$1" != 0 ] && [ -d .next-packages ]; then
+        rm -rf node_modules
+        mv .next-packages node_modules
+        echo "Put back the packages of the running version."
+      fi
+    }
+    trap 'put_back $?' EXIT
     npm install
-    npm run build
+
+    # Two build folders take turns. The new version is built beside the running
+    # one, tried out, and only then put live, so visitors never meet a
+    # half-built site and a failed build changes nothing for them.
+    # .next-live names the folder that is live (next.config.mjs reads it).
+    live=$(cat .next-live 2>/dev/null || echo .next)
+    if [ "$live" = .next-a ]; then new=.next-b; else new=.next-a; fi
+    rm -rf "$new"
+    NEXT_DIST_DIR=$new npm run build
+
+    # Pages opened before this deploy still ask for their own style and script
+    # files, so those stay available beside the new ones for one more version.
+    (cd "$new/static" && find . -type f) > "$new/own-files.txt"
+    if [ -d "$live/static" ]; then
+      [ -f "$live/own-files.txt" ] || (cd "$live/static" && find . -type f) > "$live/own-files.txt"
+      tar -C "$live/static" -cf - -T - < "$live/own-files.txt" | tar -C "$new/static" -xf -
+    fi
+
+    # Try the new version out on a port only this server can reach. It ends by
+    # itself after 3 minutes, should this script be cut off.
+    trial=http://127.0.0.1:3987
+    version=$(git rev-parse --short HEAD)
+    NEXT_DIST_DIR=$new timeout -k 10 180 node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3987 > "$new/trial.log" 2>&1 &
+    trial_pid=$!
+    works=false
+    for try in $(seq 40); do
+      sleep 1
+      if curl -s --max-time 5 "$trial/api/version" | grep -q "\"$version\""; then works=true; break; fi
+    done
+    if [ "$works" = true ]; then
+      style=$(curl -s --max-time 20 "$trial/" | grep -o '/_next/static/[^"]*\.css' | head -n 1)
+      for page in / /products /products/hei-vap-core-rotary-evaporator /contact-us "${style:-/no-style-file}"; do
+        code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$trial$page" || true)
+        echo "Trial run: $code $page"
+        [ "$code" = 200 ] || works=false
+      done
+    fi
+    kill "$trial_pid" 2>/dev/null || true
+    wait "$trial_pid" 2>/dev/null || true
+    if [ "$works" != true ]; then
+      tail -n 30 "$new/trial.log"
+      echo "The new version did not run properly. The site stays on the version before it."
+      exit 1
+    fi
+
+    # Pictures already resized for visitors move along to the new version.
+    if [ -d "$live/cache/images" ]; then
+      rm -rf "$new/cache/images"
+      mkdir -p "$new/cache"
+      mv "$live/cache/images" "$new/cache/images"
+    fi
+    trap - EXIT
+    rm -rf .next-packages
+    echo "$new" > .next-live
     pm2 restart inkarp-next || pm2 start npm --name "inkarp-next" -- run start
     pm2 save
+    echo "Version $version is live, from $new."
+    # The single folder used before 30 Dec 2026, once two newer builds exist.
+    if [ "$live" != .next ]; then rm -rf .next; fi
   # Sets `reachable` to true or false; never fails the job by itself.
   PORT_CHECK: |
     reachable=false

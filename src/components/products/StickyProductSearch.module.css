@@ -1,0 +1,24 @@
+/* The search and filters of /products: they hold under the header while the
+   products pass beneath them. */
+
+.bar {
+  position: sticky;
+  top: var(--header-offset, 124px);
+  transition: top 300ms ease-out;
+}
+
+/* Phones and tablets: they leave the screen to the products on the way down,
+   and come back with the header after a short scroll up. Out of sight means
+   holding just above the screen, so the bar still passes by at its own place
+   in the page. It stays while it is in use. */
+@media (max-width: 1023px) {
+  :global(html[data-header-hidden]) .bar:not(:focus-within, :has([aria-expanded="true"])) {
+    top: calc(-1 * var(--bar-height, 340px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

@@ -7,12 +7,14 @@ import { MdOutlineErrorOutline } from"react-icons/md";
 import DexterFigure from "@/components/dexter/DexterFigure";
 import { DEXTER_PLACES } from "@/data/dexter";
 import { siteConfig, whatsappEnquiryHref } from "@/data/siteConfig";
+import { recoverFromOldVersion } from "@/lib/siteUpdate";
 
 const outline = "inline-flex items-center gap-2 border border-line-light bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-red hover:text-red";
 
 export default function Error({ error, reset }) {
   useEffect(() => {
     console.error(error);
+    recoverFromOldVersion();
   }, [error]);
 
   if (DEXTER_PLACES.errorPage) {

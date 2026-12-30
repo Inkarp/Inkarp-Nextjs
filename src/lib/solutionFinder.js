@@ -7,8 +7,8 @@ import {
   finderRoles,
   finderTimelines,
   industryNameToSlug,
-  solutionFinderInstitutions,
 } from "@/data/solutionFinder";
+import { solutionFinderInstitutions } from "@/data/finderInstitutions";
 import { typedInstitution } from "@/lib/finderInstitution";
 
 export const FINDER_VERSION = 1;
@@ -188,10 +188,15 @@ export function findSeedInstitution(id) {
   return solutionFinderInstitutions.find((institution) => institution.id === id) ?? null;
 }
 
+/** A name as we compare it: "Dr. Reddy's" and "dr reddys" are the same. */
+export function institutionKey(name) {
+  return normalizeFinderText(String(name ?? "").replace(/['\u2018\u2019]/g, ""));
+}
+
 export function findSeedInstitutionByName(name) {
-  const wanted = normalizeFinderText(name);
+  const wanted = institutionKey(name);
   return solutionFinderInstitutions.find((institution) =>
-    [institution.name, institution.shortName].some((known) => normalizeFinderText(known) === wanted)
+    [institution.name, institution.shortName, ...institution.aliases].some((known) => institutionKey(known) === wanted)
   ) ?? null;
 }
 

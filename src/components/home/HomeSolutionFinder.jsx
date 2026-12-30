@@ -180,7 +180,7 @@ export default function HomeSolutionFinder() {
         .then((data) => { setResults(data.results ?? []); setResultsOpen(true); })
         .catch((error) => { if (error?.name !== "AbortError") setResults([]); })
         .finally(() => setSearching(false));
-    }, 250);
+    }, 150);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [institution, query]);
 

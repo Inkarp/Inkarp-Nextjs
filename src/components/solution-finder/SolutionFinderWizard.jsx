@@ -106,7 +106,7 @@ function InstitutionSearch({ value, onChange }) {
         .then((data) => { setResults(data.results ?? []); setOpen(true); })
         .catch((error) => { if (error?.name !== "AbortError") setResults([]); })
         .finally(() => setLoading(false));
-    }, 250);
+    }, 150);
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [query, value]);
 

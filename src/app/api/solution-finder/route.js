@@ -52,11 +52,12 @@ function knownOffline(name) {
   return findSeedInstitutionByName(name) ?? visitorInstitution(name);
 }
 
-// Typed names wait here for the team. They are not suggested to other
-// visitors, so a typing mistake or a joke never shows up on the site.
+// A typed name is suggested to later visitors (searchInstitutions). To take one
+// off the suggestions, change its status here to anything but "pending": it
+// stays off, however often it is typed again.
 async function noteTypedInstitution(db, { name, normalizedName }, now) {
   await db.collection("institutionRequests").updateOne(
-    { normalizedName, status: "pending" },
+    { normalizedName },
     {
       $setOnInsert: { name, normalizedName, status: "pending", createdAt: now },
       $set: { lastUsedAt: now },

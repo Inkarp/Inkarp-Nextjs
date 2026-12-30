@@ -99,10 +99,6 @@ export default function NewYearCelebration({ campaign }) {
         </div>
 
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>
-            <span className={styles.byTeam}>Team Inkarp</span>
-            <span className={styles.byDexter}>Dr. Dexter</span> wishes you {isAdvance ? "an" : "a"}
-          </p>
           <p className={styles.title}>
             {title} <span className={styles.year}>{year}</span>
           </p>

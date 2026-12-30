@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
 import { FiArrowRight, FiCalendar, FiX } from "react-icons/fi";
-import { brandStyle, calendarUrl } from "./webinarView";
+import { brandStyle } from "./webinarView";
 import WebinarTopicIcon from "./WebinarTopicIcon";
 import styles from "./WebinarDetails.module.css";
 
@@ -67,9 +67,6 @@ export default function WebinarDetails({ item, onClose, onRegister }) {
         <div className={styles.body} dangerouslySetInnerHTML={{ __html: item.webinar.details }} />
         {item.upcoming ? (
           <footer className={styles.foot}>
-            <a className={styles.secondary} href={calendarUrl(item)} rel="noreferrer" target="_blank">
-              Add to calendar
-            </a>
             <button className={styles.primary} onClick={() => onRegister(item)} type="button">
               Register now
               <FiArrowRight aria-hidden="true" />

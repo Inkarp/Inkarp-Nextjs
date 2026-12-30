@@ -9,6 +9,7 @@ import {
   industryNameToSlug,
   solutionFinderInstitutions,
 } from "@/data/solutionFinder";
+import { typedInstitution } from "@/lib/finderInstitution";
 
 export const FINDER_VERSION = 1;
 export const MAX_RECOMMENDATIONS = 12;
@@ -33,12 +34,8 @@ function optionValue(value, options) {
 }
 
 export function sanitizeFinderAnswers(input = {}) {
-  const institution = input.institution && typeof input.institution === "object"
-    ? {
-        id: cleanString(input.institution.id, 100),
-        name: cleanString(input.institution.name, 180),
-      }
-    : null;
+  const named = typedInstitution(input.institution?.name);
+  const institution = named ? { ...named, id: cleanString(input.institution.id, 100) } : null;
 
   const challenges = Array.isArray(input.challenges)
     ? input.challenges
@@ -48,7 +45,7 @@ export function sanitizeFinderAnswers(input = {}) {
     : [];
 
   return {
-    institution: institution?.id && institution?.name ? institution : null,
+    institution,
     role: cleanString(input.role, 100),
     industry: optionValue(input.industry, finderIndustries),
     objective: cleanString(input.objective, 100),
@@ -61,11 +58,12 @@ export function sanitizeFinderAnswers(input = {}) {
   };
 }
 
+// The sector is not on the list: it only sharpens the ranking, and it is not
+// known for an organisation the visitor typed.
 export function validateFinderAnswers(answers) {
   const missing = [];
   if (!answers.institution) missing.push("institution");
   if (!answers.role) missing.push("role");
-  if (!answers.industry) missing.push("industry");
   if (!answers.objective) missing.push("objective");
   return missing;
 }
@@ -188,6 +186,19 @@ export function recommendFinderProducts(answers, limit = MAX_RECOMMENDATIONS) {
 
 export function findSeedInstitution(id) {
   return solutionFinderInstitutions.find((institution) => institution.id === id) ?? null;
+}
+
+export function findSeedInstitutionByName(name) {
+  const wanted = normalizeFinderText(name);
+  return solutionFinderInstitutions.find((institution) =>
+    [institution.name, institution.shortName].some((known) => normalizeFinderText(known) === wanted)
+  ) ?? null;
+}
+
+/** The record for a name that is in none of our lists. */
+export function visitorInstitution(name) {
+  const normalizedName = normalizeFinderText(name) || name.toLowerCase();
+  return { id: `visitor-${normalizedName.replace(/\s+/g, "-").slice(0, 90)}`, name, normalizedName, typed: true };
 }
 
 export function institutionIndustrySlug(institution) {

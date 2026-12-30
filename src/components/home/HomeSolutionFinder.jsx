@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { FiArrowRight, FiArrowUpRight, FiBriefcase, FiCalendar, FiMail, FiMapPin, FiTarget, FiX } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiBriefcase, FiCalendar, FiCheck, FiMail, FiMapPin, FiTarget, FiX } from "react-icons/fi";
 import { HiSparkles } from "react-icons/hi2";
 import FinderOptionCombobox from "@/components/solution-finder/FinderOptionCombobox";
 import { openRegistration, registrations } from "@/data/eventRegistration";
 import { pushEvent } from "@/lib/analytics";
 import { collectTracking } from "@/lib/browserTracking";
+import { typedInstitution } from "@/lib/finderInstitution";
 import { finderPlacement, finderPrefillForPath } from "@/lib/finderPlacement";
 
 const PAYLOAD_KEY = "inkarp:solution-finder-payload";
@@ -41,14 +42,12 @@ function missingFields({ email, institution, objective, role }) {
   return missing;
 }
 
-/** e.g. "Choose your role and interest, and enter your email to continue." */
-function missingMessage(missing, { email, typedInstitution }) {
+/** e.g. "Add your role and interest, and enter your email to continue." */
+function missingMessage(missing, email) {
   const names = missing.filter((field) => field !== "email").map((field) => FIELD_NAMES[field]);
   const parts = [];
-  if (names.length === 1 && missing.includes("institution") && typedInstitution) {
-    parts.push("pick your organisation from the list (or add it as new)");
-  } else if (names.length) {
-    parts.push(`choose your ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]}`);
+  if (names.length) {
+    parts.push(`add your ${names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]}`);
   }
   if (missing.includes("email")) parts.push(email.trim() ? "check your email address" : "enter your email");
   const sentence = parts.join(names.length > 1 ? ", and " : " and ");
@@ -87,7 +86,6 @@ export default function HomeSolutionFinder() {
   const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
   const [resultsOpen, setResultsOpen] = useState(false);
-  const [addingInstitution, setAddingInstitution] = useState(false);
   const [role, setRole] = useState({ label: "", value: "" });
   const [objective, setObjective] = useState(null);
   const [objectiveKey, setObjectiveKey] = useState(0);
@@ -98,6 +96,8 @@ export default function HomeSolutionFinder() {
   const [dialogVisible, setDialogVisible] = useState(false);
   const [stripeInView, setStripeInView] = useState(true);
   const [prefillPath, setPrefillPath] = useState(null);
+  // The list only suggests: a name the visitor types counts as it is.
+  const organisation = institution ?? typedInstitution(query);
 
   // A workflow stage or blog post pre-selects the matching interest until the
   // visitor picks one themselves. Adjusted during render rather than in an
@@ -209,7 +209,7 @@ export default function HomeSolutionFinder() {
   };
 
   const generate = (event, source) => {
-    const missing = missingFields({ email, institution, objective, role });
+    const missing = missingFields({ email, institution: organisation, objective, role });
     if (missing.length) {
       setAttempted(true);
       pushEvent("finder_blocked", { missing: missing.join(","), page: pathname, source });
@@ -224,7 +224,7 @@ export default function HomeSolutionFinder() {
     try {
       window.sessionStorage.setItem(PAYLOAD_KEY, JSON.stringify({
         answers: {
-          institution, role: role.value, objective: objective.value,
+          institution: organisation, role: role.value, objective: objective.value,
           challenges: [], automation: "no-preference", timeline: "exploring", notes: "",
         },
         contactEmail: email.trim().toLowerCase(),
@@ -243,22 +243,6 @@ export default function HomeSolutionFinder() {
     router.push("/solution-finder/analyze");
   };
 
-  const addInstitution = async () => {
-    const name = query.trim();
-    if (name.length < 3) return;
-    setAddingInstitution(true);
-    const response = await fetch("/api/institutions/request", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }),
-    });
-    const data = await response.json().catch(() => ({}));
-    setAddingInstitution(false);
-    if (response.ok && data.institution) {
-      setInstitution(data.institution);
-      setQuery(data.institution.name);
-      setResultsOpen(false);
-    }
-  };
-
   /**
    * One set of fields, laid out either as a single sentence-style row (the
    * stripe, 1280px and up) or as a labelled grid (the dialog). Only one of the
@@ -266,10 +250,10 @@ export default function HomeSolutionFinder() {
    */
   const renderForm = (layout, source) => {
     const inline = layout === "row";
-    const missing = attempted ? missingFields({ email, institution, objective, role }) : [];
-    const message = generateError || (missing.length ? missingMessage(missing, { email, typedInstitution: query.trim() }) : "");
+    const missing = attempted ? missingFields({ email, institution: organisation, objective, role }) : [];
+    const message = generateError || (missing.length ? missingMessage(missing, email) : "");
     const flagged = (field) => (missing.includes(field) ? "rounded-full ring-2 ring-rose-400/90" : "");
-    const showResults = resultsOpen && !institution && query.trim().length >= 2;
+    const showResults = resultsOpen && !institution && organisation && results.length > 0;
 
     // Sentence connectors on the wide stripe, plain labels in the dialog.
     const label = (rowText, gridText) => (inline
@@ -304,30 +288,27 @@ export default function HomeSolutionFinder() {
                 <input
                   aria-autocomplete="list"
                   aria-controls="finder-institution-results"
-                  aria-expanded={showResults}
+                  aria-expanded={Boolean(showResults)}
                   aria-label="Your organisation"
                   autoComplete="off"
                   className={INPUT_CLASS}
                   onChange={(event) => { setQuery(event.target.value); setInstitution(null); setResults([]); setResultsOpen(true); }}
-                  onFocus={() => query.trim().length >= 2 && setResultsOpen(true)}
-                  placeholder="Company, institute or organisation"
+                  onFocus={() => setResultsOpen(true)}
+                  onKeyDown={(event) => { if (event.key === "Enter" || event.key === "Tab") setResultsOpen(false); }}
+                  placeholder="Type your company or institute"
                   role="combobox"
                   value={query}
                 />
-                {searching ? <span className="size-4 animate-spin rounded-full border-2 border-red/20 border-t-red" /> : null}
+                {searching
+                  ? <span className="ml-2 size-4 shrink-0 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  : organisation ? <FiCheck className="ml-2 shrink-0 text-emerald-300" /> : null}
               </div>
               {showResults ? (
                 <div className="absolute left-0 top-[calc(100%+10px)] z-50 max-h-64 w-full min-w-[300px] overflow-auto border border-line-light bg-white p-1 shadow-[0_18px_50px_rgba(15,23,42,0.2)]" id="finder-institution-results" role="listbox">
-                  {results.length ? results.map((item) => (
+                  {results.map((item) => (
                     <button aria-selected="false" className="block w-full px-3 py-2.5 text-left text-sm font-medium text-ink hover:bg-rose-50 hover:text-red" key={item.id} onClick={() => { setInstitution(item); setQuery(item.name); setResultsOpen(false); }} role="option" type="button">{item.name}</button>
-                  )) : !searching ? (
-                    <div className="p-2">
-                      <p className="px-2 py-2 text-sm text-ink-soft">No organisation matches “{query.trim()}”.</p>
-                      <button className="flex w-full items-center gap-2 border-t border-line-light px-2 py-3 text-left text-sm font-bold text-red hover:bg-rose-50" disabled={addingInstitution} onClick={addInstitution} type="button">
-                        {addingInstitution ? <span className="size-4 animate-spin rounded-full border-2 border-red/20 border-t-red" /> : null} Add “{query.trim()}” as a new organisation
-                      </button>
-                    </div>
-                  ) : null}
+                  ))}
+                  <button className="sticky -bottom-1 block w-full border-t border-line-light bg-white px-3 py-3 text-left text-sm font-bold text-red hover:bg-rose-50" onClick={() => setResultsOpen(false)} type="button">Use “{organisation.name}”</button>
                 </div>
               ) : null}
             </div>

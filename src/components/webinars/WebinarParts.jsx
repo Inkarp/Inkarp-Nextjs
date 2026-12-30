@@ -2,8 +2,8 @@
 
 import { useCallback, useState } from "react";
 import Image from "next/image";
-import { FiCalendar, FiClock, FiMinus, FiPlus } from "react-icons/fi";
-import { brandCounts, brandStyle, calendarUrl, countdownTo, daysLeftLabel, groupByMonth } from "./webinarView";
+import { FiClock, FiMinus, FiPlus } from "react-icons/fi";
+import { brandCounts, brandStyle, countdownTo, daysLeftLabel, groupByMonth } from "./webinarView";
 import useNow from "./useNow";
 import RegisterForm from "./RegisterForm";
 import WebinarDetails from "./WebinarDetails";
@@ -91,11 +91,6 @@ function WebinarRow({ item, onDetails, onRegister }) {
           <button className={styles.primary} onClick={() => onRegister(item)} type="button">Register</button>
         ) : null}
         <button className={styles.secondary} onClick={() => onDetails(item)} type="button">Details</button>
-        {item.upcoming ? (
-          <a aria-label={`Add to calendar: ${item.title}`} className={styles.calendar} href={calendarUrl(item)} rel="noreferrer" target="_blank" title="Add to calendar">
-            <FiCalendar aria-hidden="true" />
-          </a>
-        ) : null}
       </div>
     </li>
   );

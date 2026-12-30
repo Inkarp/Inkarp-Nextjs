@@ -127,8 +127,7 @@
   border-top: 1px solid #e5e5e5;
 }
 
-.primary,
-.secondary {
+.primary {
   display: inline-flex;
   gap: 8px;
   align-items: center;
@@ -145,17 +144,8 @@
   background: var(--w-accent);
 }
 
-.secondary {
-  color: var(--w-accent);
-  background: #fff;
-}
-
 .primary:hover {
   filter: brightness(0.9);
-}
-
-.secondary:hover {
-  background: var(--w-tint);
 }
 
 @media (max-width: 560px) {

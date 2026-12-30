@@ -7,9 +7,9 @@ export function buildFinderFallbackGuidance(session) {
     .map((item) => item.product?.name)
     .filter(Boolean);
   const objective = labels.objective?.toLowerCase() || "your selected laboratory workflow";
-  const industry = labels.industry?.toLowerCase() || "your sector";
+  const sector = labels.industry ? ` for ${labels.industry.toLowerCase()}` : "";
   return {
-    summary: `The shortlist below was matched to ${objective} for ${industry}. ${firstProducts.length ? `${firstProducts.join(", ")} rank highest against the information provided.` : "The available products have been ranked against the information provided."} Final capacity, sample compatibility, accessories, and configuration should be confirmed with an Inkarp application specialist.`,
+    summary: `The shortlist below was matched to ${objective}${sector}. ${firstProducts.length ? `${firstProducts.join(", ")} rank highest against the information provided.` : "The available products have been ranked against the information provided."} Final capacity, sample compatibility, accessories, and configuration should be confirmed with an Inkarp application specialist.`,
     priorities: [
       labels.automation ? `Confirm the ${labels.automation.toLowerCase()} requirement` : "Confirm the preferred operating method",
       labels.timeline ? `Plan against the ${labels.timeline.toLowerCase()} purchase timeline` : "Confirm the expected purchase timeline",

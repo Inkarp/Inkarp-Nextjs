@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { collectTracking } from "@/lib/browserTracking";
+import { typedInstitution } from "@/lib/finderInstitution";
 import {
   FiArrowLeft, FiArrowRight, FiBriefcase, FiCheck,
   FiCpu, FiMail, FiMapPin, FiSearch, FiSliders, FiTarget, FiX,
@@ -84,18 +85,18 @@ function OptionGrid({ options, value, onChange, columns = "md:grid-cols-2" }) {
   );
 }
 
+// The list only suggests: a name the visitor types counts as it is (`value`
+// then has no id).
 function InstitutionSearch({ value, onChange }) {
   const [query, setQuery] = useState(value?.name ?? "");
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
-  const [requestName, setRequestName] = useState("");
-  const [requestStatus, setRequestStatus] = useState("");
-  const boxRef = useRef(null);
+  const showResults = open && value && !value.id && results.length > 0;
 
   useEffect(() => {
     const trimmed = query.trim();
-    if (value && trimmed === value.name) return undefined;
+    if (value?.id) return undefined;
     if (trimmed.length < 2) return undefined;
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
@@ -109,78 +110,55 @@ function InstitutionSearch({ value, onChange }) {
     return () => { window.clearTimeout(timer); controller.abort(); };
   }, [query, value]);
 
-  useEffect(() => {
-    const close = (event) => { if (!boxRef.current?.contains(event.target)) setOpen(false); };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, []);
-
-  const submitRequest = async () => {
-    const name = requestName.trim();
-    if (name.length < 3) return;
-    setRequestStatus("saving");
-    const response = await fetch("/api/institutions/request", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }),
-    });
-    setRequestStatus(response.ok ? "saved" : "failed");
-  };
-
   return (
-    <div ref={boxRef} className="relative">
+    <div>
       <label className="text-xs font-bold uppercase tracking-[0.18em] text-ink-soft" htmlFor="institution-search">
-        Search your organisation
+        Your organisation
       </label>
       <div className={`mt-3 flex min-h-16 items-center border bg-white px-4 transition ${value ? "border-emerald-300 ring-4 ring-emerald-50" : "border-line-light focus-within:border-red focus-within:ring-4 focus-within:ring-rose-50"}`}>
         <FiSearch className="mr-3 shrink-0 text-xl text-red" />
         <input
           aria-autocomplete="list"
           aria-controls="institution-results"
-          aria-expanded={open && query.trim().length >= 2 && !value}
+          aria-expanded={Boolean(showResults)}
           autoComplete="off"
           className="h-14 min-w-0 flex-1 bg-transparent text-base font-medium text-ink outline-none placeholder:text-ink-soft/55 sm:text-lg"
           id="institution-search"
-          onChange={(event) => { setQuery(event.target.value); setResults([]); onChange(null); setOpen(true); }}
-          onFocus={() => query.trim().length >= 2 && setOpen(true)}
-          placeholder="Start typing — e.g. Inkarp, Aragen, IICT..."
+          onChange={(event) => { setQuery(event.target.value); setResults([]); onChange(typedInstitution(event.target.value)); setOpen(true); }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={(event) => { if (event.key === "Enter" || event.key === "Tab") setOpen(false); }}
+          placeholder="Type your company or institute"
           role="combobox"
           value={query}
         />
-        {value ? <FiCheck className="text-xl text-emerald-600" /> : loading ? <span className="size-5 animate-spin rounded-full border-2 border-red/20 border-t-red" /> : null}
+        {loading ? <span className="ml-2 size-5 shrink-0 animate-spin rounded-full border-2 border-red/20 border-t-red" /> : value ? <FiCheck className="ml-2 shrink-0 text-xl text-emerald-600" /> : null}
         {query ? (
           <button aria-label="Clear organisation" className="ml-2 text-ink-soft hover:text-red" onClick={() => { setQuery(""); setResults([]); onChange(null); }} type="button"><FiX /></button>
         ) : null}
       </div>
 
-      {open && query.trim().length >= 2 && !value ? (
-        <div className="absolute inset-x-0 z-30 mt-2 overflow-hidden border border-line-light bg-white shadow-[0_20px_60px_rgba(15,23,42,0.16)]" id="institution-results" role="listbox">
-          {results.length ? results.map((institution) => (
-            <button
-              aria-selected="false"
-              className="flex w-full items-center gap-3 border-b border-line-light px-4 py-3 text-left text-sm font-medium text-ink transition last:border-b-0 hover:bg-rose-50 hover:text-red"
-              key={institution.id}
-              onClick={() => { onChange(institution); setQuery(institution.name); setOpen(false); }}
-              role="option"
-              type="button"
-            >
-              <span className="flex size-8 shrink-0 items-center justify-center bg-parchment-alt text-red"><FiMapPin /></span>
-              {institution.name}
-            </button>
-          )) : !loading ? (
-            <div className="p-4">
-              <p className="text-sm font-semibold text-ink">No approved organisation found</p>
-              {requestStatus === "saved" ? (
-                <p className="mt-2 text-sm text-emerald-700">Thank you. It has been sent for review.</p>
-              ) : (
-                <div className="mt-3 flex gap-2">
-                  <input className="h-10 min-w-0 flex-1 border border-line-light px-3 text-sm outline-none focus:border-red" onChange={(e) => setRequestName(e.target.value)} placeholder="Full official name" value={requestName} />
-                  <button className="bg-ink px-4 text-xs font-semibold text-white hover:bg-red" disabled={requestStatus === "saving"} onClick={submitRequest} type="button">Request</button>
-                </div>
-              )}
-            </div>
-          ) : null}
+      {showResults ? (
+        // In the page, not floating over it: the card would cut a floating list off.
+        <div className="mt-2 border border-line-light bg-white">
+          <div className="max-h-60 overflow-auto" id="institution-results" role="listbox">
+            {results.map((institution) => (
+              <button
+                aria-selected="false"
+                className="flex w-full items-center gap-3 border-b border-line-light px-4 py-3 text-left text-sm font-medium text-ink transition last:border-b-0 hover:bg-rose-50 hover:text-red"
+                key={institution.id}
+                onClick={() => { onChange(institution); setQuery(institution.name); setOpen(false); }}
+                role="option"
+                type="button"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center bg-parchment-alt text-red"><FiMapPin /></span>
+                {institution.name}
+              </button>
+            ))}
+          </div>
+          <button className="block w-full border-t border-line-light px-4 py-3.5 text-left text-sm font-bold text-red hover:bg-rose-50" onClick={() => setOpen(false)} type="button">Use “{value.name}”</button>
         </div>
       ) : null}
-      <p className="mt-3 text-xs leading-5 text-ink-soft">Companies, research institutes, universities, and internal teams are supported. Only organisation names are shown.</p>
+      <p className="mt-3 text-xs leading-5 text-ink-soft">Pick a suggestion, or just type the name and continue.</p>
     </div>
   );
 }
@@ -217,13 +195,13 @@ export default function SolutionFinderWizard({ initialAnswers = {} }) {
   useEffect(() => {
     try {
       const saved = JSON.parse(window.sessionStorage.getItem("inkarp:solution-finder-payload") ?? "null");
-      if (saved?.answers?.institution?.id === initialAnswers.institution?.id && EMAIL_PATTERN.test(saved.contactEmail ?? "")) {
+      if (saved?.answers?.institution?.name === initialAnswers.institution?.name && EMAIL_PATTERN.test(saved.contactEmail ?? "")) {
         window.setTimeout(() => setEmail(saved.contactEmail), 0);
       }
     } catch {
       // A missing or malformed recovery payload should not block the wizard.
     }
-  }, [initialAnswers.institution?.id]);
+  }, [initialAnswers.institution?.name]);
 
   const valid = [Boolean(answers.institution), Boolean(answers.role && answers.industry), Boolean(answers.objective), true][step];
   const set = (key, value) => setAnswers((current) => ({ ...current, [key]: value }));
@@ -270,7 +248,7 @@ export default function SolutionFinderWizard({ initialAnswers = {} }) {
 
       <div className="p-5 sm:p-8 lg:p-10">
         {step === 0 ? (
-          <div><p className="mb-6 max-w-2xl text-sm leading-6 text-ink-soft">Choose your company, research institute, university, customer, or internal team. If its sector is not known, you can select the target industry in the next step.</p><InstitutionSearch onChange={(value) => set("institution", value)} value={answers.institution} /></div>
+          <div><p className="mb-6 max-w-2xl text-sm leading-6 text-ink-soft">Type your company, research institute or university. You can choose your sector in the next step.</p><InstitutionSearch onChange={(value) => set("institution", value)} value={answers.institution} /></div>
         ) : null}
         {step === 1 ? (
           <div className="grid gap-8 lg:grid-cols-2">

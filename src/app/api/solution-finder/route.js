@@ -10,11 +10,13 @@ import {
   createFinderSessionId,
   FINDER_VERSION,
   finderLabels,
-  findSeedInstitution,
+  findSeedInstitutionByName,
   institutionIndustrySlug,
+  normalizeFinderText,
   recommendFinderProducts,
   sanitizeFinderAnswers,
   validateFinderAnswers,
+  visitorInstitution,
 } from "@/lib/solutionFinder";
 
 export const runtime = "nodejs";
@@ -24,12 +26,44 @@ export const dynamic = "force-dynamic";
 // per placement. The full wizard page sends none.
 const FINDER_PLACEMENTS = new Set(["stripe", "stripe-compact", "launcher", "product-page"]);
 
-async function resolveInstitution(db, selected) {
-  const databaseRecord = await db.collection("institutions").findOne(
-    { id: selected.id, status: "approved" },
-    { projection: { _id: 0 } }
+// Visitors pick a suggested name or type their own. A typed name that we know
+// ("IIT Bombay") gets our record, with its city and sector; any other name is
+// taken exactly as typed, so nobody is stopped for not being on the list.
+async function resolveInstitution(db, { id, name }) {
+  const institutions = db.collection("institutions");
+  const projection = { projection: { _id: 0 } };
+  if (id) {
+    const picked = await institutions.findOne({ id, status: "approved" }, projection);
+    if (picked?.name === name) return picked;
+  }
+  const exact = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+  const normalizedName = normalizeFinderText(name);
+  const known = await institutions.findOne(
+    {
+      status: "approved",
+      $or: [{ name: exact }, { aliases: exact }, ...(normalizedName ? [{ normalizedName }] : [])],
+    },
+    projection
   );
-  return databaseRecord ?? findSeedInstitution(selected.id);
+  return known ?? knownOffline(name);
+}
+
+function knownOffline(name) {
+  return findSeedInstitutionByName(name) ?? visitorInstitution(name);
+}
+
+// Typed names wait here for the team. They are not suggested to other
+// visitors, so a typing mistake or a joke never shows up on the site.
+async function noteTypedInstitution(db, { name, normalizedName }, now) {
+  await db.collection("institutionRequests").updateOne(
+    { normalizedName, status: "pending" },
+    {
+      $setOnInsert: { name, normalizedName, status: "pending", createdAt: now },
+      $set: { lastUsedAt: now },
+      $inc: { submissionCount: 1 },
+    },
+    { upsert: true }
+  );
 }
 
 // Best-effort: a lead should never be lost over a flaky SMTP connection, so
@@ -78,13 +112,7 @@ export async function POST(request) {
   const tracking = normalizeTracking(body, request);
   const sourcePlacement = FINDER_PLACEMENTS.has(body?.placement) ? body.placement : null;
   const answers = sanitizeFinderAnswers(body?.answers);
-  // The compact home finder intentionally does not ask visitors to repeat an
-  // industry answer we already know from their selected institution.
-  if (!answers.industry) {
-    const seedInstitution = findSeedInstitution(answers.institution?.id);
-    if (seedInstitution) answers.industry = institutionIndustrySlug(seedInstitution);
-  }
-  const missing = validateFinderAnswers(answers).filter((field) => field !== "industry");
+  const missing = validateFinderAnswers(answers);
   if (missing.length) {
     return Response.json(
       { success: false, message: `Complete: ${missing.join(", ")}.` },
@@ -104,23 +132,11 @@ export async function POST(request) {
       return Response.json({ success: false, message: "Select or add valid role and interest options." }, { status: 400 });
     }
     const institution = await resolveInstitution(db, answers.institution);
-    if (!institution || institution.name !== answers.institution.name) {
-      return Response.json({ success: false, message: "Select a valid organisation." }, { status: 400 });
-    }
 
     // Use an institution's known sector as a helpful default, never as an
     // override: multidisciplinary institutions can legitimately choose another.
+    // Unknown stays blank; the ranking then goes by the interest and role.
     if (!answers.industry) answers.industry = institutionIndustrySlug(institution);
-    if (!answers.industry) {
-      return Response.json(
-        {
-          success: false,
-          code: "INDUSTRY_REQUIRED",
-          message: "Choose an industry so we can tailor your recommendations.",
-        },
-        { status: 400 }
-      );
-    }
     const recommendations = recommendFinderProducts(answers);
     const sessionId = createFinderSessionId();
     const now = new Date();
@@ -179,6 +195,12 @@ export async function POST(request) {
       createdAt: now,
     });
 
+    if (institution.typed) {
+      await noteTypedInstitution(db, institution, now).catch((error) => {
+        console.error("[solution-finder] failed to note a typed organisation:", error.message);
+      });
+    }
+
     try {
       await notifyFinderLead(session, tracking);
     } catch (error) {
@@ -189,15 +211,8 @@ export async function POST(request) {
   } catch (error) {
     console.error("[solution-finder] failed:", error.message);
     // The recommendation engine is local and can still produce a useful
-    // report during a temporary database outage. Only use checked-in
-    // institutions here; user-added records still require database validation.
-    const institution = findSeedInstitution(answers.institution?.id);
-    if (!institution || institution.name !== answers.institution?.name) {
-      return Response.json(
-        { success: false, message: "The report service is temporarily unavailable. Please try again shortly." },
-        { status: 503 }
-      );
-    }
+    // report during a temporary database outage.
+    const institution = knownOffline(answers.institution.name);
 
     if (!answers.industry) answers.industry = institutionIndustrySlug(institution);
     const sessionId = createFinderSessionId();

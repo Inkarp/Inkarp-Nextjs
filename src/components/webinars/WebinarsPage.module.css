@@ -123,8 +123,7 @@
 }
 
 .primary,
-.secondary,
-.outline {
+.secondary {
   display: inline-flex;
   gap: 9px;
   align-items: center;
@@ -153,13 +152,7 @@
   border-color: #cfd2d8;
 }
 
-.outline {
-  color: var(--w-accent);
-  background: #fff;
-}
-
-.secondary:hover,
-.outline:hover {
+.secondary:hover {
   background: var(--w-tint);
 }
 

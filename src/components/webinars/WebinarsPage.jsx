@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { FiArrowRight, FiCalendar, FiClock } from "react-icons/fi";
-import { brandStyle, calendarUrl, getWebinarLists } from "./webinarView";
+import { brandStyle, getWebinarLists } from "./webinarView";
 import { whenLabel } from "./WebinarDetails";
 import useNow from "./useNow";
 import WebinarTopicIcon from "./WebinarTopicIcon";
@@ -65,9 +65,6 @@ function Hero({ item, initialNow, onDetails, onRegister }) {
               Register now <FiArrowRight aria-hidden="true" />
             </button>
             <button className={styles.secondary} onClick={() => onDetails(item)} type="button">View details</button>
-            <a className={styles.outline} href={calendarUrl(item)} rel="noreferrer" target="_blank">
-              <FiCalendar aria-hidden="true" /> Add to calendar
-            </a>
           </div>
         </div>
 

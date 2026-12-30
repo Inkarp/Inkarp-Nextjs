@@ -4,6 +4,7 @@ import SolutionFinderWizard from "@/components/solution-finder/SolutionFinderWiz
 import PageBreadcrumbs, { BreadcrumbJsonLd } from "@/components/common/PageBreadcrumbs";
 import { buildDynamicMetadata } from "@/data/pageSeo";
 import { getDb } from "@/lib/mongodb";
+import { typedInstitution } from "@/lib/finderInstitution";
 import { findSeedInstitution, institutionIndustrySlug } from "@/lib/solutionFinder";
 
 const HERO_IMAGE = "/assets/home/inkarp-lab-hero-generated.png";
@@ -46,11 +47,10 @@ async function resolveInstitutionIndustry(institutionId) {
 export default async function SolutionFinderPage({ searchParams }) {
   const params = await searchParams;
   const institutionId = params?.institutionId ? String(params.institutionId).slice(0, 100) : "";
+  const named = typedInstitution(params?.institutionName);
   const industry = await resolveInstitutionIndustry(institutionId);
   const initialAnswers = {
-    institution: institutionId && params?.institutionName
-      ? { id: institutionId, name: String(params.institutionName).slice(0, 180) }
-      : null,
+    institution: named ? { ...named, id: institutionId } : null,
     role: typeof params?.role === "string" ? params.role : "",
     industry,
     objective: typeof params?.objective === "string" ? params.objective : "",

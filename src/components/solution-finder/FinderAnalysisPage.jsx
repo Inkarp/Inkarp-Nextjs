@@ -11,11 +11,8 @@ const stages = [
   { Icon: FiCpu, label: "Preparing your AI report" },
 ];
 
-// A brand-new institution (added via "Add as a new institution") has no known
-// industry yet, so the API can reject the request even though everything else
-// here was already answered. Carry the already-known fields back to the full
-// wizard via its searchParams pre-fill support instead of discarding them —
-// the visitor then only has to pick an industry on Step 2, not start over.
+// If the report cannot be built, carry the answers already given back to the
+// full wizard via its searchParams pre-fill support instead of discarding them.
 function buildResumeUrl(rawPayload) {
   try {
     const answers = JSON.parse(rawPayload)?.answers ?? {};
@@ -58,13 +55,7 @@ export default function FinderAnalysisPage() {
     })
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          if (data.code === "INDUSTRY_REQUIRED") {
-            router.replace(buildResumeUrl(rawPayload));
-            return;
-          }
-          throw new Error(data.message || "Could not build your recommendations.");
-        }
+        if (!response.ok) throw new Error(data.message || "Could not build your recommendations.");
         window.sessionStorage.removeItem("inkarp:solution-finder-payload");
         setActiveStage(stages.length);
         router.replace(data.resultUrl);

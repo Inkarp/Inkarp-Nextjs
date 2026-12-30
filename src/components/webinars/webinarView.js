@@ -122,20 +122,6 @@ export function brandStyle(brand) {
   return { "--w-accent": brand.text, "--w-tint": brand.tint, "--w-soft": brand.soft, "--w-line": brand.border, "--w-logo": brand.logoSize ?? 1 };
 }
 
-/** Google Calendar entry, one hour long as on the old website. */
-export function calendarUrl(item) {
-  const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const start = item.start.getTime();
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: item.title,
-    dates: `${stamp(start)}/${stamp(start + 3600000)}`,
-    details: `${item.description}\n\nhttps://inkarp.co.in/webinars`,
-    location: "Online webinar",
-  });
-  return `https://calendar.google.com/calendar/render?${params}`;
-}
-
 export function countdownTo(date, now) {
   const seconds = Math.max(0, Math.floor((date.getTime() - now) / 1000));
   return {

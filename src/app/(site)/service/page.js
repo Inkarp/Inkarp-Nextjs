@@ -35,7 +35,7 @@ export default function ServicePage() {
                 <div>
                   <RecTag>Service Support</RecTag>
                   <h1 className="max-w-[15ch] text-[32px] font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:max-w-none lg:text-[40px] xl:text-[44px]">
-                    Support that keeps your lab
+                    Service that keeps your lab
                     <em className="italic text-red lg:block"> running with confidence.</em>
                   </h1>
                 </div>

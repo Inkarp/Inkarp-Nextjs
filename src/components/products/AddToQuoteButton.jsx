@@ -10,7 +10,7 @@ const SIZES = {
   // Under "Enquire Now" on a product page.
   block: "h-14 w-full text-base",
   // Beside "Enquire Now" when the two sit side by side on a product page.
-  duo: "h-14 w-full text-sm",
+  duo: "h-14 w-full text-sm lg:h-12",
 };
 
 // The hero shows this beside "Enquire Now", so it spells out that it builds a

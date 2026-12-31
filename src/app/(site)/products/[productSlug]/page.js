@@ -247,22 +247,25 @@ export default async function ProductPage({ params }) {
             )}
           </div>
 
-          <div className="relative self-center border border-line-light bg-parchment-alt p-3 before:absolute before:left-[-1px] before:top-[-1px] before:h-4 before:w-4 before:border-l-[1.5px] before:border-t-[1.5px] before:border-red before:content-[''] after:absolute after:bottom-[-1px] after:right-[-1px] after:h-4 after:w-4 after:border-b-[1.5px] after:border-r-[1.5px] after:border-red after:content-['']">
+          {/* Beside the text (lg) the box is as tall as the text and the picture takes
+              the room that is left, so neither side stands in empty space. The limit keeps
+              the box from growing tall and thin beside a long text. */}
+          <div className="relative self-center border border-line-light lg:flex lg:max-h-[480px] lg:min-h-min lg:flex-col lg:self-stretch xl:max-h-[560px] bg-parchment-alt p-3 before:absolute before:left-[-1px] before:top-[-1px] before:h-4 before:w-4 before:border-l-[1.5px] before:border-t-[1.5px] before:border-red before:content-[''] after:absolute after:bottom-[-1px] after:right-[-1px] after:h-4 after:w-4 after:border-b-[1.5px] after:border-r-[1.5px] after:border-red after:content-['']">
             {product.images?.length > 0 ? (
               <ProductImageGallery images={product.images} productName={product.name} />
             ) : (
-              <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden border border-line-light bg-white sm:min-h-[280px] lg:min-h-[300px]">
+              <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden border border-line-light bg-white sm:min-h-[280px] lg:min-h-[240px] lg:flex-1">
                 {product.image ? (
                   <Image
                     alt={product.imageAlt ?? product.name}
-                    className="mx-auto max-h-[340px] w-full object-contain p-4 transition duration-500 hover:scale-105"
+                    className="mx-auto max-h-[340px] w-full object-contain p-4 transition duration-500 hover:scale-105 lg:absolute lg:inset-0 lg:h-full lg:max-h-none"
                     height={700}
                     src={product.image}
                     width={700}
                     priority
                   />
                 ) : (
-                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 text-sm text-ink-soft">
+                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-3 text-sm text-ink-soft lg:aspect-auto">
                     <EmptyStateIcon icon={LuFlaskRound} className="" />
                     Product image coming soon
                   </div>
@@ -334,7 +337,7 @@ export default async function ProductPage({ params }) {
 }
 
 const DUO_REQUEST_QUOTE_CLASS =
-  "inline-flex h-14 w-full items-center justify-center gap-1.5 border border-rose-200 bg-rose-50 px-2 text-sm font-semibold text-rose-700 transition hover:-translate-y-0.5 hover:bg-rose-100";
+  "inline-flex h-14 w-full items-center justify-center gap-1.5 border border-rose-200 lg:h-12 bg-rose-50 px-2 text-sm font-semibold text-rose-700 transition hover:-translate-y-0.5 hover:bg-rose-100";
 
 function ProductImageActions({ catalogue, href, product, secondary }) {
   return (

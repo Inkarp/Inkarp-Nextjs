@@ -10,10 +10,10 @@ export default function ProductImageGallery({ images, productName }) {
 
   return (
     <>
-      <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden border border-line-light bg-white sm:min-h-[280px] lg:min-h-[300px]">
+      <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden border border-line-light bg-white sm:min-h-[280px] lg:min-h-[240px] lg:flex-1">
         <Image
           alt={selected.alt ?? productName}
-          className="mx-auto max-h-[340px] w-full object-contain p-4 transition duration-500 hover:scale-105"
+          className="mx-auto max-h-[340px] w-full object-contain p-4 transition duration-500 hover:scale-105 lg:absolute lg:inset-0 lg:h-full lg:max-h-none"
           height={700}
           src={selected.src}
           width={700}
@@ -30,7 +30,7 @@ export default function ProductImageGallery({ images, productName }) {
               onClick={() => setSelectedIndex(index)}
               aria-label={img.alt ?? `View image ${index + 1}`}
               aria-pressed={index === selectedIndex}
-              className={`relative h-14 w-14 shrink-0 overflow-hidden border bg-white transition ${
+              className={`relative h-14 w-14 shrink-0 overflow-hidden border bg-white transition lg:h-12 lg:w-12 ${
                 index === selectedIndex
                   ? "border-red"
                   : "border-line-light hover:border-ink"

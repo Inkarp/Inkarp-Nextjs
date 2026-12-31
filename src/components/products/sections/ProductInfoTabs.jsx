@@ -81,6 +81,19 @@ const SHOW_DOCS_TAB = false;
    ICON RESOLUTION
    ════════════════════════════════════════════════════════ */
 
+const sameWords = (a, b) => (a ?? '').trim().toLowerCase() === (b ?? '').trim().toLowerCase();
+
+/* A tab's own heading. When it only repeats the word on the tab above it
+   ("Overview" under "Overview"), it stays for screen readers alone. */
+function PanelHeading({ tab, children }) {
+  const repeatsTab = sameWords(children, TABS.find(({ key }) => key === tab)?.label);
+  return (
+    <h3 className={repeatsTab ? 'sr-only' : 'mb-4 text-lg font-semibold tracking-tight text-ink'}>
+      {children}
+    </h3>
+  );
+}
+
 /* Paragraph(s) shown under a tab heading: prefers `body` (array), falls back to `description` (string) */
 function introText(sec) {
   if (sec?.body?.length) return sec.body;
@@ -445,7 +458,7 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
         return (
           <div>
             {overviewSec?.subheading ? (
-              <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">{overviewSec.subheading}</h3>
+              <PanelHeading tab="overview">{overviewSec.subheading}</PanelHeading>
             ) : null}
             {/* `intro` is one paragraph, or several when a source document has more than one before its bullets. */}
             {(Array.isArray(overviewSec?.intro) ? overviewSec.intro : overviewSec?.intro ? [overviewSec.intro] : []).map((text, i) => (
@@ -516,9 +529,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
       case 'features':
         return (
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">
+            <PanelHeading tab="features">
               {keyFeaturesSec?.title ?? 'Built around safe, visible and repeatable evaporation'}
-            </h3>
+            </PanelHeading>
             {introText(keyFeaturesSec).map((p, i) => (
               <p key={i} className="mb-5 text-sm leading-7 text-black">{keyFeaturesSec?.body?.length ? <LeadText text={p} /> : p}</p>
             ))}
@@ -548,9 +561,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
       case 'applications':
         return (
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">
+            <PanelHeading tab="applications">
               {applicationsSec?.title ?? "Where it's used"}
-            </h3>
+            </PanelHeading>
             {introText(applicationsSec).map((p, i) => (
               <p key={i} className="mb-5 text-sm leading-7 text-black">{applicationsSec?.body?.length ? <LeadText text={p} /> : p}</p>
             ))}
@@ -576,9 +589,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
       case 'specs':
         return (
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">
+            <PanelHeading tab="specs">
               {specsSec?.title ?? 'Technical specifications'}
-            </h3>
+            </PanelHeading>
             {introText(specsSec).map((p, i) => (
               <p key={i} className="mb-5 text-sm leading-7 text-black">{specsSec?.body?.length ? <LeadText text={p} /> : p}</p>
             ))}
@@ -610,9 +623,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
       case 'performance':
         return (
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">
+            <PanelHeading tab="performance">
               {perfSec?.title ?? 'Evaporation performance'}
-            </h3>
+            </PanelHeading>
             {perfSec?.body?.map((p, i) => (
               <p key={i} className="mb-4 text-sm leading-7 text-black"><LeadText text={p} /></p>
             ))}
@@ -661,9 +674,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
       case 'compliance':
         return (
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">
+            <PanelHeading tab="compliance">
               {complianceSec?.title ?? 'Quality, safety & certification'}
-            </h3>
+            </PanelHeading>
             {introText(complianceSec).map((p, i) => (
               <p key={i} className="mb-5 text-sm leading-7 text-black">{complianceSec?.body?.length ? <LeadText text={p} /> : p}</p>
             ))}
@@ -687,9 +700,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
       case 'config':
         return (
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-ink mb-4">
+            <PanelHeading tab="config">
               {configSec?.title ?? `Configure the ${product.name} around your workflow`}
-            </h3>
+            </PanelHeading>
             {introText(configSec).map((p, i) => (
               <p key={i} className="mb-5 text-sm leading-7 text-black">{configSec?.body?.length ? <LeadText text={p} /> : p}</p>
             ))}
@@ -797,6 +810,9 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
     headerDescription = glanceDescription;
   }
 
+  // The small red label is left out when it says the same as the heading under it.
+  const headerEyebrow = overviewSec?.eyebrow ?? 'Product information';
+
   return (
     <section id="overview" className={`scroll-mt-32 border-b border-line-light bg-parchment px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16${datasheet ? ' relative' : ''}`}>
       {datasheet ? <DatasheetBackdrop /> : null}
@@ -806,7 +822,7 @@ export default function ProductInfoTabs({ product, datasheet = false }) {
 
         <SectionHeader
           number="01"
-          eyebrow={overviewSec?.eyebrow ?? 'Product information'}
+          eyebrow={sameWords(headerEyebrow, headerTitle) ? null : headerEyebrow}
           title={headerTitle}
           description={headerDescription}
         />

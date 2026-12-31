@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { GoogleTagManagerHead, GoogleTagManagerNoScript } from "@/components/common/GoogleTagManager";
 import OrganizationSchema from "@/components/common/OrganizationSchema";
 import PageLoader from "@/components/common/PageLoader";
 import PageLoaderSignal from "@/components/common/PageLoaderSignal";
@@ -90,6 +91,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: PAGE_LOADER_SCRIPT }} />
         {/* Hides the homepage intro before first paint once it has played this session. */}
         <script dangerouslySetInnerHTML={{ __html: LAB_INTRO_SEEN_SCRIPT }} />
+        <GoogleTagManagerHead />
         {/* The company schema, once for every page. */}
         <OrganizationSchema />
       </head>
@@ -97,6 +99,7 @@ export default function RootLayout({ children }) {
         className="min-h-full flex flex-col bg-parchment text-ink"
         suppressHydrationWarning
       >
+        <GoogleTagManagerNoScript />
         <PageLoader />
         <PageLoaderSignal />
         <ScrollAnimations />

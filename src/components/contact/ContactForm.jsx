@@ -215,7 +215,8 @@ export default function ContactForm({ department, onDepartmentChange }) {
         const data = await response.json();
         const lower = query.toLowerCase();
         const nameMatch = (product) => Number(product.name.toLowerCase().includes(lower));
-        const ranked = [...(data?.results ?? [])].sort((a, b) => nameMatch(b) - nameMatch(a));
+        // Only products for these words, not the nearest ones to them.
+        const ranked = (data?.closest ? [] : [...(data?.results ?? [])]).sort((a, b) => nameMatch(b) - nameMatch(a));
         setSuggestions(ranked.slice(0, 8));
       } catch {
         // Suggestions are a convenience; typing still works without them.

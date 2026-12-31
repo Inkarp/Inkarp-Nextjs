@@ -1,6 +1,8 @@
 const productSearchTextCache = new WeakMap();
+// The same text without spaces, kept because search runs on every letter typed.
+const compactTextCache = new WeakMap();
 
-function normalizeSearchValue(value) {
+export function normalizeSearchValue(value) {
   return String(value ?? "")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -95,6 +97,15 @@ export function getProductSearchText(product) {
   return searchText;
 }
 
+function getCompactText(product, searchText) {
+  let compactText = compactTextCache.get(product);
+  if (compactText === undefined) {
+    compactText = searchText.replace(/\s+/g, "");
+    compactTextCache.set(product, compactText);
+  }
+  return compactText;
+}
+
 export function productMatchesSearch(product, query) {
   const normalizedQuery = normalizeSearchValue(query);
   const terms = normalizedQuery.split(" ").filter(Boolean);
@@ -104,7 +115,7 @@ export function productMatchesSearch(product, query) {
   }
 
   const searchableText = getProductSearchText(product);
-  const compactSearchableText = normalizeCompactSearchValue(searchableText);
+  const compactSearchableText = getCompactText(product, searchableText);
   const compactQuery = normalizeCompactSearchValue(query);
 
   if (compactQuery && compactSearchableText.includes(compactQuery)) {

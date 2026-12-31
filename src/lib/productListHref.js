@@ -7,4 +7,6 @@ export const productListHref = (query) => `/products?${query}#${PRODUCT_LIST_ID}
 
 export const brandProductsHref = (principalSlug) => productListHref(`brand=${principalSlug}`);
 
-export const productSearchHref = (query) => productListHref(`q=${encodeURIComponent(query)}`);
+/** `exact`: only the words as typed, without spelling help. */
+export const productSearchHref = (query, { exact = false } = {}) =>
+  productListHref(`q=${encodeURIComponent(query)}${exact ? "&exact=1" : ""}`);

@@ -43,7 +43,7 @@ export default function HeaderSearchModal({ isOpen, onClose }) {
     >
       <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#be0010,#161616,#be0010)]" />
 
-      <div className="flex items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+      <div className="flex items-center justify-between px-4 py-3 sm:px-6 sm:py-5 lg:px-8">
         <Link
           aria-label={`${company.name} home`}
           className="relative block h-9 w-32 shrink-0 rounded-md bg-white p-1 shadow-sm sm:h-10 sm:w-40"
@@ -69,23 +69,24 @@ export default function HeaderSearchModal({ isOpen, onClose }) {
         </button>
       </div>
 
-      <div className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-8 sm:px-6 sm:pt-14 lg:px-8">
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      {/* Compact on phones, so the results show above the keyboard. */}
+      <div className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-2 sm:px-6 sm:pt-14 lg:px-8">
+        <div className="mb-3 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-red">
+            <p className="hidden text-xs font-bold uppercase tracking-[0.28em] text-red sm:block">
               Inkarp finder
             </p>
-            <h2 className="mt-2 text-4xl font-bold text-ink sm:text-6xl">
+            <h2 className="text-xl font-bold text-ink sm:mt-2 sm:text-6xl">
               Search products and blogs
             </h2>
           </div>
-          <p className="max-w-sm text-sm font-medium leading-6 text-ink-soft">
+          <p className="hidden max-w-sm text-sm font-medium leading-6 text-ink-soft sm:block">
             Products, principals, applications, industries and blog articles
           </p>
         </div>
 
         <div>
-          <ProductSearchBox onClose={onClose} variant="fullscreen" />
+          <ProductSearchBox onClose={onClose} />
         </div>
       </div>
     </div>,

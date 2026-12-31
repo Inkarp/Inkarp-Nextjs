@@ -6,6 +6,7 @@ import {
   normalizeTags,
 } from "@/lib/workflowContent";
 import { getProductIndustryCats } from "@/lib/industryMapping";
+import { searchCatalogue } from "@/lib/catalogueSearch";
 
 // Everything the /products page builds from the
 // catalogue and the URL's filters: the result cards and the filter options.
@@ -113,6 +114,10 @@ function buildWorkflowIndustryIndex(allProducts) {
   });
 }
 
+// The catalogue only changes with a new version of the site.
+let workflowIndustryIndexCache;
+const getWorkflowIndustryIndex = () => (workflowIndustryIndexCache ??= buildWorkflowIndustryIndex(getAllProducts()));
+
 function filterProductsByWorkflowIndustries(products, selectedIndustries, workflowIndustryIndex) {
   if (!selectedIndustries.length) {
     return products;
@@ -127,6 +132,27 @@ function filterProductsByWorkflowIndustries(products, selectedIndustries, workfl
   return products.filter((product) => selectedProductKeys.has(productKey(product)));
 }
 
+/**
+ * The products for a search and the chosen filters, for the products page and
+ * for the results shown while typing, so both always agree. See
+ * searchCatalogue for `correctedTo` and `closest`.
+ */
+export function findCatalogProducts({ q = "", exact = false, brands = [], industries = [], applications = [] }) {
+  const { products, correctedTo, closest } = searchCatalogue(q, { exact });
+  const allowed = brands.length || applications.length
+    ? new Set(searchProducts({ principals: brands, applications }))
+    : null;
+  return {
+    products: filterProductsByWorkflowIndustries(
+      allowed ? products.filter((product) => allowed.has(product)) : products,
+      industries,
+      industries.length ? getWorkflowIndustryIndex() : []
+    ),
+    correctedTo,
+    closest,
+  };
+}
+
 /** The products page's data for one request's search params. */
 export function getProductsCatalogData(params) {
   const selectedBrands = getParams(params, "brand");
@@ -134,17 +160,19 @@ export function getProductsCatalogData(params) {
   const selectedApplications = getParams(params, "application");
   const filters = {
     q: getParam(params, "q"),
-    principals: selectedBrands,
-    applications: selectedApplications,
+    // Set by "search only for …": the words as typed, without spelling help.
+    exact: getParam(params, "exact") === "1",
   };
   const allProducts = getAllProducts();
   const totalProducts = allProducts.length;
-  const workflowIndustryIndex = buildWorkflowIndustryIndex(allProducts);
-  const products = filterProductsByWorkflowIndustries(
-    searchProducts(filters),
-    selectedIndustries,
-    workflowIndustryIndex
-  );
+  const workflowIndustryIndex = getWorkflowIndustryIndex();
+  const { products, correctedTo, closest } = findCatalogProducts({
+    q: filters.q,
+    exact: filters.exact,
+    brands: selectedBrands,
+    industries: selectedIndustries,
+    applications: selectedApplications,
+  });
   const productCards = products.map(toProductCard);
   const productCountsByBrand = allProducts.reduce((counts, product) => {
     counts.set(product.principalSlug, (counts.get(product.principalSlug) ?? 0) + 1);
@@ -183,6 +211,8 @@ export function getProductsCatalogData(params) {
     allProducts,
     applicationOptions,
     brandOptions,
+    closest,
+    correctedTo,
     filters,
     industryOptions,
     productCards,

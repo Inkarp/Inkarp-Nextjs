@@ -5,7 +5,10 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FiChevronDown, FiSearch, FiX } from "react-icons/fi";
 import { SHOWN_PARAM } from "@/components/products/ProductResultsGrid";
-import { collectTracking } from "@/lib/browserTracking";
+import SearchMatchNote from "@/components/products/SearchMatchNote";
+import SearchSuggestions from "@/components/products/SearchSuggestions";
+import { PRODUCT_LIST_ID } from "@/lib/productListHref";
+import { submittedSearch, typedSearch } from "@/lib/searchLog";
 
 function getProductsUrl(
   pathname,
@@ -19,6 +22,8 @@ function getProductsUrl(
   const trimmedQuery = query.trim();
   // A new search or filter starts again from the first page of results.
   params.delete(SHOWN_PARAM);
+  // "Search only for …" belongs to the words it was pressed for.
+  if (trimmedQuery !== (searchParams.get("q") ?? "").trim()) params.delete("exact");
 
   if (trimmedQuery) {
     params.set("q", trimmedQuery);
@@ -52,13 +57,15 @@ function getProductsUrl(
   return queryString ? `${pathname}?${queryString}` : pathname;
 }
 
-function logSearch({ query, brands, resultsCount }) {
-  return fetch("/api/search-log", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query, brands, resultsCount, ...collectTracking() }),
-    keepalive: true,
-  }).catch(() => {});
+/**
+ * Moves the page to the start of the product list. `ifBelow`: only when the list
+ * is still further down the screen, as when typing under the page's banner.
+ */
+function goToList({ ifBelow = false } = {}) {
+  const start = document.getElementById(PRODUCT_LIST_ID);
+  if (!start || (ifBelow && start.getBoundingClientRect().top < window.innerHeight * 0.15)) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  start.scrollIntoView({ behavior: still ? "auto" : "smooth" });
 }
 
 function FilterDropdown({
@@ -168,6 +175,8 @@ function FilterDropdown({
 export default function ProductFilterForm({
   applicationOptions = [],
   brandOptions = [],
+  closest = false,
+  correctedTo = "",
   industryOptions = [],
   productCount,
   query,
@@ -180,12 +189,14 @@ export default function ProductFilterForm({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(query);
-  // The one filter list that is open: "application", "industry", "brand" or none.
+  // The one list that is open: "application", "industry" or "brand", the
+  // "suggestions" under the search box, or none.
   const [openFilter, setOpenFilter] = useState("");
   const [brandSearch, setBrandSearch] = useState("");
   const [industrySearch, setIndustrySearch] = useState("");
   const [applicationSearch, setApplicationSearch] = useState("");
   const formRef = useRef(null);
+  const inputRef = useRef(null);
   const [isPending, startTransition] = useTransition();
   const [isNavigating, setIsNavigating] = useState(false);
   const trimmedSearch = search.trim();
@@ -210,6 +221,9 @@ export default function ProductFilterForm({
     .filter((option) => selectedApplicationSet.has(option.value))
     .map((option) => option.label);
   const isLoading = isPending || isNavigating;
+  const exactParams = new URLSearchParams(searchParams.toString());
+  exactParams.delete(SHOWN_PARAM);
+  exactParams.set("exact", "1");
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -237,17 +251,34 @@ export default function ProductFilterForm({
     return () => document.removeEventListener("pointerdown", close);
   }, [openFilter]);
 
+  const asSearch = (words) => ({
+    query: words,
+    source: "Products page",
+    brands: selectedBrands,
+    industries: selectedIndustries,
+    applications: selectedApplications,
+  });
+
+  const handleSearchChange = (text) => {
+    setSearch(text);
+    showFilter(text.trim() && text.trim() !== appliedQuery ? "suggestions" : "");
+    typedSearch(asSearch(text));
+  };
+
   const showSearchButton = trimmedSearch.length >= 2;
   const canSubmitSearch = trimmedSearch.length === 0 || trimmedSearch.length >= 2;
 
   const runSearch = () => {
     if (!canSubmitSearch) return;
 
-    setIsNavigating(true);
+    submittedSearch(asSearch(search));
+    showFilter("");
+    // Lets go of the box, so a phone's keyboard closes and shows the results.
+    inputRef.current.blur();
+    goToList();
+    if (trimmedSearch === appliedQuery) return;
 
-    if (trimmedSearch) {
-      logSearch({ query: trimmedSearch, brands: selectedBrands, resultsCount: productCount });
-    }
+    setIsNavigating(true);
 
     startTransition(() => {
       router.replace(
@@ -270,7 +301,7 @@ export default function ProductFilterForm({
   };
 
   const handleClear = () => {
-    setSearch("");
+    handleSearchChange("");
     // Also drop the applied search, otherwise the results stay filtered.
     if (!appliedQuery) return;
 
@@ -415,18 +446,28 @@ export default function ProductFilterForm({
   };
 
   return (
-    <form action="/products" className="relative" onSubmit={handleSubmit} ref={formRef} role="search">
+    <form
+      action="/products"
+      className="relative"
+      onKeyDown={(event) => event.key === "Escape" && showFilter("")}
+      onSubmit={handleSubmit}
+      ref={formRef}
+      role="search"
+    >
       <div className="flex flex-col gap-2 sm:gap-3">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="relative flex min-w-0 items-center gap-2">
           <div className="relative flex min-w-0 flex-1 items-center">
             <FiSearch className="pointer-events-none absolute left-5 text-lg text-ink-soft" />
             <input
               aria-label="Search products"
               autoComplete="off"
+              enterKeyHint="search"
               className="h-12 w-full border border-line-light bg-white pl-12 pr-11 text-base text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-red focus:ring-2 focus:ring-red/20 sm:h-14 lg:h-16"
               name="q"
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => handleSearchChange(event.target.value)}
+              onFocus={() => trimmedSearch && trimmedSearch !== appliedQuery && showFilter("suggestions")}
               placeholder="Search products, brands, applications..."
+              ref={inputRef}
               type="text"
               value={search}
             />
@@ -451,10 +492,20 @@ export default function ProductFilterForm({
           >
             Search
           </button>
+          {openFilter === "suggestions" ? (
+            <SearchSuggestions
+              onSeeAll={runSearch}
+              onShow={() => goToList({ ifBelow: true })}
+              search={asSearch(search)}
+            />
+          ) : null}
         </div>
 
         {/* Phones: the three filters share one row, each list as wide as the bar. */}
-        <div className="relative grid w-full grid-cols-[1.25fr_1fr_1fr] items-center gap-2 sm:flex sm:flex-wrap">
+        <div
+          className="relative grid w-full grid-cols-[1.25fr_1fr_1fr] items-center gap-2 sm:flex sm:flex-wrap"
+          onFocus={() => openFilter === "suggestions" && showFilter("")}
+        >
           <FilterDropdown
             allLabel="All applications"
             isOpen={openFilter === "application"}
@@ -524,11 +575,13 @@ export default function ProductFilterForm({
             {isLoading ? "Loading..." : `${productCount} results`}
           </span>
           {hasActiveSearch ? (
-            <span>
-              Showing matches for{" "}
-              <span className="font-semibold text-ink">
-                {appliedQuery}
-              </span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              <SearchMatchNote
+                closest={closest}
+                correctedTo={correctedTo}
+                exactHref={`${pathname}?${exactParams}`}
+                query={appliedQuery}
+              />
             </span>
           ) : null}
           {hasActiveBrands ? (

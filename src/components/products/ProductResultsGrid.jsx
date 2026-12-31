@@ -10,8 +10,10 @@ import EmptyStateIcon from "@/components/common/EmptyStateIcon";
 import AskDexterButton from "@/components/dexter/AskDexterButton";
 import { DEXTER_PLACES } from "@/data/dexter";
 import PrincipalLogo from "@/components/products/PrincipalLogo";
+import SearchCategories from "@/components/products/SearchCategories";
 import SearchNoResultsForm from "@/components/products/SearchNoResultsForm";
 import AnalyticaShowcaseBadge from "@/components/products/AnalyticaShowcaseBadge";
+import { openedResult, searchOnRecord } from "@/lib/searchLog";
 
 const INITIAL_VISIBLE_PRODUCTS = 24;
 const LOAD_MORE_COUNT = 24;
@@ -65,7 +67,7 @@ function getProductHref(product) {
   return product.href || `/products/${product.slug}`;
 }
 
-function ProductCard({ product }) {
+function ProductCard({ onOpen, product }) {
   const productHref = getProductHref(product);
   const pills = getIndustryPills(product);
   const visiblePills = pills.slice(0, MAX_VISIBLE_PILLS);
@@ -80,6 +82,7 @@ function ProductCard({ product }) {
         aria-label={`View ${product.name}`}
         className="relative mb-4 flex aspect-[4/3] w-full items-center justify-center overflow-hidden border border-line-light bg-parchment-alt"
         href={productHref}
+        onClick={onOpen}
         prefetch={false}
       >
         <AnalyticaShowcaseBadge
@@ -118,7 +121,7 @@ function ProductCard({ product }) {
       </div>
 
       <h2 className="mt-3 text-base font-semibold leading-snug tracking-tight text-ink">
-        <Link className="transition group-hover:text-red" href={productHref} prefetch={false}>
+        <Link className="transition group-hover:text-red" href={productHref} onClick={onOpen} prefetch={false}>
           {product.name}
         </Link>
       </h2>
@@ -148,6 +151,7 @@ function ProductCard({ product }) {
         <Link
           className="flex h-10 flex-1 items-center justify-center border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
           href={productHref}
+          onClick={onOpen}
           prefetch={false}
         >
           View Details
@@ -235,6 +239,7 @@ export default function ProductResultsGrid({
             variant="outline"
           />
         ) : null}
+        <SearchCategories className="mx-auto mt-6 max-w-3xl [&_ul]:justify-center" />
         <SearchNoResultsForm
           className="mx-auto mt-6 max-w-3xl"
           query={query}
@@ -258,7 +263,15 @@ export default function ProductResultsGrid({
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {visibleProducts.map((product) => (
-          <ProductCard key={`${product.principalSlug}-${product.slug}`} product={product} />
+          <ProductCard
+            key={`${product.principalSlug}-${product.slug}`}
+            onOpen={() => {
+              // Which product a search led to; lists opened by a link are not searches.
+              const search = searchOnRecord(query);
+              if (search) openedResult(search, { name: product.name, href: getProductHref(product) });
+            }}
+            product={product}
+          />
         ))}
       </div>
 

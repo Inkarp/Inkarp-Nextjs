@@ -4,66 +4,33 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiSearch, FiX } from "react-icons/fi";
 import PrincipalLogo from "@/components/products/PrincipalLogo";
+import SearchCategories from "@/components/products/SearchCategories";
+import SearchMatchNote from "@/components/products/SearchMatchNote";
 import SearchNoResultsForm from "@/components/products/SearchNoResultsForm";
-import { collectTracking } from "@/lib/browserTracking";
 import { productSearchHref } from "@/lib/productListHref";
+import { closedSearch, openedResult, submittedSearch, typedSearch } from "@/lib/searchLog";
+import { useLiveSearch } from "@/lib/useLiveSearch";
 
-// Same tracking endpoint the /products search uses. Every submitted global
-// search is recorded before results are shown, whichever entry point it came from.
-function logSearch({ query, resultsCount }) {
-  return fetch("/api/search-log", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ query, brands: [], resultsCount, ...collectTracking() }),
-    keepalive: true,
-  }).catch(() => {});
-}
+const LINK_CLASS =
+  "inline-flex shrink-0 items-center gap-1.5 border border-rose-200 px-3 py-2 text-sm font-semibold text-red outline-none transition hover:bg-rose-100 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-red/40";
+const RESULTS_GRID = "grid gap-2 sm:gap-3 md:grid-cols-2 xl:grid-cols-3";
 
-function ProductResultLink({ product, compact = false, onDark = false, onClose }) {
-  if (onDark) {
-    return (
-      <Link
-        className="group block border border-zinc-200 bg-white p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)] outline-none transition duration-200 hover:-translate-y-0.5 hover:border-red/40 hover:shadow-[0_20px_44px_rgba(15,23,42,0.12)] focus-visible:ring-2 focus-visible:ring-red/40"
-        href={product.href}
-        onClick={onClose}
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="line-clamp-2 text-sm font-semibold leading-5 text-ink group-hover:text-red">
-              {product.name}
-            </p>
-            <div className="mt-2 flex items-center gap-1.5 text-xs text-ink-soft">
-              <PrincipalLogo
-                className="h-4 w-16"
-                principalName={product.principalName}
-                principalSlug={product.principalSlug}
-              />
-              <span>- {product.countryOfOrigin}</span>
-            </div>
-          </div>
-          <FiArrowUpRight className="mt-0.5 shrink-0 text-lg text-red opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-        </div>
-        <p className="mt-3 inline-flex bg-red/10 px-2.5 py-1 text-xs font-semibold text-red">
-          {product.industry}
-        </p>
-      </Link>
-    );
-  }
+const asSearch = (query) => ({ query, source: "Header search" });
 
+function ProductResultLink({ product, onOpen }) {
   return (
     <Link
-      className={
-        compact
-          ? "block p-3 outline-none transition-colors duration-200 hover:bg-parchment-alt focus-visible:ring-2 focus-visible:ring-red/40"
-          : "block border border-line-light bg-white p-4 outline-none transition-colors duration-200 hover:border-red/40 hover:bg-parchment-alt focus-visible:ring-2 focus-visible:ring-red/40"
-      }
+      className="group block border border-zinc-200 bg-white p-3 sm:p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)] outline-none transition duration-200 hover:-translate-y-0.5 hover:border-red/40 hover:shadow-[0_20px_44px_rgba(15,23,42,0.12)] focus-visible:ring-2 focus-visible:ring-red/40"
       href={product.href}
-      onClick={onClose}
+      onClick={onOpen}
+      prefetch={false}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-ink">{product.name}</p>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-ink-soft">
+          <p className="line-clamp-2 text-sm font-semibold leading-5 text-ink group-hover:text-red">
+            {product.name}
+          </p>
+          <div className="mt-2 flex items-center gap-1.5 text-xs text-ink-soft">
             <PrincipalLogo
               className="h-4 w-16"
               principalName={product.principalName}
@@ -72,26 +39,22 @@ function ProductResultLink({ product, compact = false, onDark = false, onClose }
             <span>- {product.countryOfOrigin}</span>
           </div>
         </div>
-        {compact ? (
-          <span className="shrink-0 bg-parchment-alt px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
-            {product.industry}
-          </span>
-        ) : null}
+        <FiArrowUpRight className="mt-0.5 shrink-0 text-lg text-red opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
       </div>
-      {!compact ? (
-        <p className="mt-3 text-xs font-medium text-red">{product.industry}</p>
-      ) : null}
+      <p className="mt-3 hidden bg-red/10 px-2.5 py-1 text-xs font-semibold text-red sm:inline-flex">
+        {product.industry}
+      </p>
     </Link>
   );
 }
 
 // A blog post in the header search, styled like the product cards beside it.
-function BlogResultLink({ post, onClose }) {
+function BlogResultLink({ post, onOpen }) {
   return (
     <Link
       className="group block border border-zinc-200 bg-white p-4 shadow-[0_16px_36px_rgba(15,23,42,0.08)] outline-none transition duration-200 hover:-translate-y-0.5 hover:border-red/40 hover:shadow-[0_20px_44px_rgba(15,23,42,0.12)] focus-visible:ring-2 focus-visible:ring-red/40"
       href={post.href}
-      onClick={onClose}
+      onClick={onOpen}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="line-clamp-2 text-sm font-semibold leading-5 text-ink group-hover:text-red">
@@ -109,352 +72,188 @@ function BlogResultLink({ post, onClose }) {
   );
 }
 
-function SearchStatus({ className = "", failed }) {
-  return (
-    <p className={`text-sm text-ink-soft ${className}`}>
-      {failed
-        ? "Search is unavailable right now. Please try again in a moment."
-        : "Searching the catalogue…"}
-    </p>
-  );
-}
+/** The header's search: products and blogs while the visitor types. */
+export default function ProductSearchBox({ onClose }) {
+  const [query, setQuery] = useState("");
+  // The words to search for without spelling help, once the visitor asks for that.
+  const [exactQuery, setExactQuery] = useState("");
+  const inputRef = useRef(null);
+  const typed = query.trim();
+  const exact = Boolean(typed) && typed === exactQuery;
+  const { data, searching, failed, retry } = useLiveSearch(query, `limit=12&blogs=1${exact ? "&exact=1" : ""}`);
+  const showSearchButton = typed.length >= 2;
 
-export default function ProductSearchBox({
-  products,
-  defaultValue = "",
-  variant = "page",
-  onClose,
-}) {
-  const [query, setQuery] = useState(defaultValue);
-  // Results only reflect an explicitly submitted query, never as-you-type, so
-  // every result set shown corresponds to a search word actually captured.
-  const [submittedQuery, setSubmittedQuery] = useState(defaultValue.trim());
-  const trimmedQuery = query.trim();
-  const isHeader = variant === "header";
-  const isModal = variant === "modal";
-  const isFullscreen = variant === "fullscreen";
+  useEffect(() => closedSearch, []);
 
-  const showSearchButton = trimmedQuery.length >= 2;
-  const canSubmit = trimmedQuery.length === 0 || trimmedQuery.length >= 2;
-
-  const [results, setResults] = useState([]);
-  // Blog posts for the same query; only the fullscreen (header) search asks for them.
-  const [blogs, setBlogs] = useState([]);
-  const [blogTotal, setBlogTotal] = useState(0);
-  const [searching, setSearching] = useState(false);
-  const [searchFailed, setSearchFailed] = useState(false);
-  // Guards against an older, slower response overwriting a newer one.
-  const requestRef = useRef(0);
-
-  useEffect(() => {
-    if (!submittedQuery) {
-      setResults([]);
-      setBlogs([]);
-      setBlogTotal(0);
-      setSearchFailed(false);
-      return undefined;
-    }
-
-    const ticket = requestRef.current + 1;
-    requestRef.current = ticket;
-    const controller = new AbortController();
-
-    setSearching(true);
-    setSearchFailed(false);
-
-    fetch(
-      `/api/search?q=${encodeURIComponent(submittedQuery)}&limit=${isHeader ? 6 : 12}${isFullscreen ? "&blogs=1" : ""}`,
-      { signal: controller.signal }
-    )
-      .then((response) => (response.ok ? response.json() : Promise.reject(response)))
-      .then((data) => {
-        if (requestRef.current !== ticket) return;
-        setResults(data.results ?? []);
-        setBlogs(data.blogs ?? []);
-        setBlogTotal(data.blogTotal ?? 0);
-        logSearch({ query: submittedQuery, resultsCount: data.total ?? 0 });
-      })
-      .catch((error) => {
-        if (error?.name === "AbortError" || requestRef.current !== ticket) return;
-        setResults([]);
-        setBlogs([]);
-        setBlogTotal(0);
-        setSearchFailed(true);
-      })
-      .finally(() => {
-        if (requestRef.current === ticket) setSearching(false);
-      });
-
-    return () => controller.abort();
-  }, [isFullscreen, isHeader, submittedQuery]);
+  const handleChange = (text) => {
+    setQuery(text);
+    typedSearch(asSearch(text));
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (!canSubmit) return;
-
-    setSubmittedQuery(trimmedQuery);
+    submittedSearch(asSearch(query));
+    if (failed) retry();
+    // On a phone the keyboard covers the results.
+    if (window.matchMedia("(pointer: coarse)").matches) inputRef.current.blur();
   };
 
-  const clearQuery = () => {
-    setQuery("");
+  const open = (result) => {
+    openedResult(asSearch(data.query), result);
+    onClose();
   };
 
-  if (isFullscreen) {
-    return (
-      <div className="relative">
-        <form onSubmit={handleSubmit} role="search">
-          <div className="overflow-hidden border border-zinc-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.12)] transition focus-within:border-red/35 focus-within:shadow-[0_28px_80px_rgba(190,0,16,0.16)]">
-            <div className="h-1 bg-[linear-gradient(90deg,#be0010,#d71920,#161616)]" />
-            <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:p-4">
-              <div className="flex min-w-0 flex-1 items-center gap-3">
-                <span className="inline-flex size-12 shrink-0 items-center justify-center bg-[#161616] text-xl text-white shadow-sm">
-                  <FiSearch aria-hidden="true" />
-                </span>
-                <input
-                  aria-label="Search products and blogs"
-                  autoComplete="off"
-                  autoFocus
-                  className="h-14 w-full min-w-0 bg-transparent text-xl font-semibold text-ink caret-red outline-none placeholder:text-ink-soft/55 sm:text-2xl"
-                  name="q"
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Type your search keywords here"
-                  type="text"
-                  value={query}
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2">
-                {query ? (
-                  <button
-                    aria-label="Clear search"
-                    className="inline-flex size-12 items-center justify-center border border-line-light bg-parchment-alt text-xl text-ink-soft transition hover:border-red/40 hover:text-red focus:outline-none focus:ring-2 focus:ring-red/20"
-                    onClick={clearQuery}
-                    type="button"
-                  >
-                    <FiX aria-hidden="true" />
-                  </button>
-                ) : null}
-
-                <button
-                  aria-label="Search"
-                  className={`inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap bg-red text-sm font-bold text-white transition-all duration-300 ease-out hover:bg-[#9f000d] disabled:cursor-not-allowed disabled:opacity-40 ${
-                    showSearchButton
-                      ? "h-12 max-w-[136px] px-5 opacity-100"
-                      : "h-12 max-w-0 px-0 opacity-0"
-                  }`}
-                  disabled={!showSearchButton}
-                  type="submit"
-                >
-                  Search
-                  <FiArrowUpRight aria-hidden="true" className="text-base" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </form>
-
-        {submittedQuery ? (
-          <div className="mt-6 border border-zinc-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.08)] sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-medium text-ink-soft">
-                Related products for{" "}
-                <span className="font-semibold text-ink">{submittedQuery}</span>
-              </p>
-              <Link
-                className="inline-flex items-center gap-1.5 border border-rose-200 px-3 py-2 text-sm font-semibold text-red outline-none transition hover:bg-rose-100 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-red/40"
-                href={productSearchHref(submittedQuery)}
-                onClick={onClose}
-              >
-                Open search results
-                <FiArrowUpRight aria-hidden="true" />
-              </Link>
-            </div>
-
-            {results.length ? (
-              <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {results.map((product) => (
-                  <ProductResultLink
-                    key={`${product.principalSlug}-${product.slug}`}
-                    onClose={onClose}
-                    onDark
-                    product={product}
-                  />
-                ))}
-              </div>
-            ) : searching || searchFailed ? (
-              <SearchStatus className="mt-5" failed={searchFailed} />
-            ) : blogs.length ? (
-              <p className="mt-5 text-sm text-ink-soft">No products match this search.</p>
-            ) : null}
-
-            {/* Blogs follow the products. When no product matches, they still come
-                before the "no product match" form, so they aren't pushed below it. */}
-            {blogs.length ? (
-              <div className="mt-6 border-t border-line-light pt-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-medium text-ink-soft">
-                    Related blogs for{" "}
-                    <span className="font-semibold text-ink">{submittedQuery}</span>
-                  </p>
-                  {blogTotal > blogs.length ? (
-                    <Link
-                      className="inline-flex items-center gap-1.5 border border-rose-200 px-3 py-2 text-sm font-semibold text-red outline-none transition hover:bg-rose-100 hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-red/40"
-                      href={`/blogs?q=${encodeURIComponent(submittedQuery)}`}
-                      onClick={onClose}
-                    >
-                      See all {blogTotal} blogs
-                      <FiArrowUpRight aria-hidden="true" />
-                    </Link>
-                  ) : null}
-                </div>
-                <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                  {blogs.map((post) => (
-                    <BlogResultLink key={post.slug} onClose={onClose} post={post} />
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            {!results.length && !searching && !searchFailed ? (
-              <SearchNoResultsForm
-                className={blogs.length ? "mt-6" : "mt-5"}
-                query={submittedQuery}
-                source="Global fullscreen no-result search"
-              />
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-    );
-  }
+  const seeAll = () => {
+    submittedSearch(asSearch(data.query));
+    onClose();
+  };
 
   return (
     <div className="relative">
       <form onSubmit={handleSubmit} role="search">
-        <div className="relative flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <FiSearch
-              className={`pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft ${
-                isHeader ? "text-lg" : isModal ? "text-2xl" : "text-xl"
-              }`}
-            />
-            <input
-              aria-label="Search products"
-              autoComplete="off"
-              autoFocus={isHeader || isModal}
-              className={`w-full border border-line-light bg-parchment-alt text-ink outline-none transition-colors duration-200 placeholder:text-ink-soft/70 focus:border-red/40 focus:bg-white focus:ring-2 focus:ring-red/15 ${
-                isHeader
-                  ? "h-12 pl-11 pr-4 text-sm"
-                  : isModal
-                    ? "h-16 pl-14 pr-4 text-lg"
-                    : "h-14 pl-12 pr-4 text-base"
-              }`}
-              name="q"
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={
-                isHeader
-                  ? "Search products..."
-                  : "Type product, principal, country, industry, application..."
-              }
-              type="search"
-              value={query}
-            />
-          </div>
+        <div className="overflow-hidden border border-zinc-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.12)] transition focus-within:border-red/35 focus-within:shadow-[0_28px_80px_rgba(190,0,16,0.16)]">
+          <div className="h-1 bg-[linear-gradient(90deg,#be0010,#d71920,#161616)]" />
+          <div className="flex items-center gap-2 p-2 sm:gap-3 sm:p-4">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <span className="inline-flex size-11 shrink-0 items-center justify-center bg-[#161616] text-xl text-white shadow-sm sm:size-12">
+                <FiSearch aria-hidden="true" />
+              </span>
+              <input
+                aria-label="Search products and blogs"
+                autoComplete="off"
+                autoFocus
+                className="h-11 w-full min-w-0 bg-transparent text-lg font-semibold text-ink caret-red outline-none placeholder:text-ink-soft/55 sm:h-14 sm:text-2xl"
+                enterKeyHint="search"
+                name="q"
+                onChange={(event) => handleChange(event.target.value)}
+                placeholder="Type your search keywords here"
+                ref={inputRef}
+                type="text"
+                value={query}
+              />
+            </div>
 
-          <button
-            aria-label="Search"
-            className={`shrink-0 overflow-hidden whitespace-nowrap border border-red bg-red font-bold text-parchment transition-all duration-300 ease-out hover:bg-transparent hover:text-red disabled:cursor-not-allowed disabled:opacity-40 ${
-              isHeader ? "text-xs" : "text-sm"
-            } ${
-              showSearchButton
-                ? `${isHeader ? "h-12" : isModal ? "h-16" : "h-14"} max-w-[110px] px-5 opacity-100`
-                : `${isHeader ? "h-12" : isModal ? "h-16" : "h-14"} max-w-0 px-0 opacity-0`
-            }`}
-            disabled={!showSearchButton}
-            type="submit"
-          >
-            Search
-          </button>
+            <div className="flex items-center justify-end gap-2">
+              {query ? (
+                <button
+                  aria-label="Clear search"
+                  className="inline-flex size-11 shrink-0 items-center justify-center border border-line-light bg-parchment-alt text-xl text-ink-soft transition hover:border-red/40 hover:text-red focus:outline-none focus:ring-2 focus:ring-red/20 sm:size-12"
+                  onClick={() => {
+                    handleChange("");
+                    inputRef.current.focus();
+                  }}
+                  type="button"
+                >
+                  <FiX aria-hidden="true" />
+                </button>
+              ) : null}
+
+              {/* Phones search from their keyboard, and the results are there already. */}
+              <button
+                aria-label="Search"
+                className={`hidden shrink-0 items-center justify-center gap-2 overflow-hidden whitespace-nowrap bg-red text-sm font-bold text-white transition-all duration-300 ease-out hover:bg-[#9f000d] sm:inline-flex disabled:cursor-not-allowed disabled:opacity-40 ${
+                  showSearchButton
+                    ? "h-12 max-w-[136px] px-5 opacity-100"
+                    : "h-12 max-w-0 px-0 opacity-0"
+                }`}
+                disabled={!showSearchButton}
+                type="submit"
+              >
+                Search
+                <FiArrowUpRight aria-hidden="true" className="text-base" />
+              </button>
+            </div>
+          </div>
         </div>
       </form>
 
-      {submittedQuery && isHeader ? (
-        <div className="absolute left-0 right-0 z-50 mt-2 max-h-[440px] overflow-hidden border border-line-light bg-white">
-          <div className="max-h-[inherit] overflow-y-auto p-2">
-            {results.length ? (
-              <div className="space-y-1">
-                {results.map((product) => (
-                  <ProductResultLink
-                    compact
-                    key={`${product.principalSlug}-${product.slug}`}
-                    onClose={onClose}
-                    product={product}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="p-4 text-sm text-ink-soft">
-                {searching
-                  ? "Searching the catalogue…"
-                  : searchFailed
-                    ? "Search is unavailable right now. Please try again in a moment."
-                    : "No related products found."}
-              </div>
-            )}
-
-            <div className="border-t border-line-light p-2">
-              <Link
-                className="block w-full border border-rose-200 bg-rose-50 px-4 py-2.5 text-center text-sm font-semibold text-rose-700 outline-none transition-colors duration-200 hover:bg-rose-100 focus-visible:ring-2 focus-visible:ring-red/40"
-                href={productSearchHref(submittedQuery)}
-                onClick={onClose}
-              >
-                Search all products
-              </Link>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {submittedQuery && !isHeader ? (
+      {data || searching || failed ? (
         <div
-          className={
-            isModal
-              ? "mt-4 max-h-[min(62vh,560px)] overflow-y-auto border border-line-light bg-white p-4"
-              : "mt-3 border border-line-light bg-white p-4"
-          }
+          className="mt-3 border border-zinc-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.08)] sm:mt-6 sm:p-5"
+          // Scrolling the results on a phone lets go of the box: the keyboard closes.
+          onTouchMove={() => inputRef.current.blur()}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-ink-soft">
-              Related products for{" "}
-              <span className="font-semibold text-ink">{submittedQuery}</span>
+          {failed ? (
+            <p className="flex flex-wrap items-center gap-3 text-sm text-ink-soft">
+              Search is unavailable right now. Please try again in a moment.
+              <button className={LINK_CLASS} onClick={retry} type="button">
+                Try again
+              </button>
             </p>
-            <Link
-              className="text-sm font-semibold text-red outline-none transition-colors hover:text-[#9f000d] focus-visible:ring-2 focus-visible:ring-red/40"
-              href={productSearchHref(submittedQuery)}
-              onClick={onClose}
-            >
-              Open search results
-            </Link>
-          </div>
-
-          {results.length ? (
-            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {results.map((product) => (
-                <ProductResultLink
-                  key={`${product.principalSlug}-${product.slug}`}
-                  onClose={onClose}
-                  product={product}
-                />
-              ))}
-            </div>
-          ) : searching || searchFailed ? (
-            <SearchStatus className="mt-4" failed={searchFailed} />
+          ) : !data ? (
+            <p className="text-sm text-ink-soft">Searching the catalogue…</p>
           ) : (
-            <SearchNoResultsForm
-              className="mt-4"
-              query={submittedQuery}
-              source="Product search no-result search"
-            />
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p aria-live="polite" className="min-w-0 text-sm font-medium leading-6 text-ink-soft [overflow-wrap:anywhere]">
+                  {data.total ? (
+                    <SearchMatchNote
+                      closest={data.closest}
+                      correctedTo={data.correctedTo}
+                      onExact={() => setExactQuery(data.query)}
+                      query={data.query}
+                    />
+                  ) : (
+                    <>
+                      No products match <strong className="font-semibold text-ink">{data.query}</strong>
+                    </>
+                  )}
+                </p>
+                {data.total ? (
+                  <Link className={LINK_CLASS} href={productSearchHref(data.query, { exact })} onClick={seeAll} prefetch={false}>
+                    {data.total === 1 ? "See it in the product list" : `See all ${data.total} products`}
+                    <FiArrowUpRight aria-hidden="true" />
+                  </Link>
+                ) : null}
+              </div>
+
+              {data.results.length ? (
+                <div className={`mt-3 sm:mt-5 ${RESULTS_GRID}`}>
+                  {data.results.map((product) => (
+                    <ProductResultLink
+                      key={`${product.principalSlug}-${product.slug}`}
+                      onOpen={() => open(product)}
+                      product={product}
+                    />
+                  ))}
+                </div>
+              ) : null}
+
+              {/* Blogs follow the products. When no product matches, they still come
+                  before the "no product match" form, so they aren't pushed below it. */}
+              {data.blogs.length ? (
+                <div className="mt-6 border-t border-line-light pt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="min-w-0 text-sm font-medium text-ink-soft [overflow-wrap:anywhere]">
+                      Related blogs for <strong className="font-semibold text-ink">{data.blogQuery}</strong>
+                    </p>
+                    {data.blogTotal > data.blogs.length ? (
+                      <Link className={LINK_CLASS} href={`/blogs?q=${encodeURIComponent(data.blogQuery)}`} onClick={seeAll}>
+                        See all {data.blogTotal} blogs
+                        <FiArrowUpRight aria-hidden="true" />
+                      </Link>
+                    ) : null}
+                  </div>
+                  <div className={`mt-4 ${RESULTS_GRID}`}>
+                    {data.blogs.map((post) => (
+                      <BlogResultLink key={post.slug} onOpen={() => open({ name: post.title, href: post.href })} post={post} />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {!data.total ? (
+                <>
+                  <SearchCategories className="mt-6" onOpen={onClose} />
+                  <SearchNoResultsForm
+                    className="mt-6"
+                    key={data.query}
+                    query={data.query}
+                    source="Global fullscreen no-result search"
+                  />
+                </>
+              ) : null}
+            </>
           )}
         </div>
       ) : null}

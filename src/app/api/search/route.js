@@ -1,6 +1,5 @@
-import { getAllProducts } from "@/data/products/principals";
 import { searchPosts, toBlogSearchResult } from "@/lib/blogSearch";
-import { productMatchesSearch, sortBySearchRank } from "@/lib/productSearch";
+import { findCatalogProducts } from "@/lib/productsCatalogPage";
 
 // The catalogue lives here rather than in the browser. Matching runs against the
 // full product records — specs, FAQs, synonyms and all — so results are exactly
@@ -41,24 +40,33 @@ export function GET(request) {
       query,
       total: 0,
       results: [],
-      ...(withBlogs ? { blogTotal: 0, blogs: [] } : {}),
+      ...(withBlogs ? { blogQuery: query, blogTotal: 0, blogs: [] } : {}),
     });
   }
 
-  const matches = sortBySearchRank(
-    getAllProducts().filter((product) => productMatchesSearch(product, query)),
-    query
-  );
-  const blogMatches = withBlogs ? searchPosts(query) : [];
+  const { products: matches, correctedTo, closest } = findCatalogProducts({
+    q: query,
+    exact: searchParams.get("exact") === "1",
+    brands: searchParams.getAll("brand"),
+    industries: searchParams.getAll("industry"),
+    applications: searchParams.getAll("application"),
+  });
+  // The blogs too fall back on the corrected spelling.
+  const blogQuery = withBlogs && correctedTo && !searchPosts(query).length ? correctedTo : query;
+  const blogMatches = withBlogs ? searchPosts(blogQuery) : [];
 
   return Response.json({
     success: true,
     query,
+    // The spelling searched for instead ("rotry" → "rotary"), if any.
+    correctedTo,
+    // No product has every word; these are named after the most of them.
+    closest,
     // The full count, so the caller can say "showing 12 of 40" and log honestly.
     total: matches.length,
     results: matches.slice(0, limit).map(toResult),
     ...(withBlogs
-      ? { blogTotal: blogMatches.length, blogs: blogMatches.slice(0, BLOG_LIMIT).map(toBlogSearchResult) }
+      ? { blogQuery, blogTotal: blogMatches.length, blogs: blogMatches.slice(0, BLOG_LIMIT).map(toBlogSearchResult) }
       : {}),
   });
 }

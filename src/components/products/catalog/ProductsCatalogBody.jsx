@@ -7,6 +7,8 @@ import { PRODUCT_LIST_ID } from "@/lib/productListHref";
 export default function ProductsCatalogBody({
   applicationOptions,
   brandOptions,
+  closest,
+  correctedTo,
   filters,
   industryOptions,
   productCards,
@@ -15,6 +17,8 @@ export default function ProductsCatalogBody({
   selectedIndustries,
   totalProducts,
 }) {
+  const key = [filters.q, filters.exact, selectedBrands.join("|"), selectedIndustries.join("|"), selectedApplications.join("|")].join("-");
+
   return (
     <>
         {/* Where links to a filtered list land: the search bar right under the
@@ -23,9 +27,11 @@ export default function ProductsCatalogBody({
         <div aria-hidden="true" className="scroll-mt-20" id={PRODUCT_LIST_ID} />
         <StickyProductSearch>
           <ProductFilterForm
-            key={`${filters.q}-${selectedBrands.join("|")}-${selectedIndustries.join("|")}-${selectedApplications.join("|")}`}
+            key={key}
             applicationOptions={applicationOptions}
             brandOptions={brandOptions}
+            closest={closest}
+            correctedTo={correctedTo}
             industryOptions={industryOptions}
             productCount={productCards.length}
             query={filters.q}
@@ -39,7 +45,7 @@ export default function ProductsCatalogBody({
         <section className="bg-parchment-alt px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1180px]">
             <ProductResultsGrid
-              key={`${filters.q}-${selectedBrands.join("|")}-${selectedIndustries.join("|")}-${selectedApplications.join("|")}`}
+              key={key}
               // Picking a brand is a deliberate, narrow choice — show that
               // principal's full range at once rather than in scroll-loaded
               // batches. Other filters keep the batched default.

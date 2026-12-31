@@ -25,7 +25,12 @@ export const FINDER_OPTION_TYPES = new Set(Object.keys(optionSeeds));
 let seedPromise;
 
 export function finderOptionId(type, label) {
-  return `${type}:${normalizeFinderText(label).replace(/\s+/g, "-").slice(0, 100)}`;
+  return `${type}:${normalizedLabel(label).replace(/\s+/g, "-").slice(0, 100)}`;
+}
+
+// Names in other scripts have no a-z or 0-9 left to compare, so they stay as typed.
+function normalizedLabel(label) {
+  return normalizeFinderText(label) || label.toLowerCase();
 }
 
 export async function ensureFinderOptions(db) {
@@ -61,7 +66,34 @@ export async function ensureFinderOptions(db) {
   return seedPromise;
 }
 
-export async function isFinderOption(db, type, value) {
+/**
+ * Keeps the email of everyone who submitted the finder with this role or
+ * interest on the choice itself (`contactEmails`; never sent to the browser).
+ * A word that is not on the list yet joins it here, so none is saved before its
+ * visitor has given an email.
+ */
+export async function recordFinderChoice(db, { type, value, email, now }) {
   await ensureFinderOptions(db);
-  return Boolean(await db.collection("finderOptions").findOne({ type, value, status: "active" }, { projection: { _id: 1 } }));
+  const options = db.collection("finderOptions");
+  const used = {
+    $addToSet: { contactEmails: email },
+    $set: { lastUsedAt: now },
+    $inc: { submissionCount: 1 },
+  };
+  const known = await options.updateOne({ type, value }, used);
+  if (known.matchedCount) return;
+
+  const label = value.replace(/\s+/g, " ");
+  const id = finderOptionId(type, label);
+  await options.updateOne(
+    { id },
+    {
+      ...used,
+      $setOnInsert: {
+        id, type, value: label, label, normalizedLabel: normalizedLabel(label),
+        description: "Added by a website visitor", source: "visitor", status: "active", createdAt: now,
+      },
+    },
+    { upsert: true }
+  );
 }

@@ -1,11 +1,11 @@
 import { getDb } from "@/lib/mongodb";
 import { createRateLimiter, tooManySubmissions } from "@/lib/rateLimit";
 import { ensureInstitutionSeeds } from "@/lib/institutionStore";
-import { isFinderOption } from "@/lib/finderOptionStore";
+import { recordFinderChoice } from "@/lib/finderOptionStore";
 import { cacheFinderSession } from "@/lib/finderSessionFallback";
 import { recipientsFor } from "@/lib/formRecipients";
 import { notifyTeam, reportFormProblem } from "@/lib/formAlerts";
-import { withPractice } from "@/lib/formPractice";
+import { practiceRun, withPractice } from "@/lib/formPractice";
 import { normalizeTracking } from "@/lib/serverTracking";
 import {
   createFinderSessionId,
@@ -126,13 +126,6 @@ export const POST = withPractice(async function POST(request) {
   try {
     const db = await getDb();
     await ensureInstitutionSeeds(db);
-    const [validRole, validObjective] = await Promise.all([
-      isFinderOption(db, "role", answers.role),
-      isFinderOption(db, "objective", answers.objective),
-    ]);
-    if (!validRole || !validObjective) {
-      return Response.json({ success: false, message: "Select or add valid role and interest options." }, { status: 400 });
-    }
     const institution = await resolveInstitution(db, answers.institution);
 
     // Use an institution's known sector as a helpful default, never as an
@@ -196,6 +189,15 @@ export const POST = withPractice(async function POST(request) {
       tracking,
       createdAt: now,
     });
+
+    // The daily form checks must not leave their own address on the choices.
+    if (!practiceRun()) {
+      await Promise.all(["role", "objective"].map((type) => (
+        recordFinderChoice(db, { type, value: answers[type], email: contactEmail, now })
+      ))).catch((error) => {
+        console.error("[solution-finder] failed to save the email with the chosen options:", error.message);
+      });
+    }
 
     if (institution.typed) {
       await noteTypedInstitution(db, institution, now).catch((error) => {

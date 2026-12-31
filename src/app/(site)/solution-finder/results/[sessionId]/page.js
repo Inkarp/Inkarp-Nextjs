@@ -12,10 +12,7 @@ import FinderResultsReveal from "@/components/solution-finder/FinderResultsRevea
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }) {
-  const { sessionId } = await params;
-  return { title: `Solution Report ${sessionId.slice(0, 6).toUpperCase()} | Inkarp`, robots: { index: false, follow: false } };
-}
+export const metadata = { title: "Your Solution Report | Inkarp", robots: { index: false, follow: false } };
 
 async function getSession(sessionId) {
   if (!/^[A-Za-z0-9_-]{12,40}$/.test(sessionId)) return null;
@@ -42,7 +39,7 @@ export default async function FinderResultsPage({ params }) {
           <div className="flex flex-wrap items-start justify-between gap-8">
             <div className="flex flex-wrap items-start gap-6">
               <MatchScoreBadge score={bestMatch} />
-              <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.22em] text-red-soft">Personalised solution report · {sessionId.slice(0, 6).toUpperCase()}</p><h1 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">Solutions for {session.labels.role} at <span className="text-red-soft">{session.institution.name}</span></h1><p className="mt-4 max-w-2xl text-base leading-7 text-white/65">Built for {session.labels.objective.toLowerCase()}{session.labels.industry ? ` in ${session.labels.industry.toLowerCase()}` : ""}, with recommendations ranked against your selected priorities.</p></div>
+              <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.22em] text-red-soft">Personalised solution report</p><h1 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">Solutions for {session.labels.role} at <span className="text-red-soft">{session.institution.name}</span></h1><p className="mt-4 max-w-2xl text-base leading-7 text-white/65">Built for {session.labels.objective.toLowerCase()}{session.labels.industry ? ` in ${session.labels.industry.toLowerCase()}` : ""}, with recommendations ranked against your selected priorities.</p></div>
             </div>
             <FinderReportActions sessionId={sessionId} />
           </div>

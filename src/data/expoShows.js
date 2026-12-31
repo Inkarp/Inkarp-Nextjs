@@ -14,13 +14,14 @@ import { brandProductsHref } from "@/lib/productListHref";
 // `display` is what is on show at the stall, in the order the team listed it.
 // `href` only where the item is clearly one product with a page: a list entry
 // that names a brand and a kind (a Mettler balance, a Zeiss microscope) could
-// be several models, so it has no link. Being products open on Being's own
-// site (beinglab.co.in, DZF-6053 page checked 15 Dec 2026). `logo` marks a
-// brand logo standing in for a product photo; no `image` shows a lab icon.
-// The stall shows the items with a photo first, then the logos.
+// be several models, so it has no link. Its photo is one model of that kind
+// from our own product pages (31 Dec 2026): the balance and microscope as on
+// the stall's printed posters. Being products open on Being's own site
+// (beinglab.co.in, DZF-6053 page checked 15 Dec 2026). `logo: true` marks a
+// brand logo standing in for a photo (none now; the stall shows those last);
+// no `image` shows a lab icon.
 
 const IMG = "/assets/images/productImages";
-const LOGO = "/assets/images/PrincipalLogos";
 const POSTER = "/assets/images/events/pharmalab-2027";
 
 export const pharmalabChemExpo = {
@@ -51,14 +52,12 @@ export const pharmalabChemExpo = {
     {
       brand: "Mettler Toledo",
       name: "4 or 5 Digit Balance",
-      image: `${LOGO}/Metller.svg`,
-      logo: true,
+      image: `${IMG}/Mettler/analytical-balance-ms205du.jpg`,
     },
     {
       brand: "Mettler Toledo",
       name: "pH Meter",
-      image: `${LOGO}/Metller.svg`,
-      logo: true,
+      image: `${IMG}/Mettler/ph-meter-fp20-bio-kit.jpg`,
     },
     {
       brand: "Being",
@@ -70,8 +69,7 @@ export const pharmalabChemExpo = {
     {
       brand: "Buchi",
       name: "Freeze Dryer",
-      image: `${LOGO}/BUCHI.svg`,
-      logo: true,
+      image: `${IMG}/Buchi/L-250.webp`,
     },
     {
       brand: "Sonics",
@@ -82,8 +80,7 @@ export const pharmalabChemExpo = {
     {
       brand: "Zeiss",
       name: "Microscope",
-      image: `${LOGO}/zeiss-logo.svg`,
-      logo: true,
+      image: `${IMG}/Zeiss/axiolab-5_2.webp`,
     },
     // "USB" is Inkarp's own ultrasonic bath: two models, so it opens the brand.
     {
@@ -101,14 +98,12 @@ export const pharmalabChemExpo = {
     {
       brand: "Heidolph",
       name: "Magnetic Stirrer",
-      image: `${LOGO}/Heidolph.svg`,
-      logo: true,
+      image: `${IMG}/heidolph/hei-plate-mix-n-heat-expert.webp`,
     },
     {
       brand: "Heidolph",
       name: "Overhead Stirrer",
-      image: `${LOGO}/Heidolph.svg`,
-      logo: true,
+      image: `${IMG}/heidolph/hei-torque-expert-100-overhead-stirrer.webp`,
     },
     // "Mini Pro" is a version on the Reactor-Ready Mini page.
     {

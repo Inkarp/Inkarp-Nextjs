@@ -89,20 +89,22 @@ export default function OrbitVisualizer({ data, productName = 'this mixer' }) {
     const release = () => {
       if (modes.find((m) => m.key === modeKeyRef.current)?.holdToRun) runningRef.current = false;
     };
-    const touchStart = (event) => { press(); event.preventDefault(); };
 
     svg.addEventListener('mousedown', press);
     svg.addEventListener('mouseup', release);
     svg.addEventListener('mouseleave', release);
-    svg.addEventListener('touchstart', touchStart, { passive: false });
+    svg.addEventListener('touchstart', press, { passive: true });
     svg.addEventListener('touchend', release);
+    // The finger moved up or down: the page scrolls instead.
+    svg.addEventListener('touchcancel', release);
 
     return () => {
       svg.removeEventListener('mousedown', press);
       svg.removeEventListener('mouseup', release);
       svg.removeEventListener('mouseleave', release);
-      svg.removeEventListener('touchstart', touchStart);
+      svg.removeEventListener('touchstart', press);
       svg.removeEventListener('touchend', release);
+      svg.removeEventListener('touchcancel', release);
     };
   }, [modes]);
 
@@ -125,7 +127,7 @@ export default function OrbitVisualizer({ data, productName = 'this mixer' }) {
             <svg
               ref={svgRef}
               viewBox="0 0 200 260"
-              className="h-[220px] w-[170px] cursor-pointer touch-none select-none"
+              className="h-[220px] w-[170px] cursor-pointer touch-pan-y select-none"
               role="img"
               aria-label={`Cutaway of the ${productName} head tracing a circular orbit`}
             >

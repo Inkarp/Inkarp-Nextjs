@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { drag as d3Drag } from "d3-drag";
 import { geoDistance, geoOrthographic, geoPath } from "d3-geo";
 import { interpolate as d3Interpolate } from "d3-interpolate";
 import { select as d3Select } from "d3-selection";
@@ -19,6 +18,10 @@ import { brandProductsHref } from "@/lib/productListHref";
 const GLOBE_SIZE = 320;
 const GLOBE_RADIUS = 150;
 const AUTO_SPIN_SPEED = 0.05;
+// A press that moves less than this is a tap, not a drag (px).
+const DRAG_START = 4;
+// How close to a pin a tap has to be (px): a finger covers several pins.
+const TAP_REACH = { mouse: 8, touch: 22 };
 const LAND_TOPOLOGY_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json";
 // The tile below the catalog cards that has no products here: Being.
 const STATIC_PRINCIPAL_COUNT = 1;
@@ -252,8 +255,7 @@ export default function PrincipalsGlobe({ principals = [], flask = false }) {
           .selectAll("g")
           .data(countries)
           .join("g")
-          .style("cursor", "pointer")
-          .on("click", (_event, d) => selectCountry(d.name));
+          .style("cursor", "pointer");
 
         pins.append("circle").attr("class", "pin-halo").attr("fill", (d) => d.hue);
         pins
@@ -266,28 +268,62 @@ export default function PrincipalsGlobe({ principals = [], flask = false }) {
         draw();
         setGlobeStatus("ready");
 
+        // Spins with the mouse, or with a finger moving sideways. A finger moving
+        // up or down scrolls the page (the touch-action on the globe's box): the
+        // browser then takes the touch over and sends pointercancel.
+        const node = svg.node();
         let lastPointer = null;
-        svg.call(
-          d3Drag()
-            .on("start", (event) => {
-              lastPointer = [event.x, event.y];
+        let dragged = false;
+        let reach = TAP_REACH.mouse;
+        const release = () => {
+          lastPointer = null;
+          dragging = false;
+          svg.style("cursor", "grab");
+        };
+        svg
+          .on("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            lastPointer = [event.clientX, event.clientY];
+            dragged = false;
+            reach = event.pointerType === "mouse" ? TAP_REACH.mouse : TAP_REACH.touch;
+          })
+          .on("pointermove", (event) => {
+            if (!lastPointer || !event.isPrimary) return;
+            const dx = event.clientX - lastPointer[0];
+            const dy = event.clientY - lastPointer[1];
+            if (!dragging) {
+              if (Math.hypot(dx, dy) < DRAG_START) return;
               dragging = true;
+              dragged = true;
+              node.setPointerCapture(event.pointerId);
               svg.style("cursor", "grabbing");
-            })
-            .on("drag", (event) => {
-              if (!lastPointer) return;
-              const dx = event.x - lastPointer[0];
-              const dy = event.y - lastPointer[1];
-              rotation = [rotation[0] + dx * 0.5, Math.max(-80, Math.min(80, rotation[1] - dy * 0.5))];
-              lastPointer = [event.x, event.y];
-              draw();
-            })
-            .on("end", () => {
-              lastPointer = null;
-              dragging = false;
-              svg.style("cursor", "grab");
-            })
-        );
+            }
+            // The land under the pointer keeps up with it at every globe size.
+            const degrees = 145 / node.getBoundingClientRect().width;
+            rotation = [
+              rotation[0] + dx * degrees,
+              Math.max(-80, Math.min(80, rotation[1] - dy * degrees)),
+            ];
+            lastPointer = [event.clientX, event.clientY];
+            draw();
+          })
+          .on("pointerup pointercancel pointerleave", release)
+          .on("click", (event) => {
+            if (dragged) return;
+            const box = node.getBoundingClientRect();
+            const zoom = box.width / GLOBE_SIZE;
+            const [nearest] = countries
+              .filter((c) => geoDistance([c.lon, c.lat], [-rotation[0], -rotation[1]]) < Math.PI / 2)
+              .map(({ name, lon, lat }) => {
+                const [x, y] = projection([lon, lat]);
+                return {
+                  name,
+                  distance: Math.hypot(box.left + x * zoom - event.clientX, box.top + y * zoom - event.clientY),
+                };
+              })
+              .sort((a, b) => a.distance - b.distance);
+            if (nearest?.distance <= reach) selectCountry(nearest.name);
+          });
 
         const reduceMotion =
           typeof window !== "undefined" &&
@@ -399,10 +435,11 @@ export default function PrincipalsGlobe({ principals = [], flask = false }) {
 
       <div className="relative mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-5 lg:min-h-0 lg:flex-1 lg:grid-cols-[300px_230px_1fr] lg:items-stretch">
         {/* No card behind the globe: it sits on the section's own background. */}
-        <div className="relative flex flex-col items-center justify-center gap-5 p-5">
+        <div className="relative flex flex-col items-center justify-center gap-3 sm:gap-5 sm:p-5">
+          {/* Phones: small enough that the country list below it is in view. */}
           <div
-            className="relative h-[270px] w-[270px] flex-none select-none overflow-visible rounded-full sm:h-[290px] sm:w-[290px]"
-            style={{ touchAction: "none" }}
+            className="relative size-[200px] flex-none select-none overflow-visible rounded-full sm:size-[290px]"
+            style={{ touchAction: "pan-y pinch-zoom" }}
           >
             <div className="absolute inset-0" ref={wrapRef} />
             {globeStatus !== "ready" ? (

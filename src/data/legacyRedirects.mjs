@@ -5,6 +5,7 @@
 // Values: the new address (a path, sometimes with a ?query). The same list, with
 // how each address was matched, is the SEO team's Old_URLs_to_New_URLs.xlsx.
 // The old site's 16 PDF addresses were added on 28 Dec 2026.
+// The CATALYSTCue April 2025 issue's old address was added on 31 Dec 2026.
 export const LEGACY_REDIRECTS = {
   "/100pro-multinuclear.php": "/products/nanalysis-100-benchtop-nmr-spectrometer",
   "/60pro-multinuclear.php": "/products/nanalysis-60-benchtop-nmr-spectrometer",
@@ -68,6 +69,7 @@ export const LEGACY_REDIRECTS = {
   "/carousel-stirring-hotplates.php": "/products/carousel-stirring-hotplates",
   "/carousel-work-up-station.php": "/products?q=carousel+work+up+station",
   "/catalystcue.html": "/catalystcue",
+  "/catalystcue/2025/april/advanced-analysis-and-purification-solutions.html": "/catalystcue/advance-analysis-and-purification-solution",
   "/characterisation-across-materials-and-molecules.pdf": "/assets/catalyst/pdfs/characterisation-across-materials-and-molecules.pdf",
   "/circulating-bath-cooling-and-heating.php": "/products?q=circulating+bath+cooling+heating",
   "/clair.php": "/products/clair",
